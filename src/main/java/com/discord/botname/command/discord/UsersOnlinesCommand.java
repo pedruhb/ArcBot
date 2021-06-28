@@ -1,5 +1,6 @@
 package com.discord.botname.command.discord;
 
+import com.discord.botname.Main;
 import com.eu.habbo.Emulator;
 
 import org.javacord.api.entity.channel.ServerTextChannel;
@@ -21,7 +22,7 @@ public class UsersOnlinesCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
-        channel.sendMessage(Emulator.getTexts().getValue("botname.usersonlines").replace("%ONLINES%", Integer.toString(Emulator.getGameEnvironment().getHabboManager().getOnlineCount())).replace("%ROOMS%", Integer.toString(Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size())))
+        channel.sendMessage(Main.getTexts().getValue("botname.usersonlines").replace("%ONLINES%", Integer.toString(Emulator.getGameEnvironment().getHabboManager().getOnlineCount())).replace("%ROOMS%", Integer.toString(Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size())))
         .exceptionally(ExceptionLogger.get());
     }
 

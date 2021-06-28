@@ -1,5 +1,6 @@
-com\discord\botname\utils\EmulatorLoad.class
 com\discord\botname\utils\Extras.class
 com\discord\botname\Main.class
+com\discord\botname\utils\TextsManager.class
 com\discord\botname\command\discord\UsersOnlinesCommand.class
+com\discord\botname\utils\EmulatorLoad.class
 com\discord\botname\utils\ConfigurationManager.class

@@ -29,7 +29,7 @@ public class Extras {
     String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
 
     api.getChannelById(Main.getConfig().getInt("botname.status_channel")).get().asServerTextChannel().get().
-            sendMessage(Emulator.getTexts().getValue("botname.started").replace("%DATA%", date));
+            sendMessage(Main.getTexts().getValue("botname.started").replace("%DATA%", date));
     
     api.addServerJoinListener(event -> LOGGER.info("Joined server " + event.getServer().getName()));
     api.addServerLeaveListener(event -> LOGGER.info("Left server " + event.getServer().getName()));
