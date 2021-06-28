@@ -1,4 +1,4 @@
-package com.discord.botname.utils;
+package com.discord.botname.core;
 
 import com.eu.habbo.Emulator;
 import org.slf4j.Logger;

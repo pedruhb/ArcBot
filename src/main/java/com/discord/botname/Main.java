@@ -1,7 +1,7 @@
 package com.discord.botname;
 
-import com.discord.botname.utils.ConfigurationManager;
-import com.discord.botname.utils.TextsManager;
+import com.discord.botname.core.ConfigurationManager;
+import com.discord.botname.core.TextsManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.discord.botname.utils.EmulatorLoad;
