@@ -22,9 +22,7 @@ public class ConfigurationManager {
     public void reload() {
         this.isLoading = true;
         this.properties.clear();
-        if (this.loaded) {
-            this.loadFromDatabase();
-        }
+        this.loadFromDatabase();
         this.isLoading = false;
         LOGGER.info("Discord bot settings reloaded!");
     }
@@ -37,13 +35,13 @@ public class ConfigurationManager {
                 try (ResultSet set = statement.getResultSet()) {
                     while (set.next()) {
                         this.properties.put(set.getString("key"), set.getString("value"));
+                        System.out.println(this.properties.get(set.getString("key")));
                     }
                 }
             }
         } catch (SQLException e) {
             LOGGER.error("Caught SQL exception", e);
         }
-
     }
 
     public String getValue(String key) {
@@ -114,10 +112,11 @@ public class ConfigurationManager {
     }
 
     public void register(String key, String value) {
+
         if (this.properties.getProperty(key, null) != null)
             return;
 
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO bot_settings VALUES (?, ?)")) {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT IGNORE INTO bot_settings VALUES (?, ?)")) {
             statement.setString(1, key);
             statement.setString(2, value);
             statement.execute();

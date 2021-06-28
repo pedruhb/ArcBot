@@ -18,18 +18,20 @@ public class Extras {
     private static final Logger LOGGER = LoggerFactory.getLogger(Extras.class);
 
     public static void Start() {
-            if(Main.getConfig().getBoolean("botname.debug.enabled"))
+            if(Main.getConfig().getBoolean("debug.enabled"))
     FallbackLoggerConfiguration.setDebug(true);
 
-    DiscordApi api = new DiscordApiBuilder().setToken(Main.getConfig().getValue("botname.token")).login().join();
+            System.out.println("Token: "+Main.getConfig().getValue("token"));
+
+    DiscordApi api = new DiscordApiBuilder().setToken(Main.getConfig().getValue("token")).login().join();
     LOGGER.info("[BOTNAME] You can invite me by using the following url: " + api.createBotInvite());
 
-    CommandHandler registry = new CommandHandler(api, Main.getConfig().getValue("botname.prefix"));
+    CommandHandler registry = new CommandHandler(api, Main.getConfig().getValue("prefix"));
     registry.registerCommand(new UsersOnlinesCommand());
     String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
 
-    api.getChannelById(Main.getConfig().getInt("botname.status_channel")).get().asServerTextChannel().get().
-            sendMessage(Main.getTexts().getValue("botname.started").replace("%DATA%", date));
+    api.getChannelById(Main.getConfig().getInt("status_channel")).get().asServerTextChannel().get().
+            sendMessage(Main.getTexts().getValue("started").replace("%DATA%", date));
     
     api.addServerJoinListener(event -> LOGGER.info("Joined server " + event.getServer().getName()));
     api.addServerLeaveListener(event -> LOGGER.info("Left server " + event.getServer().getName()));

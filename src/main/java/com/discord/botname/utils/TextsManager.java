@@ -79,10 +79,11 @@ public class TextsManager {
     }
 
     public void register(String key, String value) {
+
         if (this.texts.getProperty(key, null) != null)
             return;
 
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT INTO bot_texts VALUES (?, ?)")) {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("INSERT IGNORE INTO bot_texts VALUES (?, ?)")) {
             statement.setString(1, key);
             statement.setString(2, value);
             statement.execute();

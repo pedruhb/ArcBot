@@ -12,11 +12,11 @@ import java.io.IOException;
 public class EmulatorLoad implements EventListener {
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws IOException {
-        Main.getTexts().register("botname.usersonlines", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
-        Main.getConfig().register("botname.debug.enabled", "0");
-        Main.getConfig().register("botname.token", "YOURDISCORDTOKENHERE");
-        Main.getConfig().register("botname.status_channel", "YOURSTATUSCHANNELID");
-        Main.getConfig().register("botname.prefix", ";");
+        Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
+        Main.getConfig().register("debug.enabled", "0");
+        Main.getConfig().register("token", "YOURDISCORDTOKENHERE");
+        Main.getConfig().register("status_channel", "YOURSTATUSCHANNELID");
+        Main.getConfig().register("prefix", ";");
         Extras.Start();
 
         //Emulator.getPluginManager().registerEvents(Main.INSTANCE, new Example());
