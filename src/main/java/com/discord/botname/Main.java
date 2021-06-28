@@ -1,5 +1,6 @@
 package com.discord.botname;
 
+import com.discord.botname.utils.ConfigurationManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import com.discord.botname.utils.EmulatorLoad;
@@ -10,6 +11,7 @@ import com.eu.habbo.plugin.HabboPlugin;
 
 public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
+    private static ConfigurationManager config;
 
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     @Override
@@ -21,11 +23,14 @@ public class Main extends HabboPlugin implements EventListener {
     public void onDisable() throws Exception {
     }
 
-
     @Override
     public void onEnable() throws Exception {
+        Main.config = new ConfigurationManager();
         Emulator.getPluginManager().registerEvents(this, new EmulatorLoad());
+    }
 
+    public static ConfigurationManager getConfig() {
+        return config;
     }
 
 }

@@ -13,10 +13,10 @@ public class EmulatorLoad implements EventListener {
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws IOException {
         Emulator.getTexts().register("botname.usersonlines", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
-        Emulator.getConfig().register("botname.debug.enabled", "0");
-        Emulator.getConfig().register("botname.token", "YOURDISCORDTOKENHERE");
-        Emulator.getConfig().register("botname.status_channel", "YOURSTATUSCHANNELID");
-        Emulator.getConfig().register("botname.prefix", ";");
+        Main.getConfig().register("botname.debug.enabled", "0");
+        Main.getConfig().register("botname.token", "YOURDISCORDTOKENHERE");
+        Main.getConfig().register("botname.status_channel", "YOURSTATUSCHANNELID");
+        Main.getConfig().register("botname.prefix", ";");
         Extras.Start();
 
         //Emulator.getPluginManager().registerEvents(Main.INSTANCE, new Example());
