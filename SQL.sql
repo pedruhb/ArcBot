@@ -17,3 +17,12 @@ COLLATE='latin1_swedish_ci'
 ENGINE=MyISAM
 ROW_FORMAT=DYNAMIC
 ;
+
+CREATE TABLE `bot_permissions` (
+	`id` INT(11) NOT NULL AUTO_INCREMENT,
+	PRIMARY KEY (`id`) USING BTREE
+)
+COLLATE='utf8_general_ci'
+ENGINE=InnoDB
+ROW_FORMAT=DYNAMIC
+;
