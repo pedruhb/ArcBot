@@ -1,6 +1,8 @@
 package com.discord.botname;
 
 import com.discord.botname.core.ConfigurationManager;
+import com.discord.botname.core.Permission;
+import com.discord.botname.core.PermissionsManager;
 import com.discord.botname.core.TextsManager;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -14,6 +16,7 @@ public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
     private static ConfigurationManager config;
     private static TextsManager texts;
+    private static PermissionsManager permission;
 
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     @Override
@@ -29,6 +32,7 @@ public class Main extends HabboPlugin implements EventListener {
     public void onEnable() throws Exception {
         Main.config = new ConfigurationManager();
         Main.texts = new TextsManager();
+        Main.permission = new PermissionsManager();
         Emulator.getPluginManager().registerEvents(this, new EmulatorLoad());
     }
 
@@ -38,6 +42,10 @@ public class Main extends HabboPlugin implements EventListener {
 
     public static TextsManager getTexts() {
         return texts;
+    }
+
+    public static PermissionsManager getPermissions() {
+        return permission;
     }
 
 }
