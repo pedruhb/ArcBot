@@ -17,6 +17,7 @@
 # Visual Studio Code project files
 /.vscode/
 
+/target/
 *.jar
 target/botname-1.0.jar
 target/botname-1.0-jar-with-dependencies.jar

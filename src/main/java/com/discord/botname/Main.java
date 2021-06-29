@@ -67,6 +67,9 @@ public class Main extends HabboPlugin implements EventListener {
         /// Command Handler
         new CommandManagerDiscord().Handle();
 
+        /// ConsoleCommand Handler
+        new CommandManagerConsole().Handle();
+
         /// Emulator started message
         if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
             String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
