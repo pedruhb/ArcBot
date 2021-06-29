@@ -1,0 +1,51 @@
+package com.discord.botname.utils;
+
+import com.discord.botname.core.PermissionsManager;
+import com.eu.habbo.Emulator;
+import com.discord.botname.Main;
+import com.eu.habbo.plugin.EventHandler;
+import com.eu.habbo.plugin.EventListener;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
+
+import java.io.IOException;
+
+public class Register implements EventListener {
+    @EventHandler
+    public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws IOException {
+
+        //// Register Texts
+        Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
+        Main.getTexts().register("started", "The emulator was turned on at %DATE%.");
+
+        /// Register Configs
+        Main.getConfig().register("debug.enabled", "0");
+        Main.getConfig().register("token", "YOURDISCORDTOKENHERE");
+        Main.getConfig().register("status_channel", "0");
+        Main.getConfig().register("prefix", ";");
+        Main.getConfig().register("verification_channel_id", "0");
+        Main.getConfig().register("verification_role_id", "0");
+        // User Logs
+        Main.getConfig().register("log_chat_channel_id", "0");
+        Main.getConfig().register("log_connect_channel_id", "0");
+        Main.getConfig().register("log_disconnect_channel_id", "0");
+        Main.getConfig().register("log_buyrare_channel_id", "0");
+        Main.getConfig().register("log_chat_channel_id", "0");
+        Main.getConfig().register("log_commands_channel_id", "0");
+        Main.getConfig().register("log_marketplace_channel_id", "0");
+
+        /// Register Permissions
+        Main.getPermissions().registerPermission("cmd_userson", "1");
+
+
+        /* --- Hotel Commands -- */
+        Emulator.getTexts().register("commands.keys.cmd_bot_reconnect", "bot_reconnect");
+        Emulator.getTexts().register("commands.description.cmd_bot_reconnect", ":bot_reconnect");
+        Emulator.getTexts().register("commands.keys.cmd_bot_reload", "bot_reload");
+        Emulator.getTexts().register("commands.description.cmd_bot_reload", ":bot_reload");
+        Emulator.getTexts().register("commands.keys.cmd_bot_verificar_codigo", "verificarcodigo");
+        Emulator.getTexts().register("commands.description.cmd_bot_verificar_codigo", ":verificarcodigo");
+
+
+        Main.LOGGER.info("[ArcBot] was successfully loaded!");
+    }
+}

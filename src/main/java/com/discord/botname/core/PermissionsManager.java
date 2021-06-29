@@ -92,22 +92,13 @@ public class PermissionsManager {
         return false;
     }
 
-    public boolean registerPermission(String permission, String defaultPermission, String... options){
+    public boolean registerPermission(String permission, String defaultPermission){
         if (permissionExists(permission)){
             return true;
         }
 
         try {
-            StringBuilder stringBuilder = new StringBuilder();
-            for(String s : options){
-                if (stringBuilder.toString().equals("")){
-                    stringBuilder.append("'").append(s).append("'");
-                } else {
-                    stringBuilder.append(", '").append(s).append("'");
-                }
-            }
-
-            String sql = insertPermission.replace(":permission", "`"+permission+"`").replace(":options", stringBuilder.toString()).replace(":defaultPermission", "'"+defaultPermission+"'");
+            String sql = insertPermission.replace(":permission", "`"+permission+"`").replace(":options", "'0', '1'").replace(":defaultPermission", "'"+defaultPermission+"'");
             PreparedStatement preparedStatement = Emulator.getDatabase().getDataSource().getConnection().prepareStatement(sql);
             return preparedStatement.execute();
         } catch (SQLException exception) {

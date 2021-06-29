@@ -15,7 +15,7 @@ import xyz.cf4jc.Command;
 
 
 public class UsersOnlinesCommand extends Command {
-    
+
     public UsersOnlinesCommand() {
         super("userson", "userson", "sends the count of online users.");
     }

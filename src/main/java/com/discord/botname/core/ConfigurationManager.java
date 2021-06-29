@@ -35,7 +35,6 @@ public class ConfigurationManager {
                 try (ResultSet set = statement.getResultSet()) {
                     while (set.next()) {
                         this.properties.put(set.getString("key"), set.getString("value"));
-                        System.out.println(this.properties.get(set.getString("key")));
                     }
                 }
             }
