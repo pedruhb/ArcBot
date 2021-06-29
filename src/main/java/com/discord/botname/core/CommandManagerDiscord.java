@@ -1,10 +1,7 @@
 package com.discord.botname.core;
 
 import com.discord.botname.Main;
-import com.discord.botname.command.discord.AboutCommand;
-import com.discord.botname.command.discord.PingPongCommand;
-import com.discord.botname.command.discord.UsersOnlinesCommand;
-import com.discord.botname.command.discord.VerificarCommand;
+import com.discord.botname.command.discord.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import xyz.cf4jc.CommandHandler;
@@ -21,6 +18,9 @@ public class CommandManagerDiscord {
         registry.registerCommand(new AboutCommand());
         registry.registerCommand(new PingPongCommand());
         registry.registerCommand(new VerificarCommand());
+        registry.registerCommand(new HallGotwCommand());
+        registry.registerCommand(new HallDiamondsCommand());
+        registry.registerCommand(new HallEventosCommand());
 
         Main.LOGGER.info("[ArcBOT] Loaded "+registry.getCommands().size()+" commands!");
     }
