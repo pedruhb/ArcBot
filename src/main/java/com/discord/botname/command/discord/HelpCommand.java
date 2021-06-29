@@ -1,0 +1,41 @@
+package com.discord.botname.command.discord;
+
+import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.message.embed.EmbedBuilder;
+import org.javacord.api.entity.server.Server;
+import org.javacord.api.entity.user.User;
+import org.javacord.api.event.message.MessageCreateEvent;
+import xyz.cf4jc.Arguments;
+import xyz.cf4jc.Command;
+import xyz.cf4jc.CommandHandler;
+
+
+
+public class HelpCommand extends Command {
+
+    private final CommandHandler commandHandler;
+
+    public HelpCommand(CommandHandler commandHandler) {
+        super("help", "help", "get help.");
+        this.commandHandler = commandHandler;
+    }
+
+    @Override
+    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+
+        
+    EmbedBuilder embed = new EmbedBuilder()
+                .setTitle("Commands");
+
+        for (Command simpleCommand : commandHandler.getCommands()) {
+
+            String usage = simpleCommand.identifier;
+            if (usage.isEmpty()) {
+                usage = simpleCommand.syntax;
+            }
+            String description = simpleCommand.description;
+            embed.addField("**__" + usage + "__**", description);
+        }
+        channel.sendMessage(embed).join();
+    }
+}

@@ -17,6 +17,22 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
         Main.getTexts().register("started", "The emulator was turned on at %DATE%.");
 
+        
+        Main.getTexts().register("cmd.userprofile.none", "You need mention someone.");
+        Main.getTexts().register("cmd.userprofile.not_found", "User not found!");
+        Main.getTexts().register("cmd.userprofile.title", "%USERNAME%'s profile");
+        Main.getTexts().register("cmd.userprofile.motto", "Motto:");
+        Main.getTexts().register("cmd.userprofile.credits", "Credits:");
+        Main.getTexts().register("cmd.userprofile.duckets", "Duckets:");
+        Main.getTexts().register("cmd.userprofile.diamonds", "Diamonds:");
+        Main.getTexts().register("cmd.userprofile.online", "Is online:");
+        Main.getTexts().register("cmd.userprofile.achievementscore", "AchievementScore:");
+        Main.getTexts().register("cmd.userprofile.respects", "Respects:");
+        Main.getTexts().register("cmd.userprofile.rank", "Rank:");
+        Main.getTexts().register("cmd.userprofile.lastlogin", "LastLogin:");
+        Main.getTexts().register("cmd.userprofile.room", "Room:");
+        
+        
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
         Main.getConfig().register("token", "YOURDISCORDTOKENHERE");
