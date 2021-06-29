@@ -68,9 +68,9 @@ public class Main extends HabboPlugin implements EventListener {
         new CommandManagerDiscord().Handle();
 
         /// Emulator started message
-        if(Main.getConfig().getValue("status_channel").length() > 15) {
+        if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
             String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
-            getApi().getChannelById(Main.getConfig().getValue("status_channel")).get().asServerTextChannel().get().
+            getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
                     sendMessage(Main.getTexts().getValue("started").replace("%DATE%", date));
         }
 

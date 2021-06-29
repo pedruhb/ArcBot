@@ -3,6 +3,7 @@ package com.discord.botname.core;
 import com.discord.botname.command.hotel.ReconnectApiCommand;
 import com.discord.botname.command.hotel.ReloadBotCommand;
 import com.discord.botname.command.hotel.VerificarCodigoCommand;
+import com.discord.botname.command.hotel.VerificarCommand;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
 import org.slf4j.Logger;
@@ -21,6 +22,7 @@ public class CommandManagerHotel {
         CommandHandler.addCommand(new ReconnectApiCommand("cmd_bot_reconnect", Emulator.getTexts().getValue("commands.keys.cmd_bot_reconnect").split(";")));
         CommandHandler.addCommand(new ReloadBotCommand("cmd_bot_reload", Emulator.getTexts().getValue("commands.keys.cmd_bot_reload").split(";")));
         CommandHandler.addCommand(new VerificarCodigoCommand("cmd_bot_verificar_codigo", Emulator.getTexts().getValue("commands.keys.cmd_bot_verificar_codigo").split(";")));
+        CommandHandler.addCommand(new VerificarCommand("cmd_bot_verificar", Emulator.getTexts().getValue("commands.keys.cmd_bot_verificar").split(";")));
     }
 
     public static void checkDatabase() {
@@ -29,6 +31,7 @@ public class CommandManagerHotel {
         reloadPermissions = registerPermission("cmd_bot_reconnect", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_bot_reload", "'0', '1', '2'", "0", reloadPermissions);
         reloadPermissions = registerPermission("cmd_bot_verificar_codigo", "'0', '1', '2'", "1", reloadPermissions);
+        reloadPermissions = registerPermission("cmd_bot_verificar", "'0', '1', '2'", "1", reloadPermissions);
 
         if (reloadPermissions) Emulator.getGameEnvironment().getPermissionsManager().reload();
 

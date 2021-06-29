@@ -20,11 +20,12 @@ public class Register implements EventListener {
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
         Main.getConfig().register("token", "YOURDISCORDTOKENHERE");
-        Main.getConfig().register("status_channel", "0");
         Main.getConfig().register("prefix", ";");
         Main.getConfig().register("verification_channel_id", "0");
         Main.getConfig().register("verification_role_id", "0");
-        // User Logs
+        Main.getConfig().register("server_id", "0");
+        // Logs
+        Main.getConfig().register("log_emulator_channel_id", "0");
         Main.getConfig().register("log_chat_channel_id", "0");
         Main.getConfig().register("log_connect_channel_id", "0");
         Main.getConfig().register("log_disconnect_channel_id", "0");
@@ -44,6 +45,8 @@ public class Register implements EventListener {
         Emulator.getTexts().register("commands.description.cmd_bot_reload", ":bot_reload");
         Emulator.getTexts().register("commands.keys.cmd_bot_verificar_codigo", "verificarcodigo");
         Emulator.getTexts().register("commands.description.cmd_bot_verificar_codigo", ":verificarcodigo");
+        Emulator.getTexts().register("commands.keys.cmd_bot_verificar", "verificar");
+        Emulator.getTexts().register("commands.description.cmd_bot_verificar", ":verificar");
 
 
         Main.LOGGER.info("[ArcBot] was successfully loaded!");
