@@ -1,0 +1,51 @@
+package com.discord.botname.command.discord;
+
+import com.discord.botname.Main;
+import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.catalog.CatalogManager;
+import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.message.embed.EmbedBuilder;
+import org.javacord.api.entity.server.Server;
+import org.javacord.api.entity.user.User;
+import org.javacord.api.event.message.MessageCreateEvent;
+import org.javacord.api.util.logging.ExceptionLogger;
+import xyz.cf4jc.Arguments;
+import xyz.cf4jc.Command;
+
+import java.awt.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.concurrent.TimeUnit;
+
+
+public class HallDiamondsCommand extends Command {
+
+    public HallDiamondsCommand() {
+        super("halldiamantes", "halldiamantes", "get diamonds highscores.");
+    }
+
+    @Override
+    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+
+        EmbedBuilder embed = new EmbedBuilder()
+                .setColor(new Color(243, 189, 30))
+                .setTitle("Hall de diamantes");
+
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT users.username, users_currency.amount FROM users, users_currency WHERE users_currency.type = 5 AND users.id = users_currency.user_id AND users.rank IN ("+ Main.getConfig().getValue("hall_allowed_ranks")+") ORDER BY users_currency.amount DESC LIMIT "+Main.getConfig().getValue("hall_limit"))) {
+            try (ResultSet set = statement.executeQuery()) {
+                while (set.next()) {
+                    embed.addInlineField(set.getString("username"), set.getString("amount")+" diamantes");
+                }
+            }
+        } catch (SQLException e) {
+            Emulator.getLogging().logSQLException(e);
+        }
+
+        channel.sendMessage(embed)
+        .exceptionally(ExceptionLogger.get());
+
+    }
+}

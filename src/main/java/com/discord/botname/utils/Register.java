@@ -40,6 +40,10 @@ public class Register implements EventListener {
         Main.getConfig().register("verification_channel_id", "0");
         Main.getConfig().register("verification_role_id", "0");
         Main.getConfig().register("server_id", "0");
+        Main.getConfig().register("hall_allowed_ranks", "1,2,3,4,5,6,7,8,9,10");
+        Main.getConfig().register("hall_limit", "6");
+        Main.getConfig().register("hall_gotw_id", "103");
+
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");
         Main.getConfig().register("log_chat_channel_id", "0");

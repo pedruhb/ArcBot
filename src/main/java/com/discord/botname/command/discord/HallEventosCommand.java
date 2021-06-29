@@ -1,0 +1,49 @@
+package com.discord.botname.command.discord;
+
+import com.discord.botname.Main;
+import com.eu.habbo.Emulator;
+import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.message.embed.EmbedBuilder;
+import org.javacord.api.entity.server.Server;
+import org.javacord.api.entity.user.User;
+import org.javacord.api.event.message.MessageCreateEvent;
+import org.javacord.api.util.logging.ExceptionLogger;
+import xyz.cf4jc.Arguments;
+import xyz.cf4jc.Command;
+
+import java.awt.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+
+
+public class HallEventosCommand extends Command {
+
+    public HallEventosCommand() {
+        super("halleventos", "halleventos", "get events highscores.");
+    }
+
+    @Override
+    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+
+        EmbedBuilder embed = new EmbedBuilder()
+                .setColor(new Color(243, 189, 30))
+                .setTitle("Hall de Eventos");
+
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+             PreparedStatement statement = connection.prepareStatement("SELECT username, game_level FROM users WHERE rank IN ("+ Main.getConfig().getValue("hall_allowed_ranks")+") ORDER BY game_level DESC LIMIT "+Main.getConfig().getValue("hall_limit"))) {
+            try (ResultSet set = statement.executeQuery()) {
+                while (set.next()) {
+                    embed.addInlineField(set.getString("username"), set.getString("game_level")+" pontos");
+                }
+            }
+        } catch (SQLException e) {
+            Emulator.getLogging().logSQLException(e);
+        }
+
+        channel.sendMessage(embed)
+        .exceptionally(ExceptionLogger.get());
+
+    }
+}
