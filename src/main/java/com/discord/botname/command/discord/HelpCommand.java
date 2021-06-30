@@ -1,5 +1,7 @@
 package com.discord.botname.command.discord;
 
+import com.discord.botname.Main;
+
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
@@ -34,6 +36,9 @@ public class HelpCommand extends Command {
             String description = simpleCommand.description;
             embed.addField("**__" + usage + "__**", description);
         }
-        channel.sendMessage(embed).join();
+        channel.sendMessage(embed).exceptionally(e -> {
+            Main.LOGGER.error("unable to run HelpCommand", e);
+            return null;
+          });;
     }
 }

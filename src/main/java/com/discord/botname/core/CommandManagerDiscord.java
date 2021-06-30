@@ -12,6 +12,7 @@ public class CommandManagerDiscord {
     private static final Logger LOGGER = LoggerFactory.getLogger(CommandManagerDiscord.class);
 
     public void Handle(){
+    
         CommandHandler registry = new CommandHandler(Main.getApi(), Main.getConfig().getValue("prefix"));
 
         registry.registerCommand(new UsersOnlinesCommand());

@@ -8,7 +8,6 @@ import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import org.javacord.api.util.logging.ExceptionLogger;
 import xyz.cf4jc.Arguments;
 import xyz.cf4jc.Command;
 
@@ -42,8 +41,10 @@ public class AboutCommand extends Command {
                 .addInlineField("Total Memory", Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB")
                 .addField("Uptime", day + (day > 1 ? " days, " : " day, ") + hours + (hours > 1 ? " hours, " : " hour, ") + minute + (minute > 1 ? " minutes, " : " minute, ") + second + (second > 1 ? " seconds!" : " second!"));
 
-        channel.sendMessage(embed)
-        .exceptionally(ExceptionLogger.get());
+        channel.sendMessage(embed).exceptionally(e -> {
+            Main.LOGGER.error("unable to run AboutCommand", e);
+            return null;
+          });
 
     }
 }

@@ -54,7 +54,10 @@ if (!habbo.getHabboInfo().isOnline()) {
 } else if (habbo.getHabboInfo().getCurrentRoom() != null) {
     profile.addField(Main.getTexts().getValue("cmd.userprofile.room"), habbo.getHabboInfo().getCurrentRoom().getName(), false);
 }
-channel.sendMessage(profile);
+channel.sendMessage(profile).exceptionally(e -> {
+    Main.LOGGER.error("unable to run UserProfileCommand", e);
+    return null;
+  });
 }
        
         

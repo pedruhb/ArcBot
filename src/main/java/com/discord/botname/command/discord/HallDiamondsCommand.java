@@ -2,13 +2,11 @@ package com.discord.botname.command.discord;
 
 import com.discord.botname.Main;
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.catalog.CatalogManager;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import org.javacord.api.util.logging.ExceptionLogger;
 import xyz.cf4jc.Arguments;
 import xyz.cf4jc.Command;
 
@@ -17,7 +15,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.concurrent.TimeUnit;
 
 
 public class HallDiamondsCommand extends Command {
@@ -41,11 +38,15 @@ public class HallDiamondsCommand extends Command {
                 }
             }
         } catch (SQLException e) {
-            Emulator.getLogging().logSQLException(e);
+          
+            Main.LOGGER.error("unable to run HallDiamondsCommand", e);
+            
         }
 
-        channel.sendMessage(embed)
-        .exceptionally(ExceptionLogger.get());
+        channel.sendMessage(embed).exceptionally(e -> {
+            Main.LOGGER.error("unable to run HallDiamondsCommand", e);
+            return null;
+          });
 
     }
 }

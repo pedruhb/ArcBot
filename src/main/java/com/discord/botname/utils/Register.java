@@ -1,6 +1,5 @@
 package com.discord.botname.utils;
 
-import com.discord.botname.core.PermissionsManager;
 import com.eu.habbo.Emulator;
 import com.discord.botname.Main;
 import com.eu.habbo.plugin.EventHandler;
