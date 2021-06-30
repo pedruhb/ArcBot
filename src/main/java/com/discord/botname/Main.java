@@ -4,11 +4,15 @@ import com.discord.botname.core.*;
 import com.discord.botname.logger.UserLogger;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
+import com.eu.habbo.plugin.events.emulator.EmulatorStoppedEvent;
+
 import org.javacord.api.DiscordApi;
 import org.javacord.api.DiscordApiBuilder;
 import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import com.discord.botname.utils.ChannelCounter;
 import com.discord.botname.utils.Register;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
@@ -40,8 +44,24 @@ public class Main extends HabboPlugin implements EventListener {
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
         CommandManagerHotel.checkDatabase();
         CommandManagerHotel.Handle();
+        /// Emulator started message
+        if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
+            String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
+            getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
+                    sendMessage(Main.getTexts().getValue("started_message").replace("%DATE%", date));
+        }
     }
-
+    @EventHandler
+    public static void onEmulatorStopped(EmulatorStoppedEvent event) throws Exception {
+      LOGGER.info("[ArcBot] Stopping..."); 
+        Main.getApi().disconnect();
+        /// Emulator started message
+        if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
+            String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
+            getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
+                    sendMessage(Main.getTexts().getValue("stopped_message").replace("%DATE%", date));
+        }
+    }
     @Override
     public void onEnable() throws Exception {
 
@@ -55,6 +75,7 @@ public class Main extends HabboPlugin implements EventListener {
         Emulator.getPluginManager().registerEvents(INSTANCE, this);
         Emulator.getPluginManager().registerEvents(INSTANCE, new Register());
         Emulator.getPluginManager().registerEvents(INSTANCE, new UserLogger());
+        Emulator.getPluginManager().registerEvents(INSTANCE, new ChannelCounter());
 
         /// Check debug
         if(Main.getConfig().getBoolean("debug.enabled")) FallbackLoggerConfiguration.setDebug(true);
@@ -70,16 +91,10 @@ public class Main extends HabboPlugin implements EventListener {
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
 
-        /// Emulator started message
-        if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
-            String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
-            getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(Main.getTexts().getValue("started").replace("%DATE%", date));
-        }
 
         getApi().addServerJoinListener(event -> LOGGER.info("Joined server " + event.getServer().getName()));
         getApi().addServerLeaveListener(event -> LOGGER.info("Left server " + event.getServer().getName()));
-    }
+             }
 
     public static ConfigurationManager getConfig() {
         return config;

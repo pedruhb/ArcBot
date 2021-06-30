@@ -25,20 +25,17 @@ public class UserProfileCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
        
-        if (args.get(1) == null){
-            event.getMessage().reply(Main.getTexts().getValue("cmd.userprofile.none"));
+        if (args.size() < 1){
+            channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.none"));
              return;
     }
             Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(args.get(1));
 
             if(habbo == null){
-                
-                 habbo = Emulator.getGameEnvironment().getHabboManager().loadHabbo(args.get(1));
-                 if(habbo == null){
-                 event.getMessage().reply(Main.getTexts().getValue("cmd.userprofile.not_found"));
+                    channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.not_found"));
                  return;
-                 }
             }
+            // @TODO UserManager to get offline users profile
         EmbedBuilder profile = new EmbedBuilder()
         .setTitle(Main.getTexts().getValue("cmd.userprofile.title").replace("%USERNAME%", habbo.getHabboInfo().getUsername()))
         .addField(Main.getTexts().getValue("cmd.userprofile.motto"), habbo.getHabboInfo().getMotto(), false)

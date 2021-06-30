@@ -22,8 +22,6 @@ public class HelpCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
-
-        
     EmbedBuilder embed = new EmbedBuilder()
                 .setTitle("Commands");
 

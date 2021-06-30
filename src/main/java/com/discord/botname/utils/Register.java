@@ -14,10 +14,11 @@ public class Register implements EventListener {
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws IOException {
 
         //// Register Texts
-        Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
-        Main.getTexts().register("started", "The emulator was turned on at %DATE%.");
-
         
+        Main.getTexts().register("started_message", "The emulator was turned on at %DATE%.");
+        Main.getTexts().register("stopped_message", "The emulator was turned off at %DATE%.");
+        
+        Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
         Main.getTexts().register("cmd.userprofile.none", "You need mention someone.");
         Main.getTexts().register("cmd.userprofile.not_found", "User not found!");
         Main.getTexts().register("cmd.userprofile.title", "%USERNAME%'s profile");
@@ -32,6 +33,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.lastlogin", "LastLogin:");
         Main.getTexts().register("cmd.userprofile.room", "Room:");
         
+        Main.getTexts().register("usercount_text", "Online users: %COUNT%");
         
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
@@ -40,9 +42,11 @@ public class Register implements EventListener {
         Main.getConfig().register("verification_channel_id", "0");
         Main.getConfig().register("verification_role_id", "0");
         Main.getConfig().register("server_id", "0");
+        Main.getConfig().register("usercount_channel_id", "0");
         Main.getConfig().register("hall_allowed_ranks", "1,2,3,4,5,6,7,8,9,10");
         Main.getConfig().register("hall_limit", "6");
         Main.getConfig().register("hall_gotw_id", "103");
+
 
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");
