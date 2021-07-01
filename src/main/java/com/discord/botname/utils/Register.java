@@ -23,7 +23,7 @@ public class Register implements EventListener {
         Main.getTexts().register("log_started_message", "The emulator was turned on at %DATE%.");
         Main.getTexts().register("log_stopped_message", "The emulator was turned off at %DATE%.");
         Main.getTexts().register("log_take_photo_title", "%USERNAME% comprou uma nova foto!");
-        Main.getTexts().register("log_take_photo_description", "Que linda foto;Que fotogênico :o;Essa foto ficou maravilhosa!");
+        Main.getTexts().register("log_take_photo_description", "Que linda foto!;Que fotogênico :o;Essa foto ficou maravilhosa!;UAU!;Deve ter usado photoshop para ficar tão top assim!;Uma bela paisagem...");
         Main.getTexts().register("log_marketplace.sell.title", "%USERNAME% publicou um item na feira livre!");
         Main.getTexts().register("log_marketplace.buy.title", "%USERNAME% comprou um item na feira livre!");
         Main.getTexts().register("log_marketplace.item", "Item");

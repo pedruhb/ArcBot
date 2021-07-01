@@ -14,6 +14,10 @@ public class ReconnectApiCommand extends ConsoleCommand {
     @Override
     public void handle(String[] params) {
         Main.getApi().disconnect();
-        Main.api = new DiscordApiBuilder().setToken(Main.getConfig().getValue("token")).login().join();
+        Main.api = new DiscordApiBuilder()
+                .setToken(Main.getConfig().getValue("token"))
+                .setAllIntents()
+                .login()
+                .join();
     }
 }

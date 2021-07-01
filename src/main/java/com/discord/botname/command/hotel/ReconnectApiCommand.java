@@ -16,7 +16,11 @@ public class ReconnectApiCommand extends Command {
     @Override
     public boolean handle(GameClient gameClient, String[] params) {
         Main.getApi().disconnect();
-        Main.api = new DiscordApiBuilder().setToken(Main.getConfig().getValue("token")).login().join();
+        Main.api = new DiscordApiBuilder()
+                .setToken(Main.getConfig().getValue("token"))
+                .setAllIntents()
+                .login()
+                .join();
         gameClient.getHabbo().whisper(Main.getTexts().getValue("generic.success"), RoomChatMessageBubbles.ALERT);
         return true;
     }

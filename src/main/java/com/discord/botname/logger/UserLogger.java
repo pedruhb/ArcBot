@@ -91,8 +91,13 @@ public class UserLogger implements EventListener {
         if(Main.getConfig().getValue("log_camera_channel_id").length() > 15) {
             if (event.habbo.getHabboStats().cache.containsKey("LastPhotoLog")) {
                 Integer lastlog = Integer.getInteger(event.habbo.getHabboStats().cache.get("LastPhotoLog").toString());
-                if (lastlog + 10 > Emulator.getIntUnixTimestamp())
-                    return;
+                if ((lastlog + 10) > Emulator.getIntUnixTimestamp())
+                    return[
+
+
+
+
+                            ]
             }
 
             String[] texto = Main.getTexts().getValue("log_take_photo_description").split(";");
