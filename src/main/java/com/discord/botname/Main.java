@@ -62,7 +62,7 @@ public class Main extends HabboPlugin implements EventListener {
         /// Bot login
         api = new DiscordApiBuilder()
                 .setToken(Main.getConfig().getValue("token"))
-                .setIntents(Intent.GUILD_MEMBERS)
+                .setAllIntents()
                 .login()
                 .join();
 

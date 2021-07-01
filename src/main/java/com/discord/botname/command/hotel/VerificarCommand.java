@@ -44,6 +44,11 @@ public class VerificarCommand extends Command {
             }
             Role role = roleOpt.get();
 
+            if(user.getRoles(server).contains(role)){
+                gameClient.getHabbo().whisper("Você já está verificado.");
+                return true;
+            }
+
             Optional<ServerTextChannel> channelOpt = Main.getApi().getServerTextChannelById(Main.getConfig().getValue("verification_channel_id"));
             if(!channelOpt.isPresent()){
                 gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorchannel"));
