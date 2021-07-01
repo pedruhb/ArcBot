@@ -6,7 +6,10 @@ import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.permission.Role;
+import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
+
+import java.util.Optional;
 
 public class VerificarCommand extends Command {
 
@@ -20,27 +23,33 @@ public class VerificarCommand extends Command {
 
         if (params.length >= 2) {
 
-            String discord = params[1];
-
-            User user = Main.getApi().getServerById(Main.getConfig().getValue("server_id")).get().getMemberByDiscriminatedName(discord).get();
-
-            if(user == null){
-                gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.erroruser"), RoomChatMessageBubbles.ALERT);
+            Optional<Server> serverOpt = Main.getApi().getServerById(Main.getConfig().getValue("server_id"));
+            if(!serverOpt.isPresent()){
+                gameClient.getHabbo().whisper("Discord server error!", RoomChatMessageBubbles.ALERT);
                 return true;
             }
+            Server server = serverOpt.get();
 
-            ServerTextChannel channel = Main.getApi().getServerTextChannelById(Main.getConfig().getValue("verification_channel_id")).get();
-            Role role = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id")).get();
+            Optional<User> UserOpt = server.getMemberByDiscriminatedNameIgnoreCase(params[1]);
+            if(!UserOpt.isPresent()){
+                gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.erroruser"));
+                return true;
+            }
+            User user = UserOpt.get();
 
-            if(role == null){
+            Optional<Role> roleOpt = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id"));
+            if(!roleOpt.isPresent()){
                 gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorrole"));
                 return true;
             }
+            Role role = roleOpt.get();
 
-            if(channel == null){
+            Optional<ServerTextChannel> channelOpt = Main.getApi().getServerTextChannelById(Main.getConfig().getValue("verification_channel_id"));
+            if(!channelOpt.isPresent()){
                 gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorchannel"));
                 return true;
             }
+            ServerTextChannel channel = channelOpt.get();
 
             user.updateNickname(channel.getServer(), gameClient.getHabbo().getHabboInfo().getUsername(), "Automatic Bot Verification");
             user.addRole(role, "Automatic Bot Verification");
@@ -48,7 +57,7 @@ public class VerificarCommand extends Command {
             .exceptionally(e -> {
                 Main.LOGGER.error("unable to run VerificarCommand", e);
                 return null;
-              });
+            });
 
             gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.ok"), RoomChatMessageBubbles.ALERT);
             return true;

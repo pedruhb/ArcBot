@@ -12,6 +12,7 @@ import xyz.cf4jc.Arguments;
 import xyz.cf4jc.Command;
 
 import java.util.Map;
+import java.util.Optional;
 
 
 public class VerificarCommand extends Command {
@@ -52,18 +53,22 @@ public class VerificarCommand extends Command {
 
             if(habbo2.getHabboStats().cache.get("BOTVER").equals(codigoSecreto)){
 
-                Role role = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id")).get();
-                user.updateNickname(channel.getServer(), habbo2.getHabboInfo().getUsername(), "Automatic Bot Verification");
-                user.addRole(role, "Automatic Bot Verification");
+                Optional<Role> roleOpt = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id"));
+                if(roleOpt.isPresent()) {
+                    Role role = roleOpt.get();
+                    user.updateNickname(channel.getServer(), habbo2.getHabboInfo().getUsername(), "Automatic Bot Verification");
+                    user.addRole(role, "Automatic Bot Verification");
 
-                channel.sendMessage(Main.getTexts().getValue("cmd.verify.success").replace("%USERNAME%", habbo2.getHabboInfo().getUsername()))
-                .exceptionally(e -> {
-                    Main.LOGGER.error("Unable to run VerificarCommand", e);
-                    return null;
-                  });
+                    channel.sendMessage(Main.getTexts().getValue("cmd.verify.success").replace("%USERNAME%", habbo2.getHabboInfo().getUsername()))
+                            .exceptionally(e -> {
+                                Main.LOGGER.error("Unable to run VerificarCommand", e);
+                                return null;
+                            });
 
-                habbo2.getHabboStats().cache.remove("BOTVER");
-
+                    habbo2.getHabboStats().cache.remove("BOTVER");
+                } else {
+                    Main.LOGGER.error("Invalid Role.");
+                }
                 return;
             }
 

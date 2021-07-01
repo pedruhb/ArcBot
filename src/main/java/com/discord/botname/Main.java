@@ -3,12 +3,13 @@ package com.discord.botname;
 import com.discord.botname.core.*;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
-import com.eu.habbo.plugin.EventHandler;
-import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
-import com.eu.habbo.plugin.events.emulator.EmulatorStoppedEvent;
 
 import org.javacord.api.DiscordApi;
 import org.javacord.api.DiscordApiBuilder;
+import org.javacord.api.entity.channel.Channel;
+import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.intent.Intent;
+import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,9 +21,7 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 
-import java.text.SimpleDateFormat;
-import java.time.Instant;
-import java.util.Date;
+import java.util.Optional;
 
 public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
@@ -61,7 +60,11 @@ public class Main extends HabboPlugin implements EventListener {
         if(Main.getConfig().getBoolean("debug.enabled")) FallbackLoggerConfiguration.setDebug(true);
 
         /// Bot login
-        api = new DiscordApiBuilder().setToken(Main.getConfig().getValue("token")).login().join();
+        api = new DiscordApiBuilder()
+                .setToken(Main.getConfig().getValue("token"))
+                .setIntents(Intent.GUILD_MEMBERS)
+                .login()
+                .join();
 
         LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
 
@@ -90,6 +93,26 @@ public class Main extends HabboPlugin implements EventListener {
 
     public static DiscordApi getApi() {
         return api;
+    }
+
+    public static void sendChannelMessage(String channelId, String message){
+        Optional<Channel> channelOpt = Main.getApi().getChannelById(channelId);
+        if(!channelOpt.isPresent()) return;
+        Channel channel = channelOpt.get();
+        Optional<ServerTextChannel> stxOpt = channel.asServerTextChannel();
+        if(!stxOpt.isPresent()) return;
+        ServerTextChannel serverTextChannel = stxOpt.get();
+        serverTextChannel.sendMessage(message);
+    }
+
+    public static void sendChannelMessage(String channelId, EmbedBuilder embed){
+        Optional<Channel> channelOpt = Main.getApi().getChannelById(channelId);
+        if(!channelOpt.isPresent()) return;
+        Channel channel = channelOpt.get();
+        Optional<ServerTextChannel> stxOpt = channel.asServerTextChannel();
+        if(!stxOpt.isPresent()) return;
+        ServerTextChannel serverTextChannel = stxOpt.get();
+        serverTextChannel.sendMessage(embed);
     }
 
 }

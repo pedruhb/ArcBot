@@ -8,6 +8,9 @@ import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.UserDisconnectEvent;
 import com.eu.habbo.plugin.events.users.UserLoginEvent;
 
+import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.channel.ServerVoiceChannel;
+import org.javacord.api.entity.channel.ServerVoiceChannelUpdater;
 import org.javacord.api.entity.channel.VoiceChannel;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.util.logging.ExceptionLogger;
@@ -17,22 +20,24 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Optional;
 
 public class ChannelCounter implements EventListener {
 
     public static void updateChannel(Server server, long channelId, String newName) {
-        if(!server.getVoiceChannelById(channelId).isPresent()) return;
-        VoiceChannel voiceChannel = server.getVoiceChannelById(channelId).get();
-        if(!voiceChannel.asServerVoiceChannel().isPresent()) return;
-        voiceChannel.asServerVoiceChannel().get().updateName(newName).thenAcceptAsync(
-                vc -> { }).exceptionally(ExceptionLogger.get());
+        ServerVoiceChannel channel = server.getVoiceChannelById(channelId).get();
+        new ServerVoiceChannelUpdater(channel)
+                .setName(newName)
+                .update();
     }
 
     /* Onlines Counter */
     @EventHandler
     public static void onLogin(UserLoginEvent event) throws IOException {
         if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
-        Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
+        Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
+        if(!serverOpt.isPresent()) return;
+        Server server = serverOpt.get();
         String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()));
             if(server != null || UserCount != null)
             updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
@@ -41,7 +46,9 @@ public class ChannelCounter implements EventListener {
     @EventHandler
     public static void onDisconnect(UserDisconnectEvent event) {
         if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
-            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
+            Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
+            if(!serverOpt.isPresent()) return;
+            Server server = serverOpt.get();
             String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", ""+Emulator.getGameEnvironment().getHabboManager().getOnlineCount());
                 if(server != null || UserCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
@@ -52,8 +59,10 @@ public class ChannelCounter implements EventListener {
     @EventHandler
     public static void MarketPlaceItemSoldLog(MarketPlaceItemSoldEvent event) {
         if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
-            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
-            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+MarketplaceitemsOnSale()+1);
+            Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
+            if(!serverOpt.isPresent()) return;
+            Server server = serverOpt.get();
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
         }
@@ -62,8 +71,10 @@ public class ChannelCounter implements EventListener {
     @EventHandler
     public static void MarketPlaceItemOfferedLog(MarketPlaceItemOfferedEvent event) {
         if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
-            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
-            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+MarketplaceitemsOnSale()+1);
+            Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
+            if(!serverOpt.isPresent()) return;
+            Server server = serverOpt.get();
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
         }
@@ -86,20 +97,14 @@ public class ChannelCounter implements EventListener {
 
     /* Start counter */
     public static void Start() {
-
         if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
-            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
-            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+MarketplaceitemsOnSale()+1);
+            Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
+            if(!serverOpt.isPresent()) return;
+            Server server = serverOpt.get();
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
         }
-
-        if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
-            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
-            String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", ""+Emulator.getGameEnvironment().getHabboManager().getOnlineCount());
-            if(server != null || UserCount != null)
-                updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
-        }
-
     }
+
 }

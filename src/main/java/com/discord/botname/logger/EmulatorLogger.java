@@ -15,11 +15,15 @@ import com.eu.habbo.plugin.events.users.UserExecuteCommandEvent;
 import com.eu.habbo.plugin.events.users.UserLoginEvent;
 import com.eu.habbo.plugin.events.users.UserTalkEvent;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
+import org.javacord.api.entity.channel.Channel;
+import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.server.Server;
 
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.util.Date;
+import java.util.Optional;
 
 public class EmulatorLogger implements EventListener {
 
@@ -29,8 +33,7 @@ public class EmulatorLogger implements EventListener {
         CommandManagerHotel.Handle();
         if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
             String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(Main.getTexts().getValue("log_started_message").replace("%DATE%", date));
+            Main.sendChannelMessage(Main.getConfig().getValue("log_emulator_channel_id"), Main.getTexts().getValue("log_started_message").replace("%DATE%", date));
         }
         ChannelCounter.Start();
     }
@@ -39,8 +42,7 @@ public class EmulatorLogger implements EventListener {
         Main.LOGGER.info("[ArcBot] Stopping...");
         if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
             String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(Main.getTexts().getValue("log_stopped_message").replace("%DATE%", date));
+            Main.sendChannelMessage(Main.getConfig().getValue("log_emulator_channel_id"), Main.getTexts().getValue("log_stopped_message").replace("%DATE%", date));
         }
         Main.getApi().disconnect();
     }

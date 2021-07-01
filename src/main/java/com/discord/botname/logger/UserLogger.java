@@ -21,24 +21,21 @@ public class UserLogger implements EventListener {
     @EventHandler
     public static void ChatLog(UserTalkEvent event) throws IOException {
         if (Main.getConfig().getValue("log_chat_channel_id").length() > 15) {
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_chat_channel_id")).get().asServerTextChannel().get().
-                    sendMessage("Usuário " + event.habbo.getHabboInfo().getUsername() + " disse: " + event.chatMessage.getMessage());
+            Main.sendChannelMessage(Main.getConfig().getValue("log_chat_channel_id"), "Usuário " + event.habbo.getHabboInfo().getUsername() + " disse: " + event.chatMessage.getMessage());
         }
     }
 
     @EventHandler
     public static void ConnectLog(UserLoginEvent event) {
         if (Main.getConfig().getValue("log_connect_channel_id").length() > 15) {
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_connect_channel_id")).get().asServerTextChannel().get().
-                    sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de entrar no hotel!");
+            Main.sendChannelMessage(Main.getConfig().getValue("log_connect_channel_id"), "O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de entrar no hotel!");
         }
     }
 
     @EventHandler
     public static void DisconnectLog(UserDisconnectEvent event) {
         if (Main.getConfig().getValue("log_disconnect_channel_id").length() > 15) {
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_disconnect_channel_id")).get().asServerTextChannel().get().
-                    sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de sair do hotel!");
+            Main.sendChannelMessage(Main.getConfig().getValue("log_disconnect_channel_id"), "O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de sair do hotel!");
         }
     }
 
@@ -59,15 +56,11 @@ public class UserLogger implements EventListener {
             if(firstItem.isLimited())
                 embed.addField(Main.getTexts().getValue("log_catalog_buy.ltd"), Main.getTexts().getValue("log_catalog_buy.ltd.value").replace("%SELLS%", "" + event.catalogItem.getLimitedSells()).replace("%STACK%", "" + event.catalogItem.getLimitedStack()));
 
-
             if (Main.getConfig().getValue("log_purchase_channel_id").length() > 15 && !firstItem.isLimited()) {
-                Main.getApi().getChannelById(Main.getConfig().getValue("log_purchase_channel_id")).get().asServerTextChannel().get().
-                        sendMessage(embed);
+                Main.sendChannelMessage(Main.getConfig().getValue("log_purchase_channel_id"), embed);
             } else if (Main.getConfig().getValue("log_buyrare_channel_id").length() > 15 && firstItem.isLimited()) {
-                Main.getApi().getChannelById(Main.getConfig().getValue("log_buyrare_channel_id")).get().asServerTextChannel().get().
-                        sendMessage(embed);
+                Main.sendChannelMessage(Main.getConfig().getValue("log_buyrare_channel_id"), embed);
             }
-
         }
     }
 
@@ -75,7 +68,7 @@ public class UserLogger implements EventListener {
     public static void CommandLogs(UserExecuteCommandEvent event) {
         if(Main.getConfig().getValue("log_commands_channel_id").length() > 15) {
 
-            String message = "";
+            String message = ":";
             for (String s : event.params) {
                 message += s + " ";
             }
@@ -88,8 +81,7 @@ public class UserLogger implements EventListener {
                     .addInlineField(Main.getTexts().getValue("log_commands.success"), ""+event.isSuccess())
                     .addField(Main.getTexts().getValue("log_commands.params"), message);
 
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_purchase_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(embed);
+            Main.sendChannelMessage(Main.getConfig().getValue("log_purchase_channel_id"), embed);
 
         }
     }
@@ -111,8 +103,7 @@ public class UserLogger implements EventListener {
                     .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
                     .setThumbnail(event.url);
 
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_camera_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(embed);
+            Main.sendChannelMessage(Main.getConfig().getValue("log_camera_channel_id"), embed);
 
             event.habbo.getHabboStats().cache.put("LastPhotoLog", Emulator.getIntUnixTimestamp());
         }
@@ -129,8 +120,8 @@ public class UserLogger implements EventListener {
                     .addField(Main.getTexts().getValue("log_marketplace.item"), event.item.getBaseItem().getFullName())
                     .addField(Main.getTexts().getValue("log_marketplace.price"), event.price + " "+Main.getTexts().getValue("log_marketplace.currency"))
                     .addField(Main.getTexts().getValue("log_marketplace.ltd"), Main.getTexts().getValue("log_marketplace.ltd.value").replace("%SELLS%", ""+event.item.getLimitedSells()).replace("%STACK%", ""+event.item.getLimitedStack()));
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_marketplace_sell_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(embed);
+
+            Main.sendChannelMessage(Main.getConfig().getValue("log_marketplace_sell_channel_id"), embed);
         }
     }
 
@@ -147,9 +138,8 @@ public class UserLogger implements EventListener {
                     .addField(Main.getTexts().getValue("log_marketplace.ltd"), Main.getTexts().getValue("log_marketplace.ltd.value").replace("%SELLS%", ""+event.item.getLimitedSells()).replace("%STACK%", ""+event.item.getLimitedStack()))
                     .addField(Main.getTexts().getValue("log_marketplace.seller"), event.seller.getHabboInfo().getUsername());
 
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_marketplace_buy_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(embed);
+            Main.sendChannelMessage(Main.getConfig().getValue("log_marketplace_buy_channel_id"), embed);
+
         }
     }
-
 }
