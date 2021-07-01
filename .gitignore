@@ -1,23 +1,2 @@
-# volatile Gradle files
-/.gradle/
-/build/
 
-# Eclipse project files
-/.classpath
-/.project
-/.settings/
-
-# IntelliJ IDEA project files
-/.idea/
-/*/out/
-*.iml
-*.ipr
-*.iws
-
-# Visual Studio Code project files
-/.vscode/
-
-/target/
-*.jar
-target/botname-1.0.jar
-target/botname-1.0-jar-with-dependencies.jar
+*.class
