@@ -1,10 +1,8 @@
 package com.discord.botname.command.hotel;
 
-import com.discord.botname.Main;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
-import org.javacord.api.DiscordApiBuilder;
 
 import java.util.Random;
 

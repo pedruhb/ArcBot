@@ -4,16 +4,9 @@ import com.discord.botname.Main;
 import com.eu.habbo.habbohotel.commands.Command;
 import com.eu.habbo.habbohotel.gameclients.GameClient;
 import com.eu.habbo.habbohotel.rooms.RoomChatMessageBubbles;
-import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.permission.Role;
 import org.javacord.api.entity.user.User;
-import org.javacord.api.util.logging.ExceptionLogger;
-import org.javacord.core.entity.user.Member;
-
-import java.util.Random;
-
-import static com.discord.botname.Main.getApi;
 
 public class VerificarCommand extends Command {
 
@@ -53,7 +46,10 @@ public class VerificarCommand extends Command {
             user.addRole(role, "Automatic Bot Verification");
 
             channel.sendMessage("Olá "+gameClient.getHabbo().getHabboInfo().getUsername()+"! Obrigado por se verificar.")
-                    .exceptionally(ExceptionLogger.get());
+            .exceptionally(e -> {
+                Main.LOGGER.error("unable to run VerificarCommand", e);
+                return null;
+              });
 
             gameClient.getHabbo().whisper("Você foi verificado com sucesso!", RoomChatMessageBubbles.ALERT);
             return true;

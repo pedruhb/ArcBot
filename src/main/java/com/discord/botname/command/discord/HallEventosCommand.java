@@ -7,7 +7,6 @@ import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import org.javacord.api.util.logging.ExceptionLogger;
 import xyz.cf4jc.Arguments;
 import xyz.cf4jc.Command;
 
@@ -39,11 +38,13 @@ public class HallEventosCommand extends Command {
                 }
             }
         } catch (SQLException e) {
-            Emulator.getLogging().logSQLException(e);
+            Main.LOGGER.error("unable to run HallEventosCommand", e);
         }
 
-        channel.sendMessage(embed)
-        .exceptionally(ExceptionLogger.get());
+        channel.sendMessage(embed).exceptionally(e -> {
+            Main.LOGGER.error("unable to run HallEventosCommand", e);
+            return null;
+          });
 
     }
 }

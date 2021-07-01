@@ -23,8 +23,6 @@ public class HelpCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
-
-        
     EmbedBuilder embed = new EmbedBuilder()
                 .setTitle("Commands");
 
@@ -37,6 +35,9 @@ public class HelpCommand extends Command {
             String description = simpleCommand.description;
             embed.addField(Main.getConfig().getValue("prefix")+"**__" + usage + "__**", description);
         }
-        channel.sendMessage(embed).join();
+        channel.sendMessage(embed).exceptionally(e -> {
+            Main.LOGGER.error("unable to run HelpCommand", e);
+            return null;
+          });;
     }
 }

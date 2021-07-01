@@ -1,10 +1,11 @@
 package com.discord.botname.command.discord;
 
+import com.discord.botname.Main;
+
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import org.javacord.api.util.logging.ExceptionLogger;
 import xyz.cf4jc.Arguments;
 import xyz.cf4jc.Command;
 
@@ -17,7 +18,10 @@ public class PingPongCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
         channel.sendMessage("Pong!")
-        .exceptionally(ExceptionLogger.get());
+        .exceptionally(e -> {
+            Main.LOGGER.error("unable to run PingPongCommand", e);
+            return null;
+          });
     }
 
 }
