@@ -2,6 +2,7 @@ package com.discord.botname.logger;
 
 import com.discord.botname.Main;
 import com.discord.botname.core.CommandManagerHotel;
+import com.discord.botname.utils.ChannelCounter;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
@@ -31,6 +32,7 @@ public class EmulatorLogger implements EventListener {
             Main.getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
                     sendMessage(Main.getTexts().getValue("log_started_message").replace("%DATE%", date));
         }
+        ChannelCounter.Start();
     }
     @EventHandler
     public static void onEmulatorStopped(EmulatorStartShutdownEvent event) throws Exception {

@@ -3,6 +3,8 @@ import com.eu.habbo.Emulator;
 import com.discord.botname.Main;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
+import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemOfferedEvent;
+import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.UserDisconnectEvent;
 import com.eu.habbo.plugin.events.users.UserLoginEvent;
 
@@ -11,6 +13,10 @@ import org.javacord.api.entity.server.Server;
 import org.javacord.api.util.logging.ExceptionLogger;
 
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class ChannelCounter implements EventListener {
 
@@ -21,22 +27,79 @@ public class ChannelCounter implements EventListener {
         voiceChannel.asServerVoiceChannel().get().updateName(newName).thenAcceptAsync(
                 vc -> { }).exceptionally(ExceptionLogger.get());
     }
+
+    /* Onlines Counter */
     @EventHandler
     public static void onLogin(UserLoginEvent event) throws IOException {
-        if(Main.getConfig().getValue("usercount_channel_id").length() > 15) {
+        if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
         Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
         String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()));
             if(server != null || UserCount != null)
-            updateChannel(server, Long.valueOf(Main.getConfig().getValue("usercount_channel_id")), UserCount);
+            updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
         }
     }
     @EventHandler
     public static void onDisconnect(UserDisconnectEvent event) {
-        if(Main.getConfig().getValue("usercount_channel_id").length() > 15) {
+        if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
             Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
             String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", ""+Emulator.getGameEnvironment().getHabboManager().getOnlineCount());
                 if(server != null || UserCount != null)
-                updateChannel(server, Long.valueOf(Main.getConfig().getValue("usercount_channel_id")), UserCount);
-                 }
+                updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
+        }
+    }
+
+    /* Marketplace Counter */
+    @EventHandler
+    public static void MarketPlaceItemSoldLog(MarketPlaceItemSoldEvent event) {
+        if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
+            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+MarketplaceitemsOnSale()+1);
+            if(server != null || MarketplaceCount != null)
+                updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
+        }
+    }
+
+    @EventHandler
+    public static void MarketPlaceItemOfferedLog(MarketPlaceItemOfferedEvent event) {
+        if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
+            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+MarketplaceitemsOnSale()+1);
+            if(server != null || MarketplaceCount != null)
+                updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
+        }
+    }
+
+    public static int MarketplaceitemsOnSale() {
+        int number = 0;
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT COUNT(*) as number, AVG(price) as avg FROM marketplace_items INNER JOIN items ON marketplace_items.item_id = items.id INNER JOIN items_base ON items.item_id = items_base.id WHERE state = 1 AND timestamp >= ?")) {
+            statement.setInt(1, Emulator.getIntUnixTimestamp() - 172800);
+            try (ResultSet set = statement.executeQuery()) {
+                set.first();
+                number = set.getInt("number");
+            }
+        } catch (SQLException e) {
+            Main.LOGGER.error("Caught SQL exception", e);
+        }
+
+        return number;
+    }
+
+    /* Start counter */
+    public static void Start() {
+
+        if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
+            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+MarketplaceitemsOnSale()+1);
+            if(server != null || MarketplaceCount != null)
+                updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
+        }
+
+        if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
+            Server server = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id"))).get();
+            String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", ""+Emulator.getGameEnvironment().getHabboManager().getOnlineCount());
+            if(server != null || UserCount != null)
+                updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
+        }
+
     }
 }

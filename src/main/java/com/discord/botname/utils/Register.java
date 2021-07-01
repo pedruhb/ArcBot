@@ -15,10 +15,34 @@ public class Register implements EventListener {
         //// Generic
         Main.getTexts().register("generic.success", "Success!");
 
+        /// Channel Counter
+        Main.getTexts().register("usercount_text", "Online users: %COUNT%");
+        Main.getTexts().register("marketplacecount_text", "Avaiable Items: %COUNT%");
+
         //// Log's
         Main.getTexts().register("log_started_message", "The emulator was turned on at %DATE%.");
         Main.getTexts().register("log_stopped_message", "The emulator was turned off at %DATE%.");
+        Main.getTexts().register("log_take_photo_title", "%USERNAME% comprou uma nova foto!");
         Main.getTexts().register("log_take_photo_description", "Que linda foto;Que fotogênico :o;Essa foto ficou maravilhosa!");
+        Main.getTexts().register("log_marketplace.sell.title", "%USERNAME% publicou um item na feira livre!");
+        Main.getTexts().register("log_marketplace.buy.title", "%USERNAME% comprou um item na feira livre!");
+        Main.getTexts().register("log_marketplace.item", "Item");
+        Main.getTexts().register("log_marketplace.price", "Valor");
+        Main.getTexts().register("log_marketplace.ltd", "Lote");
+        Main.getTexts().register("log_marketplace.ltd.value", "%SELLS% de %STACK%");
+        Main.getTexts().register("log_marketplace.seller", "Vendedor");
+        Main.getTexts().register("log_marketplace.currency", "diamantes");
+
+        Main.getTexts().register("log_catalog_buy.title", "%USERNAME% realizou uma compra!");
+        Main.getTexts().register("log_catalog_buy.item", "Item");
+        Main.getTexts().register("log_catalog_buy.amount", "Quantidade");
+        Main.getTexts().register("log_catalog_buy.ltd", "Lote");
+        Main.getTexts().register("log_catalog_buy.ltd.value", "%SELLS% de %STACK%");
+
+        Main.getTexts().register("log_commands.title", "%USERNAME% utilizou um comando!");
+        Main.getTexts().register("log_commands.command", "Comando");
+        Main.getTexts().register("log_commands.params", "Params");
+        Main.getTexts().register("log_commands.success", "Sucesso?");
 
         /// Discord Commands
         Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
@@ -88,11 +112,13 @@ public class Register implements EventListener {
         Main.getConfig().register("verification_channel_id", "0");
         Main.getConfig().register("verification_role_id", "0");
         Main.getConfig().register("server_id", "0");
-        Main.getConfig().register("usercount_channel_id", "0");
+        Main.getConfig().register("count_user_channel_id", "0");
+        Main.getConfig().register("count_marketplace_channel_id", "0");
         Main.getConfig().register("hall_allowed_ranks", "1,2,3,4,5,6,7,8,9,10");
         Main.getConfig().register("hall_limit", "6");
         Main.getConfig().register("hall_gotw_id", "103");
         Main.getConfig().register("embed_color_hex", "#6cfd00");
+        Main.getConfig().register("furni_icon_url", "https://hubbiz.biz/swf/dcr/hof_furni/%ITEMNAME%_icon.png");
 
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");

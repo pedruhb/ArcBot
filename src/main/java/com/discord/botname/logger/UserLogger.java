@@ -20,7 +20,7 @@ public class UserLogger implements EventListener {
 
     @EventHandler
     public static void ChatLog(UserTalkEvent event) throws IOException {
-        if(Main.getConfig().getValue("log_chat_channel_id").length() > 15) {
+        if (Main.getConfig().getValue("log_chat_channel_id").length() > 15) {
             Main.getApi().getChannelById(Main.getConfig().getValue("log_chat_channel_id")).get().asServerTextChannel().get().
                     sendMessage("Usuário " + event.habbo.getHabboInfo().getUsername() + " disse: " + event.chatMessage.getMessage());
         }
@@ -28,7 +28,7 @@ public class UserLogger implements EventListener {
 
     @EventHandler
     public static void ConnectLog(UserLoginEvent event) {
-        if(Main.getConfig().getValue("log_connect_channel_id").length() > 15) {
+        if (Main.getConfig().getValue("log_connect_channel_id").length() > 15) {
             Main.getApi().getChannelById(Main.getConfig().getValue("log_connect_channel_id")).get().asServerTextChannel().get().
                     sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de entrar no hotel!");
         }
@@ -36,39 +36,61 @@ public class UserLogger implements EventListener {
 
     @EventHandler
     public static void DisconnectLog(UserDisconnectEvent event) {
-        if(Main.getConfig().getValue("log_disconnect_channel_id").length() > 15) {
+        if (Main.getConfig().getValue("log_disconnect_channel_id").length() > 15) {
             Main.getApi().getChannelById(Main.getConfig().getValue("log_disconnect_channel_id")).get().asServerTextChannel().get().
                     sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de sair do hotel!");
         }
     }
 
     @EventHandler
-    public static void BuyRareLog(UserCatalogItemPurchasedEvent event) {
-        if (Main.getConfig().getValue("log_buyrare_channel_id").length() > 15) {
-            if (event.catalogItem.getBaseItems().size() == 1) {
-                if (!event.catalogItem.isLimited())
-                    return;
-                HabboItem firstItem = (HabboItem) event.itemsList.toArray()[0];
+    public static void BuyItemLog(UserCatalogItemPurchasedEvent event) {
+        if (event.catalogItem.getBaseItems().size() == 1) {
+
+            HabboItem firstItem = (HabboItem) event.itemsList.toArray()[0];
+
+            EmbedBuilder embed = new EmbedBuilder()
+                    .setTitle(Main.getTexts().getValue("log_catalog_buy.title").replace("%USERNAME%", event.habbo.getHabboInfo().getUsername()))
+                    .setDescription("")
+                    .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
+                    .setThumbnail(Main.getConfig().getValue("furni_icon_url").replace("%ITEMNAME%", firstItem.getBaseItem().getName().replace("*", "_")))
+                    .addField(Main.getTexts().getValue("log_catalog_buy.item"), firstItem.getBaseItem().getName())
+                    .addField(Main.getTexts().getValue("log_catalog_buy.amount"), "" + event.itemsList.size());
+
+            if(firstItem.isLimited())
+                embed.addField(Main.getTexts().getValue("log_catalog_buy.ltd"), Main.getTexts().getValue("log_catalog_buy.ltd.value").replace("%SELLS%", "" + event.catalogItem.getLimitedSells()).replace("%STACK%", "" + event.catalogItem.getLimitedStack()));
+
+
+            if (Main.getConfig().getValue("log_purchase_channel_id").length() > 15 && !firstItem.isLimited()) {
+                Main.getApi().getChannelById(Main.getConfig().getValue("log_purchase_channel_id")).get().asServerTextChannel().get().
+                        sendMessage(embed);
+            } else if (Main.getConfig().getValue("log_buyrare_channel_id").length() > 15 && firstItem.isLimited()) {
                 Main.getApi().getChannelById(Main.getConfig().getValue("log_buyrare_channel_id")).get().asServerTextChannel().get().
-                        sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acaba de comprar o raro "+firstItem.getBaseItem().getFullName()+" lote "+firstItem.getLimitedSells()+" de "+event.catalogItem.getLimitedStack()+"!");
+                        sendMessage(embed);
             }
+
         }
     }
 
     @EventHandler
     public static void CommandLogs(UserExecuteCommandEvent event) {
         if(Main.getConfig().getValue("log_commands_channel_id").length() > 15) {
-            Main.getApi().getChannelById(Main.getConfig().getValue("log_commands_channel_id")).get().asServerTextChannel().get().
-                    sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de usar o comando "+event.command.getClass().getSimpleName());
-        }
-    }
 
-    @EventHandler
-    public static void PurchaseLog(UserCatalogFurnitureBoughtEvent event) {
-        if(Main.getConfig().getValue("log_purchase_channel_id").length() > 15) {
-            CatalogPage page = Emulator.getGameEnvironment().getCatalogManager().getCatalogPage(event.catalogItem.getPageId());
+            String message = "";
+            for (String s : event.params) {
+                message += s + " ";
+            }
+
+            EmbedBuilder embed = new EmbedBuilder()
+                    .setTitle(Main.getTexts().getValue("log_commands.title").replace("%USERNAME%", event.habbo.getHabboInfo().getUsername()))
+                    .setDescription("")
+                    .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
+                    .addInlineField(Main.getTexts().getValue("log_commands.command"), event.command.getClass().getSimpleName())
+                    .addInlineField(Main.getTexts().getValue("log_commands.success"), ""+event.isSuccess())
+                    .addField(Main.getTexts().getValue("log_commands.params"), message);
+
             Main.getApi().getChannelById(Main.getConfig().getValue("log_purchase_channel_id")).get().asServerTextChannel().get().
-                    sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de comprar "+event.catalogItem.getAmount()+"x "+event.catalogItem.getName()+" na página "+page.getCaption()+" do catálogo!");
+                    sendMessage(embed);
+
         }
     }
 
@@ -84,7 +106,7 @@ public class UserLogger implements EventListener {
             String[] texto = Main.getTexts().getValue("log_take_photo_description").split(";");
 
             EmbedBuilder embed = new EmbedBuilder()
-                    .setTitle(event.habbo.getHabboInfo().getUsername() + " comprou uma nova foto!")
+                    .setTitle(Main.getTexts().getValue("log_take_photo_title").replace("%USERNAME%", event.habbo.getHabboInfo().getUsername()))
                     .setDescription(texto[(int) (Math.random() * texto.length)])
                     .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
                     .setThumbnail(event.url);
@@ -100,14 +122,13 @@ public class UserLogger implements EventListener {
     public static void MarketPlaceItemOfferedLog(MarketPlaceItemOfferedEvent event) {
         if(Main.getConfig().getValue("log_marketplace_sell_channel_id").length() > 15) {
             EmbedBuilder embed = new EmbedBuilder()
-                    .setTitle(event.habbo.getHabboInfo().getUsername()+" publicou um item na feira livre!")
+                    .setTitle(Main.getTexts().getValue("log_marketplace.sell.title").replace("%USERNAME%", event.habbo.getHabboInfo().getUsername()))
                     .setDescription("")
                     .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
-                    .setThumbnail("https://hubbiz.biz/swf/dcr/hof_furni/"+event.item.getBaseItem().getName()+"_icon.png")
-                    .addField("Item", event.item.getBaseItem().getFullName())
-                    .addField("Valor", event.price + " diamantes")
-                    .addField("Lote", event.item.getLimitedSells()+" de "+event.item.getLimitedStack());
-
+                    .setThumbnail(Main.getConfig().getValue("furni_icon_url").replace("%ITEMNAME%", event.item.getBaseItem().getName().replace("*", "_")))
+                    .addField(Main.getTexts().getValue("log_marketplace.item"), event.item.getBaseItem().getFullName())
+                    .addField(Main.getTexts().getValue("log_marketplace.price"), event.price + " "+Main.getTexts().getValue("log_marketplace.currency"))
+                    .addField(Main.getTexts().getValue("log_marketplace.ltd"), Main.getTexts().getValue("log_marketplace.ltd.value").replace("%SELLS%", ""+event.item.getLimitedSells()).replace("%STACK%", ""+event.item.getLimitedStack()));
             Main.getApi().getChannelById(Main.getConfig().getValue("log_marketplace_sell_channel_id")).get().asServerTextChannel().get().
                     sendMessage(embed);
         }
@@ -117,21 +138,18 @@ public class UserLogger implements EventListener {
     public static void MarketPlaceItemSoldLog(MarketPlaceItemSoldEvent event) {
         if(Main.getConfig().getValue("log_marketplace_buy_channel_id").length() > 15) {
             EmbedBuilder embed = new EmbedBuilder()
-                    .setTitle(event.purchaser.getHabboInfo().getUsername()+" comprou um item na feira livre!")
+                    .setTitle(Main.getTexts().getValue("log_marketplace.buy.title").replace("%USERNAME%", event.purchaser.getHabboInfo().getUsername()))
                     .setDescription("")
                     .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
-                    .setThumbnail("https://hubbiz.biz/swf/dcr/hof_furni/"+event.item.getBaseItem().getName()+"_icon.png")
-                    .addField("Item", event.item.getBaseItem().getFullName())
-                    .addField("Valor", event.price + " diamantes")
-                    .addField("Lote", event.item.getLimitedSells()+" de "+event.item.getLimitedStack())
-                    .addField("Vendedor", event.seller.getHabboInfo().getUsername());
+                    .setThumbnail(Main.getConfig().getValue("furni_icon_url").replace("%ITEMNAME%", event.item.getBaseItem().getName().replace("*", "_")))
+                    .addField(Main.getTexts().getValue("log_marketplace.item"), event.item.getBaseItem().getFullName())
+                    .addField(Main.getTexts().getValue("log_marketplace.price"), event.price + " "+Main.getTexts().getValue("log_marketplace.currency"))
+                    .addField(Main.getTexts().getValue("log_marketplace.ltd"), Main.getTexts().getValue("log_marketplace.ltd.value").replace("%SELLS%", ""+event.item.getLimitedSells()).replace("%STACK%", ""+event.item.getLimitedStack()))
+                    .addField(Main.getTexts().getValue("log_marketplace.seller"), event.seller.getHabboInfo().getUsername());
 
             Main.getApi().getChannelById(Main.getConfig().getValue("log_marketplace_buy_channel_id")).get().asServerTextChannel().get().
                     sendMessage(embed);
         }
     }
-
-
-
 
 }
