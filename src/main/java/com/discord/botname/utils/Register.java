@@ -16,8 +16,6 @@ public class Register implements EventListener {
         //// Register Texts
         Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
         Main.getTexts().register("started", "The emulator was turned on at %DATE%.");
-
-        
         Main.getTexts().register("cmd.userprofile.none", "You need mention someone.");
         Main.getTexts().register("cmd.userprofile.not_found", "User not found!");
         Main.getTexts().register("cmd.userprofile.title", "%USERNAME%'s profile");
@@ -26,13 +24,12 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.duckets", "Duckets:");
         Main.getTexts().register("cmd.userprofile.diamonds", "Diamonds:");
         Main.getTexts().register("cmd.userprofile.online", "Is online:");
-        Main.getTexts().register("cmd.userprofile.achievementscore", "AchievementScore:");
+        Main.getTexts().register("cmd.userprofile.achievementscore", "Achievement Score:");
         Main.getTexts().register("cmd.userprofile.respects", "Respects:");
         Main.getTexts().register("cmd.userprofile.rank", "Rank:");
-        Main.getTexts().register("cmd.userprofile.lastlogin", "LastLogin:");
+        Main.getTexts().register("cmd.userprofile.lastlogin", "Last Login:");
         Main.getTexts().register("cmd.userprofile.room", "Room:");
-        
-        
+
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
         Main.getConfig().register("token", "YOURDISCORDTOKENHERE");
@@ -57,7 +54,6 @@ public class Register implements EventListener {
         /// Register Permissions
         Main.getPermissions().registerPermission("cmd_userson", "1");
 
-
         /* --- Hotel Commands -- */
         Emulator.getTexts().register("commands.keys.cmd_bot_reconnect", "bot_reconnect");
         Emulator.getTexts().register("commands.description.cmd_bot_reconnect", ":bot_reconnect");
@@ -67,7 +63,6 @@ public class Register implements EventListener {
         Emulator.getTexts().register("commands.description.cmd_bot_verificar_codigo", ":verificarcodigo");
         Emulator.getTexts().register("commands.keys.cmd_bot_verificar", "verificar");
         Emulator.getTexts().register("commands.description.cmd_bot_verificar", ":verificar");
-
 
         Main.LOGGER.info("[ArcBot] was successfully loaded!");
     }

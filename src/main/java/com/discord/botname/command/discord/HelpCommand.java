@@ -1,5 +1,6 @@
 package com.discord.botname.command.discord;
 
+import com.discord.botname.Main;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
@@ -34,7 +35,7 @@ public class HelpCommand extends Command {
                 usage = simpleCommand.syntax;
             }
             String description = simpleCommand.description;
-            embed.addField("**__" + usage + "__**", description);
+            embed.addField(Main.getConfig().getValue("prefix")+"**__" + usage + "__**", description);
         }
         channel.sendMessage(embed).join();
     }

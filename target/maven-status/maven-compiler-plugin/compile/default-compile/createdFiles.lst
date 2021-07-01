@@ -11,6 +11,7 @@ com\discord\botname\command\discord\HallGotwCommand.class
 com\discord\botname\command\hotel\ReconnectApiCommand.class
 com\discord\botname\command\discord\VerificarCommand.class
 com\discord\botname\command\console\ReconnectApiCommand.class
+com\discord\botname\command\discord\HelpCommand.class
 com\discord\botname\logger\UserLogger.class
 com\discord\botname\utils\Register.class
 com\discord\botname\command\discord\HallDiamondsCommand.class
@@ -19,5 +20,6 @@ com\discord\botname\command\hotel\VerificarCommand.class
 com\discord\botname\core\CommandManagerHotel.class
 com\discord\botname\command\discord\AboutCommand.class
 com\discord\botname\command\discord\HallEventosCommand.class
+com\discord\botname\command\discord\UserProfileCommand.class
 com\discord\botname\core\TextsManager.class
 com\discord\botname\command\console\ReloadBotCommand.class
