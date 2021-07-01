@@ -25,7 +25,7 @@ public class VerificarCommand extends Command {
             User user = Main.getApi().getServerById(Main.getConfig().getValue("server_id")).get().getMemberByDiscriminatedName(discord).get();
 
             if(user == null){
-                gameClient.getHabbo().whisper("Nenhum usuário encontrado!", RoomChatMessageBubbles.ALERT);
+                gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.erroruser"), RoomChatMessageBubbles.ALERT);
                 return true;
             }
 
@@ -33,29 +33,28 @@ public class VerificarCommand extends Command {
             Role role = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id")).get();
 
             if(role == null){
-                gameClient.getHabbo().whisper("ID do cargo de verificado inválido! verifique as configurações do bot.");
+                gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorrole"));
                 return true;
             }
 
             if(channel == null){
-                gameClient.getHabbo().whisper("ID do canal de verificações inválido! verifique as configurações do bot.");
+                gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorchannel"));
                 return true;
             }
 
             user.updateNickname(channel.getServer(), gameClient.getHabbo().getHabboInfo().getUsername(), "Automatic Bot Verification");
             user.addRole(role, "Automatic Bot Verification");
-
             channel.sendMessage("Olá "+gameClient.getHabbo().getHabboInfo().getUsername()+"! Obrigado por se verificar.")
             .exceptionally(e -> {
                 Main.LOGGER.error("unable to run VerificarCommand", e);
                 return null;
               });
 
-            gameClient.getHabbo().whisper("Você foi verificado com sucesso!", RoomChatMessageBubbles.ALERT);
+            gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.ok"), RoomChatMessageBubbles.ALERT);
             return true;
 
         } else {
-            gameClient.getHabbo().whisper("Use o comando com o seu discord, exemplo: :verificar PedroHB#9569", RoomChatMessageBubbles.ALERT);
+            gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorparams"), RoomChatMessageBubbles.ALERT);
             return true;
         }
     }

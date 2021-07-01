@@ -31,6 +31,11 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.rank", "Rank:");
         Main.getTexts().register("cmd.userprofile.lastlogin", "Last Login:");
         Main.getTexts().register("cmd.userprofile.room", "Room:");
+        Main.getTexts().register("cmd.hotel.verify.erroruser", "Nenhum usuário encontrado!");
+        Main.getTexts().register("cmd.hotel.verify.errorrole", "ID do cargo de verificado inválido! verifique as configurações do bot.");
+        Main.getTexts().register("cmd.hotel.verify.errorchannel", "ID do canal de verificações inválido! verifique as configurações do bot.");
+        Main.getTexts().register("cmd.hotel.verify.errorparams", "Use o comando com o seu discord, exemplo: :verificar PedroHB#9569");
+        Main.getTexts().register("cmd.hotel.verify.ok", "Você foi verificado com sucesso!");
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
         Main.getConfig().register("token", "YOURDISCORDTOKENHERE");

@@ -18,6 +18,7 @@ com\discord\botname\command\discord\HallDiamondsCommand.class
 com\discord\botname\command\hotel\VerificarCodigoCommand.class
 com\discord\botname\command\hotel\VerificarCommand.class
 com\discord\botname\core\CommandManagerHotel.class
+com\discord\botname\utils\ChannelCounter.class
 com\discord\botname\command\discord\AboutCommand.class
 com\discord\botname\command\discord\HallEventosCommand.class
 com\discord\botname\command\discord\UserProfileCommand.class
