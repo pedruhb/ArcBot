@@ -20,7 +20,7 @@ import java.sql.SQLException;
 public class HallDiamondsCommand extends Command {
 
     public HallDiamondsCommand() {
-        super("halldiamantes", "halldiamantes", "get diamonds highscores.");
+        super(Main.getTexts().getValue("cmd.halldiamonds.key"), Main.getTexts().getValue("cmd.halldiamonds.key"), Main.getTexts().getValue("cmd.halldiamonds.desc"));
     }
 
     @Override

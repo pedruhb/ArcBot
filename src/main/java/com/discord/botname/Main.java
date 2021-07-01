@@ -94,7 +94,8 @@ public class Main extends HabboPlugin implements EventListener {
 
         getApi().addServerJoinListener(event -> LOGGER.info("Joined server " + event.getServer().getName()));
         getApi().addServerLeaveListener(event -> LOGGER.info("Left server " + event.getServer().getName()));
-             }
+
+    }
 
     public static ConfigurationManager getConfig() {
         return config;

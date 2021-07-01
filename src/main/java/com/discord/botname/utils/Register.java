@@ -36,6 +36,32 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.hotel.verify.errorchannel", "ID do canal de verificações inválido! verifique as configurações do bot.");
         Main.getTexts().register("cmd.hotel.verify.errorparams", "Use o comando com o seu discord, exemplo: :verificar PedroHB#9569");
         Main.getTexts().register("cmd.hotel.verify.ok", "Você foi verificado com sucesso!");
+        Main.getTexts().register("cmd.hotel.verifycode.ok", "Use o comando abaixo no canal de verificação");
+        Main.getTexts().register("generic.success", "Success!");
+        Main.getTexts().register("cmd.verificar.key", "Success!");
+
+        /// Commands Keys
+        Main.getTexts().register("cmd.verificar.key", "verificar");
+        Main.getTexts().register("cmd.userson.key", "userson");
+        Main.getTexts().register("cmd.userprofile.key", "userprofile");
+        Main.getTexts().register("cmd.ping.key", "ping");
+        Main.getTexts().register("cmd.help.key", "help");
+        Main.getTexts().register("cmd.hallgotw.key", "hallgotw");
+        Main.getTexts().register("cmd.halleventos.key", "halleventos");
+        Main.getTexts().register("cmd.halldiamonds.key", "halldiamantes");
+        Main.getTexts().register("cmd.about.key", "about");
+
+        /// Commands Description
+        Main.getTexts().register("cmd.verificar.desc", "Check your account.");
+        Main.getTexts().register("cmd.userson.desc", "Get the amount of users online");
+        Main.getTexts().register("cmd.userprofile.desc", "Get User Profile");
+        Main.getTexts().register("cmd.ping.desc", "Ping? Pong!");
+        Main.getTexts().register("cmd.help.desc", "See the list of bot commands");
+        Main.getTexts().register("cmd.hallgotw.desc", "Get the ranking of users with the most gotw");
+        Main.getTexts().register("cmd.halleventos.desc", "Get the ranking of users with more event points");
+        Main.getTexts().register("cmd.halldiamonds.desc", "Get ranking of users with more diamonds");
+        Main.getTexts().register("cmd.about.desc", "Get some hotel status");
+
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
         Main.getConfig().register("token", "YOURDISCORDTOKENHERE");

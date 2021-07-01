@@ -17,7 +17,7 @@ public class HelpCommand extends Command {
     private final CommandHandler commandHandler;
 
     public HelpCommand(CommandHandler commandHandler) {
-        super("help", "help", "get help.");
+        super(Main.getTexts().getValue("cmd.help.key"), Main.getTexts().getValue("cmd.help.key"), Main.getTexts().getValue("cmd.help.desc"));
         this.commandHandler = commandHandler;
     }
 

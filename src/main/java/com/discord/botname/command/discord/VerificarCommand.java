@@ -17,7 +17,7 @@ import java.util.Map;
 public class VerificarCommand extends Command {
 
     public VerificarCommand() {
-        super("verificar", "verificar", "verificar codigo - verifica a sua conta.");
+        super( Main.getTexts().getValue("cmd.verificar.key"), Main.getTexts().getValue("cmd.verificar.key"), Main.getTexts().getValue("cmd.verificar.desc"));
     }
 
     @Override

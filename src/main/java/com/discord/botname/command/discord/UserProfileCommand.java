@@ -19,7 +19,7 @@ import xyz.cf4jc.Command;
 public class UserProfileCommand extends Command {
 
     public UserProfileCommand() {
-        super("userprofile", "userprofile", "sends profile.");
+        super(Main.getTexts().getValue("cmd.userprofile.key"), Main.getTexts().getValue("cmd.userprofile.key"), Main.getTexts().getValue("cmd.userprofile.desc"));
     }
 
     @Override
@@ -35,7 +35,8 @@ public class UserProfileCommand extends Command {
                     channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.not_found"));
                  return;
             }
-            // @TODO UserManager to get offline users profile
+
+
         EmbedBuilder profile = new EmbedBuilder()
         .setTitle(Main.getTexts().getValue("cmd.userprofile.title").replace("%USERNAME%", habbo.getHabboInfo().getUsername()))
         .addField(Main.getTexts().getValue("cmd.userprofile.motto"), habbo.getHabboInfo().getMotto(), false)

@@ -12,7 +12,7 @@ import xyz.cf4jc.Command;
 public class PingPongCommand extends Command {
 
     public PingPongCommand() {
-        super("ping", "ping", "sends the pong.");
+        super(Main.getTexts().getValue("cmd.ping.key"), Main.getTexts().getValue("cmd.ping.key"), Main.getTexts().getValue("cmd.ping.desc"));
     }
 
     @Override
