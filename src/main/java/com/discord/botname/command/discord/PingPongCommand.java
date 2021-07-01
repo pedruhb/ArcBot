@@ -23,5 +23,4 @@ public class PingPongCommand extends Command {
             return null;
           });
     }
-
 }

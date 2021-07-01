@@ -12,11 +12,14 @@ public class Register implements EventListener {
     @EventHandler
     public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws IOException {
 
-        //// Register Texts
-        
+        //// Generic
+        Main.getTexts().register("generic.success", "Success!");
+
+        //// Log's
         Main.getTexts().register("started_message", "The emulator was turned on at %DATE%.");
         Main.getTexts().register("stopped_message", "The emulator was turned off at %DATE%.");
-        
+
+        /// Discord Commands
         Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
         Main.getTexts().register("cmd.userprofile.none", "You need mention someone.");
         Main.getTexts().register("cmd.userprofile.not_found", "User not found!");
@@ -31,14 +34,30 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.rank", "Rank:");
         Main.getTexts().register("cmd.userprofile.lastlogin", "Last Login:");
         Main.getTexts().register("cmd.userprofile.room", "Room:");
+        Main.getTexts().register("cmd.verify.invalid", "Código de verificação inválido! entre no hotel e use o comando :verificar para obter o seu código.");
+        Main.getTexts().register("cmd.verify.success", "Hi %USERNAME%, thanks for verifying your account.");
+
+        /// Hotel Commands
         Main.getTexts().register("cmd.hotel.verify.erroruser", "Nenhum usuário encontrado!");
         Main.getTexts().register("cmd.hotel.verify.errorrole", "ID do cargo de verificado inválido! verifique as configurações do bot.");
         Main.getTexts().register("cmd.hotel.verify.errorchannel", "ID do canal de verificações inválido! verifique as configurações do bot.");
         Main.getTexts().register("cmd.hotel.verify.errorparams", "Use o comando com o seu discord, exemplo: :verificar PedroHB#9569");
         Main.getTexts().register("cmd.hotel.verify.ok", "Você foi verificado com sucesso!");
         Main.getTexts().register("cmd.hotel.verifycode.ok", "Use o comando abaixo no canal de verificação");
-        Main.getTexts().register("generic.success", "Success!");
-        Main.getTexts().register("cmd.verificar.key", "Success!");
+
+        /// Currencys
+        Main.getTexts().register("currency.diamonds.name", "diamantes");
+        Main.getTexts().register("currency.duckets.name", "duckets");
+        Main.getTexts().register("currency.credits.name", "credits");
+        Main.getTexts().register("currency.gotws.name", "estrelas");
+        Main.getTexts().register("events.points.name", "pontos");
+
+        /// Embeds title
+        Main.getTexts().register("hall.gotw.title", "GOTW Points Hall");
+        Main.getTexts().register("hall.diamonds.title", "Diamonds Hall");
+        Main.getTexts().register("hall.events.title", "Events Hall");
+        Main.getTexts().register("help.title", "Commands");
+
 
         /// Commands Keys
         Main.getTexts().register("cmd.verificar.key", "verificar");
@@ -73,7 +92,6 @@ public class Register implements EventListener {
         Main.getConfig().register("hall_allowed_ranks", "1,2,3,4,5,6,7,8,9,10");
         Main.getConfig().register("hall_limit", "6");
         Main.getConfig().register("hall_gotw_id", "103");
-
 
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");

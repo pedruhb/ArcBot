@@ -27,5 +27,4 @@ public class UsersOnlinesCommand extends Command {
             return null;
           });
     }
-
 }

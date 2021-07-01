@@ -28,13 +28,13 @@ public class HallGotwCommand extends Command {
 
         EmbedBuilder embed = new EmbedBuilder()
                 .setColor(new Color(243, 189, 30))
-                .setTitle("Hall de GOTW");
+                .setTitle(Main.getTexts().getValue("hall.gotw.title"));
 
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT users.username, users_currency.amount FROM users, users_currency WHERE users_currency.type = "+Main.getConfig().getValue("hall_gotw_id")+" AND users.id = users_currency.user_id AND users.rank IN ("+ Main.getConfig().getValue("hall_allowed_ranks")+") ORDER BY users_currency.amount DESC LIMIT "+Main.getConfig().getValue("hall_limit"))) {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
-                    embed.addInlineField(set.getString("username"), set.getString("amount")+" estrelas");
+                    embed.addInlineField(set.getString("username"), set.getString("amount")+" "+Main.getTexts().getValue("currency.gotws.name"));
                 }
             }
         } catch (SQLException e) {

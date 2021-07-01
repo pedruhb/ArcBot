@@ -28,14 +28,14 @@ public class UserProfileCommand extends Command {
         if (args.size() < 1){
             channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.none"));
              return;
-    }
-            Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(args.get(1));
+        }
 
-            if(habbo == null){
-                    channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.not_found"));
-                 return;
-            }
+        Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(args.get(1));
 
+        if(habbo == null){
+            channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.not_found"));
+            return;
+        }
 
         EmbedBuilder profile = new EmbedBuilder()
         .setTitle(Main.getTexts().getValue("cmd.userprofile.title").replace("%USERNAME%", habbo.getHabboInfo().getUsername()))
@@ -44,22 +44,20 @@ public class UserProfileCommand extends Command {
         .addField(Main.getTexts().getValue("cmd.userprofile.duckets"), String.valueOf(habbo.getHabboInfo().getPixels()), true)
         .addField(Main.getTexts().getValue("cmd.userprofile.diamonds"), String.valueOf(habbo.getHabboInfo().getCurrencyAmount(Emulator.getConfig().getInt("seasonal.primary.type"))), true)
         .addField(Main.getTexts().getValue("cmd.userprofile.online"), habbo.getHabboInfo().isOnline() ? Emulator.getTexts().getValue("generic.yes") : Emulator.getTexts().getValue("generic.no"), true)
-       .addField(Main.getTexts().getValue("cmd.userprofile.achievementscore"), String.valueOf(habbo.getHabboInfo().getHabboStats().getAchievementScore()), true)
+        .addField(Main.getTexts().getValue("cmd.userprofile.achievementscore"), String.valueOf(habbo.getHabboInfo().getHabboStats().getAchievementScore()), true)
         .addField(Main.getTexts().getValue("cmd.userprofile.respects"), String.valueOf(habbo.getHabboInfo().getHabboStats().respectPointsReceived), true)
-        .setTimestamp(Instant.now());
-    profile.addField(Main.getTexts().getValue("cmd.userprofile.rank"), habbo.getHabboInfo().getRank().getName(), false);
+        .setTimestamp(Instant.now())
+        .addField(Main.getTexts().getValue("cmd.userprofile.rank"), habbo.getHabboInfo().getRank().getName(), false);
 
-if (!habbo.getHabboInfo().isOnline()) {
-    String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(habbo.getHabboInfo().getLastOnline() * 1000L));
-    profile.addField(Main.getTexts().getValue("cmd.userprofile.lastlogin"), date, false);
-} else if (habbo.getHabboInfo().getCurrentRoom() != null) {
-    profile.addField(Main.getTexts().getValue("cmd.userprofile.room"), habbo.getHabboInfo().getCurrentRoom().getName(), false);
-}
-channel.sendMessage(profile).exceptionally(e -> {
-    Main.LOGGER.error("unable to run UserProfileCommand", e);
-    return null;
-  });
-}
-       
-        
+        if (!habbo.getHabboInfo().isOnline()) {
+             String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(habbo.getHabboInfo().getLastOnline() * 1000L));
+             profile.addField(Main.getTexts().getValue("cmd.userprofile.lastlogin"), date, false);
+        } else if (habbo.getHabboInfo().getCurrentRoom() != null) {
+             profile.addField(Main.getTexts().getValue("cmd.userprofile.room"), habbo.getHabboInfo().getCurrentRoom().getName(), false);
+        }
+        channel.sendMessage(profile).exceptionally(e -> {
+            Main.LOGGER.error("unable to run UserProfileCommand", e);
+            return null;
+        });
     }
+}

@@ -28,13 +28,13 @@ public class HallEventosCommand extends Command {
 
         EmbedBuilder embed = new EmbedBuilder()
                 .setColor(new Color(243, 189, 30))
-                .setTitle("Hall de Eventos");
+                .setTitle(Main.getTexts().getValue("hall.events.title"));
 
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
              PreparedStatement statement = connection.prepareStatement("SELECT username, game_level FROM users WHERE rank IN ("+ Main.getConfig().getValue("hall_allowed_ranks")+") ORDER BY game_level DESC LIMIT "+Main.getConfig().getValue("hall_limit"))) {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
-                    embed.addInlineField(set.getString("username"), set.getString("game_level")+" pontos");
+                    embed.addInlineField(set.getString("username"), set.getString("game_level")+" "+Main.getTexts().getValue("events.points.name"));
                 }
             }
         } catch (SQLException e) {
