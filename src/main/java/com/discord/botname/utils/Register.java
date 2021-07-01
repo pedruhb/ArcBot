@@ -102,8 +102,10 @@ public class Register implements EventListener {
         Main.getConfig().register("log_buyrare_channel_id", "0");
         Main.getConfig().register("log_chat_channel_id", "0");
         Main.getConfig().register("log_commands_channel_id", "0");
-        Main.getConfig().register("log_marketplace_channel_id", "0");
+        Main.getConfig().register("log_marketplace_buy_channel_id", "0");
+        Main.getConfig().register("log_marketplace_sell_channel_id", "0");
         Main.getConfig().register("log_purchase_channel_id", "0");
+        Main.getConfig().register("log_camera_channel_id", "0");
         Main.getConfig().register("log_camera_channel_id", "0");
 
 

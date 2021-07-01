@@ -6,6 +6,7 @@ import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
+import com.eu.habbo.plugin.events.emulator.EmulatorStartShutdownEvent;
 import com.eu.habbo.plugin.events.emulator.EmulatorStoppedEvent;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.UserDisconnectEvent;
@@ -32,7 +33,7 @@ public class EmulatorLogger implements EventListener {
         }
     }
     @EventHandler
-    public static void onEmulatorStopped(EmulatorStoppedEvent event) throws Exception {
+    public static void onEmulatorStopped(EmulatorStartShutdownEvent event) throws Exception {
         Main.LOGGER.info("[ArcBot] Stopping...");
         if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
             String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
