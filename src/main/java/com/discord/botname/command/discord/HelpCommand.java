@@ -10,7 +10,7 @@ import xyz.cf4jc.Arguments;
 import xyz.cf4jc.Command;
 import xyz.cf4jc.CommandHandler;
 
-
+import java.awt.*;
 
 public class HelpCommand extends Command {
 
@@ -24,16 +24,16 @@ public class HelpCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
     EmbedBuilder embed = new EmbedBuilder()
-                .setTitle(Main.getTexts().getValue("help.title"));
+            .setTitle(Main.getTexts().getValue("help.title"))
+            .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")));
 
         for (Command simpleCommand : commandHandler.getCommands()) {
-
             String usage = simpleCommand.identifier;
             if (usage.isEmpty()) {
                 usage = simpleCommand.syntax;
             }
             String description = simpleCommand.description;
-            embed.addField("**__" + Main.getConfig().getValue("prefix") + usage + "__**", description);
+            embed.addField("**_" + Main.getConfig().getValue("prefix") + usage + "_**", description);
         }
         channel.sendMessage(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run HelpCommand", e);

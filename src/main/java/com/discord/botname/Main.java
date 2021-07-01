@@ -1,6 +1,7 @@
 package com.discord.botname;
 
 import com.discord.botname.core.*;
+import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
@@ -40,28 +41,6 @@ public class Main extends HabboPlugin implements EventListener {
     public void onDisable() throws Exception {
     }
 
-    @EventHandler
-    public static void onEmulatorLoaded(EmulatorLoadedEvent event) throws Exception {
-        CommandManagerHotel.checkDatabase();
-        CommandManagerHotel.Handle();
-        /// Emulator started message
-        if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
-            String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
-            getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(Main.getTexts().getValue("started_message").replace("%DATE%", date));
-        }
-    }
-    @EventHandler
-    public static void onEmulatorStopped(EmulatorStoppedEvent event) throws Exception {
-      LOGGER.info("[ArcBot] Stopping..."); 
-        Main.getApi().disconnect();
-        /// Emulator started message
-        if(Main.getConfig().getValue("log_emulator_channel_id").length() > 15) {
-            String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(Instant.now().getEpochSecond() * 1000L));
-            getApi().getChannelById(Main.getConfig().getValue("log_emulator_channel_id")).get().asServerTextChannel().get().
-                    sendMessage(Main.getTexts().getValue("stopped_message").replace("%DATE%", date));
-        }
-    }
     @Override
     public void onEnable() throws Exception {
 
@@ -72,7 +51,8 @@ public class Main extends HabboPlugin implements EventListener {
         INSTANCE = this;
 
         /// Register events
-        Emulator.getPluginManager().registerEvents(INSTANCE, this);
+        //Emulator.getPluginManager().registerEvents(INSTANCE, this);
+        Emulator.getPluginManager().registerEvents(INSTANCE, new EmulatorLogger());
         Emulator.getPluginManager().registerEvents(INSTANCE, new Register());
         Emulator.getPluginManager().registerEvents(INSTANCE, new UserLogger());
         Emulator.getPluginManager().registerEvents(INSTANCE, new ChannelCounter());
@@ -90,7 +70,6 @@ public class Main extends HabboPlugin implements EventListener {
 
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
-
 
         getApi().addServerJoinListener(event -> LOGGER.info("Joined server " + event.getServer().getName()));
         getApi().addServerLeaveListener(event -> LOGGER.info("Left server " + event.getServer().getName()));

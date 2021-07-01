@@ -1,13 +1,18 @@
 package com.discord.botname.logger;
 
 import com.discord.botname.Main;
+import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.catalog.CatalogPage;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.*;
+import com.eu.habbo.plugin.events.users.catalog.UserCatalogFurnitureBoughtEvent;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
+import org.javacord.api.entity.message.embed.EmbedBuilder;
 
+import java.awt.*;
 import java.io.IOException;
 
 public class UserLogger implements EventListener {
@@ -63,6 +68,39 @@ public class UserLogger implements EventListener {
             Main.getApi().getChannelById(Main.getConfig().getValue("log_marketplace_channel_id")).get().asServerTextChannel().get().
                     sendMessage("O Usuário " + event.purchaser.getHabboInfo().getUsername() + " acabou de comprar o item "+event.item.getBaseItem().getName()+" na feira livre.");
         }
+    }
+
+    @EventHandler
+    public static void PurchaseLog(UserCatalogFurnitureBoughtEvent event) {
+        if(Main.getConfig().getValue("log_purchase_channel_id").length() > 15) {
+            CatalogPage page = Emulator.getGameEnvironment().getCatalogManager().getCatalogPage(event.catalogItem.getPageId());
+            Main.getApi().getChannelById(Main.getConfig().getValue("log_purchase_channel_id")).get().asServerTextChannel().get().
+                    sendMessage("O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de comprar "+event.catalogItem.getAmount()+"x "+event.catalogItem.getName()+" na página "+page.getCaption()+" do catálogo!");
+        }
+    }
+
+    @EventHandler
+    public static void OnUserTakePhotoEvent(UserPurchasePictureEvent event) {
+
+        if(event.habbo.getHabboStats().cache.containsKey("LastPhotoLog")){
+            Integer lastlog = Integer.getInteger(event.habbo.getHabboStats().cache.get("LastPhotoLog").toString());
+            if(lastlog+10 > Emulator.getIntUnixTimestamp())
+                return;
+        }
+
+        String[] texto = Main.getTexts().getValue("log_take_photo_description").split(";");
+
+        EmbedBuilder embed = new EmbedBuilder()
+                .setTitle(event.habbo.getHabboInfo().getUsername()+" comprou uma nova foto!")
+                .setDescription(texto[(int)(Math.random()*texto.length)])
+                .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
+                .setThumbnail(event.url);
+
+        Main.getApi().getChannelById(Main.getConfig().getValue("log_camera_channel_id")).get().asServerTextChannel().get().
+                sendMessage(embed);
+
+        event.habbo.getHabboStats().cache.put("LastPhotoLog", Emulator.getIntUnixTimestamp());
+
     }
 
 }

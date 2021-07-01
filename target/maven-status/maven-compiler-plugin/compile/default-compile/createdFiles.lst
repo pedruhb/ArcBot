@@ -6,6 +6,7 @@ com\discord\botname\command\discord\UsersOnlinesCommand.class
 com\discord\botname\core\PermissionsManager.class
 com\discord\botname\command\hotel\ReloadBotCommand.class
 com\discord\botname\core\ConfigurationManager.class
+com\discord\botname\logger\EmulatorLogger.class
 com\discord\botname\core\Rank.class
 com\discord\botname\command\discord\HallGotwCommand.class
 com\discord\botname\command\hotel\ReconnectApiCommand.class

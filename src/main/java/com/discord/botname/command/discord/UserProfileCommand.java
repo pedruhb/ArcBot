@@ -1,5 +1,6 @@
 package com.discord.botname.command.discord;
 
+import java.awt.*;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.util.Date;
@@ -38,16 +39,17 @@ public class UserProfileCommand extends Command {
         }
 
         EmbedBuilder profile = new EmbedBuilder()
-        .setTitle(Main.getTexts().getValue("cmd.userprofile.title").replace("%USERNAME%", habbo.getHabboInfo().getUsername()))
-        .addField(Main.getTexts().getValue("cmd.userprofile.motto"), habbo.getHabboInfo().getMotto(), false)
-        .addField(Main.getTexts().getValue("cmd.userprofile.credits"), String.valueOf(habbo.getHabboInfo().getCredits()), true)
-        .addField(Main.getTexts().getValue("cmd.userprofile.duckets"), String.valueOf(habbo.getHabboInfo().getPixels()), true)
-        .addField(Main.getTexts().getValue("cmd.userprofile.diamonds"), String.valueOf(habbo.getHabboInfo().getCurrencyAmount(Emulator.getConfig().getInt("seasonal.primary.type"))), true)
-        .addField(Main.getTexts().getValue("cmd.userprofile.online"), habbo.getHabboInfo().isOnline() ? Emulator.getTexts().getValue("generic.yes") : Emulator.getTexts().getValue("generic.no"), true)
-        .addField(Main.getTexts().getValue("cmd.userprofile.achievementscore"), String.valueOf(habbo.getHabboInfo().getHabboStats().getAchievementScore()), true)
-        .addField(Main.getTexts().getValue("cmd.userprofile.respects"), String.valueOf(habbo.getHabboInfo().getHabboStats().respectPointsReceived), true)
-        .setTimestamp(Instant.now())
-        .addField(Main.getTexts().getValue("cmd.userprofile.rank"), habbo.getHabboInfo().getRank().getName(), false);
+                .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
+                .setTitle(Main.getTexts().getValue("cmd.userprofile.title").replace("%USERNAME%", habbo.getHabboInfo().getUsername()))
+                .addField(Main.getTexts().getValue("cmd.userprofile.motto"), habbo.getHabboInfo().getMotto(), false)
+                .addField(Main.getTexts().getValue("cmd.userprofile.credits"), String.valueOf(habbo.getHabboInfo().getCredits()), true)
+                .addField(Main.getTexts().getValue("cmd.userprofile.duckets"), String.valueOf(habbo.getHabboInfo().getPixels()), true)
+                .addField(Main.getTexts().getValue("cmd.userprofile.diamonds"), String.valueOf(habbo.getHabboInfo().getCurrencyAmount(Emulator.getConfig().getInt("seasonal.primary.type"))), true)
+                .addField(Main.getTexts().getValue("cmd.userprofile.online"), habbo.getHabboInfo().isOnline() ? Emulator.getTexts().getValue("generic.yes") : Emulator.getTexts().getValue("generic.no"), true)
+                .addField(Main.getTexts().getValue("cmd.userprofile.achievementscore"), String.valueOf(habbo.getHabboInfo().getHabboStats().getAchievementScore()), true)
+                .addField(Main.getTexts().getValue("cmd.userprofile.respects"), String.valueOf(habbo.getHabboInfo().getHabboStats().respectPointsReceived), true)
+                .setTimestamp(Instant.now())
+                .addField(Main.getTexts().getValue("cmd.userprofile.rank"), habbo.getHabboInfo().getRank().getName(), false);
 
         if (!habbo.getHabboInfo().isOnline()) {
              String date = new SimpleDateFormat("dd-MM-yyyy HH:mm:ss").format(new Date(habbo.getHabboInfo().getLastOnline() * 1000L));

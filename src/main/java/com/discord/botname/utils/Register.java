@@ -16,8 +16,9 @@ public class Register implements EventListener {
         Main.getTexts().register("generic.success", "Success!");
 
         //// Log's
-        Main.getTexts().register("started_message", "The emulator was turned on at %DATE%.");
-        Main.getTexts().register("stopped_message", "The emulator was turned off at %DATE%.");
+        Main.getTexts().register("log_started_message", "The emulator was turned on at %DATE%.");
+        Main.getTexts().register("log_stopped_message", "The emulator was turned off at %DATE%.");
+        Main.getTexts().register("log_take_photo_description", "Que linda foto;Que fotogênico :o;Essa foto ficou maravilhosa!");
 
         /// Discord Commands
         Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
@@ -58,7 +59,6 @@ public class Register implements EventListener {
         Main.getTexts().register("hall.events.title", "Events Hall");
         Main.getTexts().register("help.title", "Commands");
 
-
         /// Commands Keys
         Main.getTexts().register("cmd.verificar.key", "verificar");
         Main.getTexts().register("cmd.userson.key", "userson");
@@ -92,6 +92,7 @@ public class Register implements EventListener {
         Main.getConfig().register("hall_allowed_ranks", "1,2,3,4,5,6,7,8,9,10");
         Main.getConfig().register("hall_limit", "6");
         Main.getConfig().register("hall_gotw_id", "103");
+        Main.getConfig().register("embed_color_hex", "#6cfd00");
 
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");
@@ -102,6 +103,9 @@ public class Register implements EventListener {
         Main.getConfig().register("log_chat_channel_id", "0");
         Main.getConfig().register("log_commands_channel_id", "0");
         Main.getConfig().register("log_marketplace_channel_id", "0");
+        Main.getConfig().register("log_purchase_channel_id", "0");
+        Main.getConfig().register("log_camera_channel_id", "0");
+
 
         /// Register Permissions
         Main.getPermissions().registerPermission("cmd_userson", "1");

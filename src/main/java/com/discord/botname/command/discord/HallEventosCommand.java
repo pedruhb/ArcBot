@@ -16,7 +16,6 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
-
 public class HallEventosCommand extends Command {
 
     public HallEventosCommand() {
@@ -27,7 +26,7 @@ public class HallEventosCommand extends Command {
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
 
         EmbedBuilder embed = new EmbedBuilder()
-                .setColor(new Color(243, 189, 30))
+                .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
                 .setTitle(Main.getTexts().getValue("hall.events.title"));
 
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();

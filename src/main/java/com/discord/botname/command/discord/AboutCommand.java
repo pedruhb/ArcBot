@@ -14,7 +14,6 @@ import xyz.cf4jc.Command;
 import java.awt.*;
 import java.util.concurrent.TimeUnit;
 
-
 public class AboutCommand extends Command {
 
     public AboutCommand() {
@@ -31,7 +30,7 @@ public class AboutCommand extends Command {
         long second = TimeUnit.SECONDS.toSeconds(seconds) - (TimeUnit.SECONDS.toMinutes(seconds) * 60);
 
         EmbedBuilder embed = new EmbedBuilder()
-                .setColor(new Color(243, 189, 30))
+                .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
                 .setTitle("Hotel Statistics")
                 .addInlineField("Online Users", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()))
                 .addInlineField("Active Rooms", String.valueOf(Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size()))
