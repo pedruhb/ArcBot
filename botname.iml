@@ -26,8 +26,8 @@
     <orderEntry type="library" name="Maven: org.apache.logging.log4j:log4j-to-slf4j:2.14.1" level="project" />
     <orderEntry type="library" name="Maven: org.slf4j:slf4j-api:1.7.25" level="project" />
     <orderEntry type="library" name="Maven: org.apache.logging.log4j:log4j-api:2.14.1" level="project" />
-    <orderEntry type="library" name="Maven: org.javacord.javacord:javacord-api:3.3.0" level="project" />
-    <orderEntry type="library" name="Maven: org.javacord.javacord:javacord-core:3.3.0" level="project" />
+    <orderEntry type="library" name="Maven: org.javacord:javacord-api:3.3.1" level="project" />
+    <orderEntry type="library" scope="RUNTIME" name="Maven: org.javacord:javacord-core:3.3.1" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: com.squareup.okhttp3:okhttp:3.9.1" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: com.squareup.okio:okio:1.13.0" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: com.squareup.okhttp3:logging-interceptor:3.9.1" level="project" />
@@ -41,5 +41,7 @@
     <orderEntry type="library" scope="RUNTIME" name="Maven: io.vavr:vavr-match:0.10.1" level="project" />
     <orderEntry type="library" name="Maven: com.github.Orilly:cf4jc:v1.0.0" level="project" />
     <orderEntry type="library" scope="RUNTIME" name="Maven: org.javacord:javacord:3.3.0" level="project" />
+    <orderEntry type="library" scope="RUNTIME" name="Maven: org.javacord.javacord:javacord-api:3.3.0" level="project" />
+    <orderEntry type="library" scope="RUNTIME" name="Maven: org.javacord.javacord:javacord-core:3.3.0" level="project" />
   </component>
 </module>
