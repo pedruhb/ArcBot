@@ -1,11 +1,9 @@
 package com.discord.botname.core;
 
-import com.eu.habbo.habbohotel.permissions.PermissionSetting;
-
 public class Permission {
     public final String key;
-    public final PermissionSetting setting;
-    public Permission(String key, PermissionSetting setting) {
+    public final Integer setting;
+    public Permission(String key, Integer setting) {
         this.key = key;
         this.setting = setting;
     }

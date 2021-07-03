@@ -61,6 +61,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.room", "Room:");
         Main.getTexts().register("cmd.verify.invalid", "Código de verificação inválido! entre no hotel e use o comando :verificar para obter o seu código.");
         Main.getTexts().register("cmd.verify.success", "Hi %USERNAME%, thanks for verifying your account.");
+        Main.getTexts().register("cmd.avatar.none", "You need mention someone.");
 
         /// Hotel Commands
         Main.getTexts().register("cmd.hotel.verify.erroruser", "Nenhum usuário encontrado!");
@@ -93,6 +94,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.halleventos.key", "halleventos");
         Main.getTexts().register("cmd.halldiamonds.key", "halldiamantes");
         Main.getTexts().register("cmd.about.key", "about");
+        Main.getTexts().register("cmd.avatar.key", "about");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -104,6 +106,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.halleventos.desc", "Get the ranking of users with more event points");
         Main.getTexts().register("cmd.halldiamonds.desc", "Get ranking of users with more diamonds");
         Main.getTexts().register("cmd.about.desc", "Get some hotel status");
+        Main.getTexts().register("cmd.avatar.desc", "Get avatar image");
 
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
@@ -138,7 +141,16 @@ public class Register implements EventListener {
 
 
         /// Register Permissions
-        Main.getPermissions().registerPermission("cmd_userson", "1");
+        Main.getPermissions().registerPermission("cmd_about", "1");
+        Main.getPermissions().registerPermission("cmd_avatar", "1");
+        Main.getPermissions().registerPermission("cmd_hall_diamonds", "1");
+        Main.getPermissions().registerPermission("cmd_hall_events", "1");
+        Main.getPermissions().registerPermission("cmd_hall_gotw", "1");
+        Main.getPermissions().registerPermission("cmd_help", "1");
+        Main.getPermissions().registerPermission("cmd_ping", "0");
+        Main.getPermissions().registerPermission("cmd_user_profile", "1");
+        Main.getPermissions().registerPermission("cmd_users_onlines", "1");
+        Main.getPermissions().registerPermission("cmd_verificar", "1");
 
         /* --- Hotel Commands -- */
         Emulator.getTexts().register("commands.keys.cmd_bot_reconnect", "bot_reconnect");

@@ -24,6 +24,7 @@ public class CommandManagerDiscord {
         registry.registerCommand(new HallEventosCommand());
         registry.registerCommand(new UserProfileCommand());
         registry.registerCommand(new HelpCommand(registry));
+        registry.registerCommand(new AvatarCommand());
         LOGGER.info("[ArcBOT] Loaded "+registry.getCommands().size()+" commands!");
     }
 }

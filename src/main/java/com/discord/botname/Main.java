@@ -10,6 +10,7 @@ import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.intent.Intent;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
+import org.javacord.api.entity.permission.Role;
 import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,6 +22,7 @@ import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 
+import java.util.List;
 import java.util.Optional;
 
 public class Main extends HabboPlugin implements EventListener {
@@ -113,6 +115,14 @@ public class Main extends HabboPlugin implements EventListener {
         if(!stxOpt.isPresent()) return;
         ServerTextChannel serverTextChannel = stxOpt.get();
         serverTextChannel.sendMessage(embed);
+    }
+
+    public static Boolean hasPermission(List<Role> roles, String Permission) {
+        for (Role role : roles) {
+            if(getPermissions().hasPermission(role.getId(), Permission))
+                return true;
+        }
+        return false;
     }
 
 }

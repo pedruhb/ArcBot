@@ -9,15 +9,15 @@ import java.sql.SQLException;
 
 public class Rank {
 
-    private final int id;
+    private final long id;
 
-    private final THashMap<String, Permission> permissions;
-    private final THashMap<String, String> variables;
+    public final THashMap<String, Permission> permissions;
+    public final THashMap<String, String> variables;
 
     public Rank(ResultSet set) throws SQLException {
         this.permissions = new THashMap<>();
         this.variables = new THashMap<>();
-        this.id = set.getInt("id");
+        this.id = set.getLong("id");
         this.load(set);
     }
 
@@ -31,12 +31,12 @@ public class Rank {
     public boolean hasPermission(String key) {
         if (this.permissions.containsKey(key)) {
             Permission permission = this.permissions.get(key);
-            return permission.setting == PermissionSetting.ALLOWED ;
+            return permission.setting == 1;
         }
         return false;
     }
 
-    public int getId() {
+    public long getId() {
         return this.id;
     }
 
@@ -48,6 +48,4 @@ public class Rank {
         return this.variables;
     }
 
-
 }
-

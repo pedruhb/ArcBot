@@ -2,6 +2,7 @@ package com.discord.botname.core;
 
 import com.eu.habbo.Emulator;
 import gnu.trove.map.hash.TIntObjectHashMap;
+import gnu.trove.map.hash.TLongObjectHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -16,10 +17,10 @@ public class PermissionsManager {
     private final static String deletePermission = "ALTER TABLE bot_permissions DROP COLUMN IF EXISTS :permission;";
     private static final Logger LOGGER = LoggerFactory.getLogger(PermissionsManager.class);
 
-    private final TIntObjectHashMap<Rank> ranks;
+    public final TLongObjectHashMap<Rank> ranks;
 
     public PermissionsManager() {
-        this.ranks = new TIntObjectHashMap<>();
+        this.ranks = new TLongObjectHashMap<>();
         this.reload();
         LOGGER.info("Discord Permissions Manager -> Loaded!");
     }
@@ -29,17 +30,23 @@ public class PermissionsManager {
     }
 
     private void loadPermissions() {
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT * FROM permissions ORDER BY id ASC")) {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT * FROM bot_permissions ORDER BY id ASC")) {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
                     Rank rank = null;
-                    if (!this.ranks.containsKey(set.getInt("id"))) {
+                    if (!this.ranks.containsKey(set.getLong("id"))) {
                         rank = new Rank(set);
-                        this.ranks.put(set.getInt("id"), rank);
+                        this.ranks.put(set.getLong("id"), rank);
                     } else {
-                        rank = this.ranks.get(set.getInt("id"));
+                        rank = this.ranks.get(set.getLong("id"));
                         rank.load(set);
                     }
+                    System.out.println("-----");
+                    System.out.println(rank.permissions.toString());
+                    System.out.println("-----");
+                    System.out.println(rank.variables.toString());
+                    System.out.println("-----");
+
                 }
             }
         } catch (SQLException e) {
@@ -47,36 +54,6 @@ public class PermissionsManager {
         }
     }
 
-    public boolean rankExists(int rankId) {
-        return this.ranks.containsKey(rankId);
-    }
-
-
-    public Rank getRank(int rankId) {
-        return this.ranks.get(rankId);
-    }
-
-    public Collection<Rank> getRanks(){
-        return this.ranks.valueCollection();
-    }
-
-    public boolean hasPermission(String permission) {
-        return this.hasPermission(permission);
-    }
-
-    public boolean hasPermission(String role, String permission) {
-        if (this.hasPermission(role, permission))
-            return true;
-        return false;
-    }
-
-    public boolean hasPermission(Rank rank, String permission) {
-        return rank.hasPermission(permission);
-    }
-
-    public List<Rank> getAllRanks() {
-        return new ArrayList<>(this.ranks.valueCollection());
-    }
 
     public boolean permissionExists(String permission){
         for(Rank r : this.ranks.valueCollection()){
@@ -86,6 +63,20 @@ public class PermissionsManager {
         }
         return false;
     }
+
+
+    public boolean hasPermission(Long roleId, String permission) {
+        return this.hasPermission(ranks.get(roleId), permission);
+    }
+
+    public Rank getRank(long rankId) {
+        return this.ranks.get(rankId);
+    }
+
+    public boolean hasPermission(Rank rank, String permission) {
+        return rank.hasPermission(permission);
+    }
+
 
     public boolean registerPermission(String permission, String defaultPermission){
         if (permissionExists(permission)){
