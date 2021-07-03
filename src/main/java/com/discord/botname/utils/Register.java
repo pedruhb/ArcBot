@@ -119,6 +119,8 @@ public class Register implements EventListener {
         Main.getConfig().register("hall_gotw_id", "103");
         Main.getConfig().register("embed_color_hex", "#6cfd00");
         Main.getConfig().register("furni_icon_url", "https://hubbiz.biz/swf/dcr/hof_furni/%ITEMNAME%_icon.png");
+        Main.getConfig().register("marketplace_log_show_seller", "1");
+        Main.getConfig().register("log_camera_cooldown", "10");
 
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");

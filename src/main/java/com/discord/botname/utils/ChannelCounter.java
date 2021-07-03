@@ -24,6 +24,9 @@ import java.util.Optional;
 
 public class ChannelCounter implements EventListener {
 
+    static Integer lastUsersTry = 0;
+    static Integer lastMarketplaceTry = 0;
+
     public static void updateChannel(Server server, long channelId, String newName) {
         ServerVoiceChannel channel = server.getVoiceChannelById(channelId).get();
         new ServerVoiceChannelUpdater(channel)
@@ -35,23 +38,31 @@ public class ChannelCounter implements EventListener {
     @EventHandler
     public static void onLogin(UserLoginEvent event) throws IOException {
         if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
+
+            if(Emulator.getIntUnixTimestamp() < (lastUsersTry+10)) return;
+
         Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
         if(!serverOpt.isPresent()) return;
         Server server = serverOpt.get();
         String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()));
             if(server != null || UserCount != null)
             updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
+            lastUsersTry = Emulator.getIntUnixTimestamp();
         }
     }
     @EventHandler
     public static void onDisconnect(UserDisconnectEvent event) {
         if(Main.getConfig().getValue("count_user_channel_id").length() > 15) {
+
+            if(Emulator.getIntUnixTimestamp() < (lastUsersTry+10)) return;
+
             Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
             if(!serverOpt.isPresent()) return;
             Server server = serverOpt.get();
             String UserCount = Main.getTexts().getValue("usercount_text").replace("%COUNT%", ""+Emulator.getGameEnvironment().getHabboManager().getOnlineCount());
                 if(server != null || UserCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_user_channel_id")), UserCount);
+                lastUsersTry = Emulator.getIntUnixTimestamp();
         }
     }
 
@@ -59,24 +70,32 @@ public class ChannelCounter implements EventListener {
     @EventHandler
     public static void MarketPlaceItemSoldLog(MarketPlaceItemSoldEvent event) {
         if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
+
+            if(Emulator.getIntUnixTimestamp() < (lastMarketplaceTry+10)) return;
+
             Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
             if(!serverOpt.isPresent()) return;
             Server server = serverOpt.get();
             String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
+            lastMarketplaceTry = Emulator.getIntUnixTimestamp();
         }
     }
 
     @EventHandler
     public static void MarketPlaceItemOfferedLog(MarketPlaceItemOfferedEvent event) {
         if(Main.getConfig().getValue("count_marketplace_channel_id").length() > 15) {
+
+            if(Emulator.getIntUnixTimestamp() < (lastMarketplaceTry+10)) return;
+
             Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
             if(!serverOpt.isPresent()) return;
             Server server = serverOpt.get();
             String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
+            lastMarketplaceTry = Emulator.getIntUnixTimestamp();
         }
     }
 
@@ -104,6 +123,7 @@ public class ChannelCounter implements EventListener {
             String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
+            lastMarketplaceTry = Emulator.getIntUnixTimestamp();
         }
     }
 

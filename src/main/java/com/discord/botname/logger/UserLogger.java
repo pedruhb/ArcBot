@@ -81,7 +81,7 @@ public class UserLogger implements EventListener {
                     .addInlineField(Main.getTexts().getValue("log_commands.success"), ""+event.isSuccess())
                     .addField(Main.getTexts().getValue("log_commands.params"), message);
 
-            Main.sendChannelMessage(Main.getConfig().getValue("log_purchase_channel_id"), embed);
+            Main.sendChannelMessage(Main.getConfig().getValue("log_commands_channel_id"), embed);
 
         }
     }
@@ -89,15 +89,10 @@ public class UserLogger implements EventListener {
     @EventHandler
     public static void OnUserTakePhotoEvent(UserPurchasePictureEvent event) {
         if(Main.getConfig().getValue("log_camera_channel_id").length() > 15) {
+
             if (event.habbo.getHabboStats().cache.containsKey("LastPhotoLog")) {
-                Integer lastlog = Integer.getInteger(event.habbo.getHabboStats().cache.get("LastPhotoLog").toString());
-                if ((lastlog + 10) > Emulator.getIntUnixTimestamp())
-                    return[
-
-
-
-
-                            ]
+                Integer lastlog = Integer.valueOf(event.habbo.getHabboStats().cache.get("LastPhotoLog").toString());
+                if (Emulator.getIntUnixTimestamp() - lastlog < Main.getConfig().getInt("log_camera_cooldown", 10)) return;
             }
 
             String[] texto = Main.getTexts().getValue("log_take_photo_description").split(";");
@@ -106,6 +101,7 @@ public class UserLogger implements EventListener {
                     .setTitle(Main.getTexts().getValue("log_take_photo_title").replace("%USERNAME%", event.habbo.getHabboInfo().getUsername()))
                     .setDescription(texto[(int) (Math.random() * texto.length)])
                     .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
+                    .addField("Info da Foto:", "No quarto: "+event.habbo.getHabboInfo().getCurrentRoom().getName())
                     .setThumbnail(event.url);
 
             Main.sendChannelMessage(Main.getConfig().getValue("log_camera_channel_id"), embed);
@@ -140,11 +136,12 @@ public class UserLogger implements EventListener {
                     .setThumbnail(Main.getConfig().getValue("furni_icon_url").replace("%ITEMNAME%", event.item.getBaseItem().getName().replace("*", "_")))
                     .addField(Main.getTexts().getValue("log_marketplace.item"), event.item.getBaseItem().getFullName())
                     .addField(Main.getTexts().getValue("log_marketplace.price"), event.price + " "+Main.getTexts().getValue("log_marketplace.currency"))
-                    .addField(Main.getTexts().getValue("log_marketplace.ltd"), Main.getTexts().getValue("log_marketplace.ltd.value").replace("%SELLS%", ""+event.item.getLimitedSells()).replace("%STACK%", ""+event.item.getLimitedStack()))
-                    .addField(Main.getTexts().getValue("log_marketplace.seller"), event.seller.getHabboInfo().getUsername());
+                    .addField(Main.getTexts().getValue("log_marketplace.ltd"), Main.getTexts().getValue("log_marketplace.ltd.value").replace("%SELLS%", ""+event.item.getLimitedSells()).replace("%STACK%", ""+event.item.getLimitedStack()));
 
-            Main.sendChannelMessage(Main.getConfig().getValue("log_marketplace_buy_channel_id"), embed);
+                    if(Main.getConfig().getBoolean("marketplace_log_show_seller"))
+                        embed.addField(Main.getTexts().getValue("log_marketplace.seller"), event.seller.getHabboInfo().getUsername());
 
+                    Main.sendChannelMessage(Main.getConfig().getValue("log_marketplace_buy_channel_id"), embed);
         }
     }
 }
