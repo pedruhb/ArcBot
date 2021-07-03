@@ -94,7 +94,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.halleventos.key", "halleventos");
         Main.getTexts().register("cmd.halldiamonds.key", "halldiamantes");
         Main.getTexts().register("cmd.about.key", "about");
-        Main.getTexts().register("cmd.avatar.key", "about");
+        Main.getTexts().register("cmd.avatar.key", "avatar");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
