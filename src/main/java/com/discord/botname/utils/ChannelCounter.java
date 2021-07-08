@@ -8,12 +8,9 @@ import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.UserDisconnectEvent;
 import com.eu.habbo.plugin.events.users.UserLoginEvent;
 
-import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.channel.ServerVoiceChannel;
 import org.javacord.api.entity.channel.ServerVoiceChannelUpdater;
-import org.javacord.api.entity.channel.VoiceChannel;
 import org.javacord.api.entity.server.Server;
-import org.javacord.api.util.logging.ExceptionLogger;
 
 import java.io.IOException;
 import java.sql.Connection;
