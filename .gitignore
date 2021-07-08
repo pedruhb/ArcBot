@@ -6,3 +6,5 @@ target/botname-1.0-jar-with-dependencies.jar
 target/botname-1.0.jar
 target/botname-1.0-jar-with-dependencies.jar
 *.jar
+target/*
+
