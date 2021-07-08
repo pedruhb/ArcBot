@@ -61,8 +61,10 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.room", "Room:");
         Main.getTexts().register("cmd.verify.invalid", "Código de verificação inválido! entre no hotel e use o comando :verificar para obter o seu código.");
         Main.getTexts().register("cmd.verify.success", "Hi %USERNAME%, thanks for verifying your account.");
-        Main.getTexts().register("cmd.avatar.none", "You need mention someone.");
-
+        
+        Main.getTexts().register("cmd.daily_oops", "Oops! try again:");
+        Main.getTexts().register("cmd.daily.success", "You have successfully redeemed your daily reward, come back in 24h.");
+        Main.getTexts().register("cmd.daily.countdown", "You need to wait %HOURS% hours and %MINUTS% minuts to redeem your daily reward again.");
         /// Hotel Commands
         Main.getTexts().register("cmd.hotel.verify.erroruser", "Nenhum usuário encontrado!");
         Main.getTexts().register("cmd.hotel.verify.errorrole", "ID do cargo de verificado inválido! verifique as configurações do bot.");
@@ -70,7 +72,8 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.hotel.verify.errorparams", "Use o comando com o seu discord, exemplo: :verificar PedroHB#9569");
         Main.getTexts().register("cmd.hotel.verify.ok", "Você foi verificado com sucesso!");
         Main.getTexts().register("cmd.hotel.verifycode.ok", "Use o comando abaixo no canal de verificação");
-
+        Main.getTexts().register("user.not_verified", "You are not verified!");
+        
         /// Currencys
         Main.getTexts().register("currency.diamonds.name", "diamantes");
         Main.getTexts().register("currency.duckets.name", "duckets");
@@ -106,7 +109,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.halleventos.desc", "Get the ranking of users with more event points");
         Main.getTexts().register("cmd.halldiamonds.desc", "Get ranking of users with more diamonds");
         Main.getTexts().register("cmd.about.desc", "Get some hotel status");
-        Main.getTexts().register("cmd.avatar.desc", "Get avatar image");
+        Main.getTexts().register("cmd.avatar.desc", "Get an user avatar");
 
         /// Register Configs
         Main.getConfig().register("debug.enabled", "0");
@@ -122,9 +125,13 @@ public class Register implements EventListener {
         Main.getConfig().register("hall_gotw_id", "103");
         Main.getConfig().register("embed_color_hex", "#6cfd00");
         Main.getConfig().register("furni_icon_url", "https://hubbiz.biz/swf/dcr/hof_furni/%ITEMNAME%_icon.png");
-        Main.getConfig().register("marketplace_log_show_seller", "1");
-        Main.getConfig().register("log_camera_cooldown", "10");
-
+        Main.getConfig().register("cmd.daily.enabled", "1");
+        Main.getConfig().register("cmd.daily.credits", "5");
+        Main.getConfig().register("cmd.daily.diamonds", "0");
+        Main.getConfig().register("cmd.daily.pixels", "0");
+        Main.getConfig().register("cmd.daily.points", "0");
+        Main.getConfig().register("cmd.daily.points_type", "0");
+        
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");
         Main.getConfig().register("log_chat_channel_id", "0");
@@ -141,16 +148,7 @@ public class Register implements EventListener {
 
 
         /// Register Permissions
-        Main.getPermissions().registerPermission("cmd_about", "1");
-        Main.getPermissions().registerPermission("cmd_avatar", "1");
-        Main.getPermissions().registerPermission("cmd_hall_diamonds", "1");
-        Main.getPermissions().registerPermission("cmd_hall_events", "1");
-        Main.getPermissions().registerPermission("cmd_hall_gotw", "1");
-        Main.getPermissions().registerPermission("cmd_help", "1");
-        Main.getPermissions().registerPermission("cmd_ping", "0");
-        Main.getPermissions().registerPermission("cmd_user_profile", "1");
-        Main.getPermissions().registerPermission("cmd_users_onlines", "1");
-        Main.getPermissions().registerPermission("cmd_verificar", "1");
+        Main.getPermissions().registerPermission("cmd_userson", "1");
 
         /* --- Hotel Commands -- */
         Emulator.getTexts().register("commands.keys.cmd_bot_reconnect", "bot_reconnect");

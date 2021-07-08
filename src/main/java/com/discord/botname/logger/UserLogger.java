@@ -1,6 +1,7 @@
 package com.discord.botname.logger;
 
 import com.discord.botname.Main;
+import com.discord.botname.core.UsersManager;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.catalog.CatalogPage;
 import com.eu.habbo.habbohotel.users.HabboItem;
@@ -27,6 +28,7 @@ public class UserLogger implements EventListener {
 
     @EventHandler
     public static void ConnectLog(UserLoginEvent event) {
+        event.habbo.getHabboStats().cache.put("DISCORD", UsersManager.getDiscordByHabboOffline(event.habbo.getHabboInfo().getId()));
         if (Main.getConfig().getValue("log_connect_channel_id").length() > 15) {
             Main.sendChannelMessage(Main.getConfig().getValue("log_connect_channel_id"), "O Usuário " + event.habbo.getHabboInfo().getUsername() + " acabou de entrar no hotel!");
         }

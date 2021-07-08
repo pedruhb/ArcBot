@@ -23,8 +23,10 @@ public class CommandManagerDiscord {
         registry.registerCommand(new HallDiamondsCommand());
         registry.registerCommand(new HallEventosCommand());
         registry.registerCommand(new UserProfileCommand());
+        if(Main.getConfig().getBoolean("cmd.daily.enabled"))
+        registry.registerCommand(new DailyCommand());
         registry.registerCommand(new HelpCommand(registry));
-        registry.registerCommand(new AvatarCommand());
+        
         LOGGER.info("[ArcBOT] Loaded "+registry.getCommands().size()+" commands!");
     }
 }

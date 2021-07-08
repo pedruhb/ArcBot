@@ -1,6 +1,7 @@
 package com.discord.botname;
 
 import com.discord.botname.core.*;
+import com.discord.botname.interactions.InteractionDiscordRole;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
 
@@ -8,9 +9,7 @@ import org.javacord.api.DiscordApi;
 import org.javacord.api.DiscordApiBuilder;
 import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
-import org.javacord.api.entity.intent.Intent;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
-import org.javacord.api.entity.permission.Role;
 import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,11 +17,13 @@ import org.slf4j.LoggerFactory;
 import com.discord.botname.utils.ChannelCounter;
 import com.discord.botname.utils.Register;
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.items.ItemInteraction;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 
-import java.util.List;
 import java.util.Optional;
 
 public class Main extends HabboPlugin implements EventListener {
@@ -30,6 +31,7 @@ public class Main extends HabboPlugin implements EventListener {
     private static ConfigurationManager config;
     private static TextsManager texts;
     private static PermissionsManager permission;
+    private static CatalogRoleManager rolemanager;
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static DiscordApi api;
 
@@ -44,17 +46,19 @@ public class Main extends HabboPlugin implements EventListener {
 
     @Override
     public void onEnable() throws Exception {
-
-        /// Register class
         Main.config = new ConfigurationManager();
         Main.texts = new TextsManager();
         Main.permission = new PermissionsManager();
-        INSTANCE = this;
+        Main.rolemanager = new CatalogRoleManager();
+       
 
         /// Register events
-        //Emulator.getPluginManager().registerEvents(INSTANCE, this);
-        Emulator.getPluginManager().registerEvents(INSTANCE, new EmulatorLogger());
+        
+        INSTANCE = this;
+        /// Register class
         Emulator.getPluginManager().registerEvents(INSTANCE, new Register());
+        Emulator.getPluginManager().registerEvents(INSTANCE, this);
+        Emulator.getPluginManager().registerEvents(INSTANCE, new EmulatorLogger());
         Emulator.getPluginManager().registerEvents(INSTANCE, new UserLogger());
         Emulator.getPluginManager().registerEvents(INSTANCE, new ChannelCounter());
 
@@ -81,6 +85,12 @@ public class Main extends HabboPlugin implements EventListener {
 
     }
 
+    @EventHandler
+    public void onLoadItemsManager(EmulatorLoadItemsManagerEvent event)
+    {
+        new InteractionsManager().Handle();
+    }
+
     public static ConfigurationManager getConfig() {
         return config;
     }
@@ -91,6 +101,10 @@ public class Main extends HabboPlugin implements EventListener {
 
     public static PermissionsManager getPermissions() {
         return permission;
+    }
+
+    public static CatalogRoleManager getRoleManager() {
+        return rolemanager;
     }
 
     public static DiscordApi getApi() {
@@ -115,14 +129,6 @@ public class Main extends HabboPlugin implements EventListener {
         if(!stxOpt.isPresent()) return;
         ServerTextChannel serverTextChannel = stxOpt.get();
         serverTextChannel.sendMessage(embed);
-    }
-
-    public static Boolean hasPermission(List<Role> roles, String Permission) {
-        for (Role role : roles) {
-            if(getPermissions().hasPermission(role.getId(), Permission))
-                return true;
-        }
-        return false;
     }
 
 }
