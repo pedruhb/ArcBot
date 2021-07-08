@@ -2,11 +2,8 @@
 *.class
 .idea/libraries/Maven__org_apache_logging_log4j_log4j_api_2_14_1.xml
 .idea/libraries/Maven__org_apache_logging_log4j_log4j_to_slf4j_2_14_1.xml
-target/botname-1.0-jar-with-dependencies.jar
-target/botname-1.0.jar
-target/botname-1.0-jar-with-dependencies.jar
 *.jar
-/target/*
-
+target/
+.settings/
 .project
 .classpath
