@@ -20,10 +20,7 @@ public class PingPongCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
 
-        if (!Main.hasPermission(user.getRoles(server), "cmd_ping")){
-            event.getMessage().reply("Você não tem permissão para usar esse comando!");
-            return;
-        }
+        
 
         channel.sendMessage("Pong!")
         .exceptionally(e -> {
