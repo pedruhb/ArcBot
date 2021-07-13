@@ -8,8 +8,8 @@ import org.javacord.api.entity.permission.Role;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 
 import java.util.Map;
 import java.util.Optional;
@@ -18,7 +18,7 @@ import java.util.Optional;
 public class VerificarCommand extends Command {
 
     public VerificarCommand() {
-        super( Main.getTexts().getValue("cmd.verificar.key"), Main.getTexts().getValue("cmd.verificar.key"), Main.getTexts().getValue("cmd.verificar.desc"));
+        super( Main.getTexts().getValue("cmd.verificar.keys").split(";"), Main.getTexts().getValue("cmd.verificar.key"), Main.getTexts().getValue("cmd.verificar.desc"));
     }
 
     @Override

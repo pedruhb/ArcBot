@@ -7,8 +7,8 @@ import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 
 import java.awt.*;
 import java.sql.Connection;
@@ -19,7 +19,7 @@ import java.sql.SQLException;
 public class HallDiamondsCommand extends Command {
 
     public HallDiamondsCommand() {
-        super(Main.getTexts().getValue("cmd.halldiamonds.key"), Main.getTexts().getValue("cmd.halldiamonds.key"), Main.getTexts().getValue("cmd.halldiamonds.desc"));
+        super(Main.getTexts().getValue("cmd.halldiamonds.keys").split(";"), Main.getTexts().getValue("cmd.halldiamonds.key"), Main.getTexts().getValue("cmd.halldiamonds.desc"));
     }
 
     @Override

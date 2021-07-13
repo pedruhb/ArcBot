@@ -1,6 +1,7 @@
 package com.discord.botname;
 
 import com.discord.botname.core.*;
+import com.discord.botname.core.CommandHandler.CommandHandler;
 import com.discord.botname.interactions.InteractionDiscordRole;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
@@ -34,7 +35,7 @@ public class Main extends HabboPlugin implements EventListener {
     private static CatalogRoleManager rolemanager;
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static DiscordApi api;
-
+    private static CommandHandler commandHandler;
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
         return false;
@@ -46,11 +47,27 @@ public class Main extends HabboPlugin implements EventListener {
 
     @Override
     public void onEnable() throws Exception {
+
         Main.config = new ConfigurationManager();
         Main.texts = new TextsManager();
+               /// Bot login
+               api = new DiscordApiBuilder()
+               .setToken(Main.getConfig().getValue("token"))
+               .login()
+               .whenComplete((discordApi, throwable) -> {
+                   if (throwable != null) {
+                       LOGGER.error("[ArcBot] Exception while logging in to Discord", throwable);
+                   }
+               })
+               .join();
+
+       LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
+
+
         Main.permission = new PermissionsManager();
         Main.rolemanager = new CatalogRoleManager();
-       
+        Main.commandHandler = new CommandHandler(Main.getApi(), Main.getConfig().getValue("prefix"));
+
 
         /// Register events
         
@@ -65,17 +82,8 @@ public class Main extends HabboPlugin implements EventListener {
         /// Check debug
         if(Main.getConfig().getBoolean("debug.enabled")) FallbackLoggerConfiguration.setDebug(true);
 
-        /// Bot login
-        api = new DiscordApiBuilder()
-                .setToken(Main.getConfig().getValue("token"))
-                .setAllIntents()
-                .login()
-                .join();
 
-        LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
-
-        /// Command Handler
-        new CommandManagerDiscord().Handle();
+       
 
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
@@ -105,6 +113,10 @@ public class Main extends HabboPlugin implements EventListener {
 
     public static CatalogRoleManager getRoleManager() {
         return rolemanager;
+    }
+
+    public static CommandHandler getCommandHandler() {
+        return commandHandler;
     }
 
     public static DiscordApi getApi() {

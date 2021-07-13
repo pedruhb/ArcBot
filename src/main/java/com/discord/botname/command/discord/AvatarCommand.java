@@ -7,13 +7,13 @@ import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 
 public class AvatarCommand extends Command {
 
     public AvatarCommand() {
-        super(Main.getTexts().getValue("cmd.avatar.key"), Main.getTexts().getValue("cmd.avatar.key"), Main.getTexts().getValue("cmd.avatar.desc"));
+        super(Main.getTexts().getValue("cmd.avatar.keys").split(";"), Main.getTexts().getValue("cmd.avatar.key"), Main.getTexts().getValue("cmd.avatar.desc"));
     }
 
     @Override

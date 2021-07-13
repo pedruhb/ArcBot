@@ -64,16 +64,11 @@
             <artifactId>log4j-to-slf4j</artifactId>
             <version>2.14.1</version>
           </dependency>
-		<dependency>
-    <groupId>org.javacord</groupId>
-    <artifactId>javacord</artifactId>
-    <version>3.3.1</version>
-    <type>pom</type>
-</dependency>
-<dependency>
-    <groupId>com.github.Orilly</groupId>
-    <artifactId>cf4jc</artifactId>
-    <version>v1.0.0</version>
-</dependency>
+          <dependency>
+            <groupId>org.javacord</groupId>
+            <artifactId>javacord</artifactId>
+            <version>3.3.2</version>
+            <type>pom</type>
+        </dependency>
     </dependencies>
 </project>

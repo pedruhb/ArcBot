@@ -6,19 +6,19 @@ import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
-import xyz.cf4jc.CommandHandler;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class HelpCommand extends Command {
 
-    private final CommandHandler commandHandler;
+    private final ArrayList<Command> commandHandler;
 
-    public HelpCommand(CommandHandler commandHandler) {
-        super(Main.getTexts().getValue("cmd.help.key"), Main.getTexts().getValue("cmd.help.key"), Main.getTexts().getValue("cmd.help.desc"));
-        this.commandHandler = commandHandler;
+    public HelpCommand(ArrayList<Command> arrayList) {
+        super(Main.getTexts().getValue("cmd.help.keys").split(";"), Main.getTexts().getValue("cmd.help.key"), Main.getTexts().getValue("cmd.help.desc"));
+        this.commandHandler = arrayList;
     }
 
     @Override
@@ -27,10 +27,10 @@ public class HelpCommand extends Command {
             .setTitle(Main.getTexts().getValue("help.title"))
             .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")));
 
-        for (Command simpleCommand : commandHandler.getCommands()) {
-            String usage = simpleCommand.identifier;
+        for (Command simpleCommand : commandHandler) {
+            String usage = simpleCommand.syntax;
             if (usage.isEmpty()) {
-                usage = simpleCommand.syntax;
+                usage = "cmd."+simpleCommand.keys[1]+".syntax";
             }
             String description = simpleCommand.description;
             embed.addField("**_" + Main.getConfig().getValue("prefix") + usage + "_**", description);

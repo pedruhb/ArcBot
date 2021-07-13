@@ -88,17 +88,20 @@ public class Register implements EventListener {
         Main.getTexts().register("help.title", "Commands");
 
         /// Commands Keys
-        Main.getTexts().register("cmd.verificar.key", "verificar");
-        Main.getTexts().register("cmd.userson.key", "userson");
-        Main.getTexts().register("cmd.userprofile.key", "userprofile");
-        Main.getTexts().register("cmd.ping.key", "ping");
-        Main.getTexts().register("cmd.help.key", "help");
-        Main.getTexts().register("cmd.hallgotw.key", "hallgotw");
-        Main.getTexts().register("cmd.halleventos.key", "halleventos");
-        Main.getTexts().register("cmd.halldiamonds.key", "halldiamantes");
-        Main.getTexts().register("cmd.about.key", "about");
-        Main.getTexts().register("cmd.avatar.key", "avatar");
-
+        Main.getTexts().register("cmd.verificar.keys", "verificar;verify;");
+        Main.getTexts().register("cmd.userson.keys", "userson;usersonlines;usuarios;onlines;users;");
+        Main.getTexts().register("cmd.userprofile.keys", "userprofile;profile;perfil;");
+        Main.getTexts().register("cmd.ping.keys", "ping;pingpong;");
+        Main.getTexts().register("cmd.help.keys", "help;ajuda;commands;");
+        Main.getTexts().register("cmd.hallgotw.keys", "hallgotw;hallg;");
+        Main.getTexts().register("cmd.hallevents.keys", "halleventos;hallev;hallevents;");
+        Main.getTexts().register("cmd.halldiamonds.keys", "halldiamantes;halldiamonds.halldimas;");
+        Main.getTexts().register("cmd.about.keys", "about;sobre;info;uptime;");
+        Main.getTexts().register("cmd.avatar.keys", "avatar");
+        Main.getTexts().register("cmd.ship.keys", "ship;shipar;casal;");
+        Main.getTexts().register("cmd.daily.keys", "daily;diario;prize;");
+        Main.getTexts().register("cmd.room.keys", "room;quarto;sala");
+        Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos;");
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
         Main.getTexts().register("cmd.userson.desc", "Get the amount of users online");

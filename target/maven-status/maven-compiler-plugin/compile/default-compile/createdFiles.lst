@@ -1,4 +1,3 @@
-com\discord\botname\core\CommandManagerDiscord.class
 com\discord\botname\Main.class
 com\discord\botname\command\discord\PingPongCommand.class
 com\discord\botname\core\CommandManagerConsole.class

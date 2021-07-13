@@ -8,13 +8,13 @@ import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 
 public class PingPongCommand extends Command {
 
     public PingPongCommand() {
-        super(Main.getTexts().getValue("cmd.ping.key"), Main.getTexts().getValue("cmd.ping.key"), Main.getTexts().getValue("cmd.ping.desc"));
+        super(Main.getTexts().getValue("cmd.ping.keys").split(";"), Main.getTexts().getValue("cmd.ping.key"), Main.getTexts().getValue("cmd.ping.desc"));
     }
 
     @Override

@@ -7,8 +7,8 @@ import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.habbohotel.users.HabboInfo;
@@ -25,7 +25,7 @@ import java.util.Date;
 public class DailyCommand extends Command {
 
     public DailyCommand() {
-        super("daily", "daily", "daily prize");
+        super(Main.getTexts().getValue("cmd.daily.keys").split(";"), "daily", "daily prize");
     }
 
 

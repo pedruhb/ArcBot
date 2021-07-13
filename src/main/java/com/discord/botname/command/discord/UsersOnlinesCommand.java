@@ -8,15 +8,15 @@ import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
 
-import xyz.cf4jc.Arguments;
-import xyz.cf4jc.Command;
+import com.discord.botname.core.CommandHandler.Arguments;
+import com.discord.botname.core.CommandHandler.Command;
 
 
 
 public class UsersOnlinesCommand extends Command {
 
     public UsersOnlinesCommand() {
-        super(Main.getTexts().getValue("cmd.userson.key"), Main.getTexts().getValue("cmd.userson.key"), Main.getTexts().getValue("cmd.userson.desc"));
+        super(Main.getTexts().getValue("cmd.userson.keys").split(";"), Main.getTexts().getValue("cmd.userson.key"), Main.getTexts().getValue("cmd.userson.desc"));
     }
 
     @Override
