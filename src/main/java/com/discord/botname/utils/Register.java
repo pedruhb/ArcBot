@@ -99,6 +99,7 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.about.keys", "about;sobre;info;uptime;");
         Main.getTexts().register("cmd.avatar.keys", "avatar");
         Main.getTexts().register("cmd.ship.keys", "ship;shipar;casal;");
+        Main.getTexts().register("cmd.shipuser.keys", "shipuser;shiparuser;");
         Main.getTexts().register("cmd.daily.keys", "daily;diario;prize;");
         Main.getTexts().register("cmd.room.keys", "room;quarto;sala");
         Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos;");

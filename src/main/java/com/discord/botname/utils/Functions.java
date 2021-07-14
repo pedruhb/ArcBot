@@ -19,4 +19,10 @@ public class Functions {
 		return con.getInputStream();
 	} 
 
+    public static InputStream getImageFromUrl(String url) throws IOException {
+		HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();
+		con.addRequestProperty("User-Agent", "Mozilla/5.0");
+		return con.getInputStream();
+	}
+    
 }

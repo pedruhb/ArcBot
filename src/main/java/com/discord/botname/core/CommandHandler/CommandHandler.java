@@ -41,19 +41,22 @@ public class CommandHandler implements MessageCreateListener
     }
     
     public void reloadCommands() {
-        registerCommand(new UsersOnlinesCommand());
         registerCommand(new AboutCommand());
-        registerCommand(new PingPongCommand());
-        registerCommand(new VerificarCommand());
-        registerCommand(new HallGotwCommand());
+        registerCommand(new DailyCommand());
         registerCommand(new HallDiamondsCommand());
         registerCommand(new HallEventosCommand());
-        registerCommand(new UserProfileCommand());
-        registerCommand(new DailyCommand());
-        registerCommand(new ShipCommand());
+        registerCommand(new HallGotwCommand());
+        registerCommand(new HelpCommand(getCommands()));
+        registerCommand(new PingPongCommand());
         registerCommand(new RoomCommand());
         registerCommand(new RoomsCommand());
-        registerCommand(new HelpCommand(getCommands()));
+        registerCommand(new ShipCommand());
+        registerCommand(new ShipUserCommand());
+        registerCommand(new UsersOnlinesCommand());
+        registerCommand(new UserProfileCommand());
+        registerCommand(new VerificarCommand());
+        
+        
     }
 
     public ArrayList<Command> getCommands() {
