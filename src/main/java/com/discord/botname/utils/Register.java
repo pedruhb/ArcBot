@@ -135,7 +135,13 @@ public class Register implements EventListener {
         Main.getConfig().register("cmd.daily.pixels", "0");
         Main.getConfig().register("cmd.daily.points", "0");
         Main.getConfig().register("cmd.daily.points_type", "0");
-        
+        /// usership
+        Main.getConfig().register("avatarimage_url", "https://habbo.com.br/habbo-imaging/avatarimage");
+        Main.getConfig().register("cmd.shipuser.userone.x", "120");
+        Main.getConfig().register("cmd.shipuser.userone.y", "5");
+        Main.getConfig().register("cmd.shipuser.usertwo.x", "200");
+        Main.getConfig().register("cmd.shipuser.usertwo.y", "5");
+
         // Logs
         Main.getConfig().register("log_emulator_channel_id", "0");
         Main.getConfig().register("log_chat_channel_id", "0");

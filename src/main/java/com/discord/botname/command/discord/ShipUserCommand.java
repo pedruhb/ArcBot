@@ -73,8 +73,8 @@ if(UserOne == null){
             String n1 = UserOne.getUsername();
 			String n2 = UserTwo.getUsername();
             String message;
-			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl("https://habbo.com.br/habbo-imaging/avatarimage?figure="+ UserOne.getLook() +"&gesture=sml")), null, 120, 5);
-			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl("https://habbo.com.br/habbo-imaging/avatarimage?figure="+ UserTwo.getLook() +"&gesture=sml&direction=4&head_direction=4")), null, 200, 5);
+			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(Main.getConfig().getValue("avatarimage_url")+ UserOne.getLook() +"&gesture=sml")), null, Main.getConfig().getInt("cmd.shipuser.userone.x"), Main.getConfig().getInt("cmd.shipuser.userone.y"));
+			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(Main.getConfig().getValue("avatarimage_url")+ UserTwo.getLook() +"&gesture=sml&direction=4&head_direction=4")), null, Main.getConfig().getInt("cmd.shipuser.usertwo.x"), Main.getConfig().getInt("cmd.shipuser.usertwo.y"));
             String percent = "%USERONE% e %USERTWO% são %LOVE% compativeis!".replace("%USERONE%", n1).replace("%USERTWO%", n2).replace("%LOVE%", Functions.round(love, 1) + "%");
             int stringWidthLength = (int)
             g2d.getFontMetrics().getStringBounds(percent, g2d).getWidth();
