@@ -15,13 +15,13 @@ public class Functions {
 	}
     public static InputStream getImageFromUrl(URL url) throws IOException {
 		HttpURLConnection con = (HttpURLConnection) url.openConnection();
-		con.addRequestProperty("User-Agent", "Mozilla/5.0");
+		con.addRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.75 Safari/537.36");
 		return con.getInputStream();
 	} 
 
     public static InputStream getImageFromUrl(String url) throws IOException {
 		HttpURLConnection con = (HttpURLConnection) new URL(url).openConnection();
-		con.addRequestProperty("User-Agent", "Mozilla/5.0");
+		con.addRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.75 Safari/537.36");
 		return con.getInputStream();
 	}
     

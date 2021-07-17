@@ -71,6 +71,9 @@ public class UsersManager {
         } catch (SQLException e) {
             LOGGER.error("Caught SQL exception", e);
         }
+
+        if(info == null) info = Long.parseLong("0");
+
         return info;
     }
     

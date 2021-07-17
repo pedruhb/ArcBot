@@ -25,10 +25,10 @@ public class CrackableRoleExplode implements Runnable {
             return;
         }
 
-            this.room.removeHabboItem(this.habboItem);
-            this.room.sendComposer(new RemoveFloorItemComposer(this.habboItem, true).compose());
-            this.habboItem.setRoomId(0);
-            Emulator.getGameEnvironment().getItemManager().deleteItem(this.habboItem);
+        this.room.removeHabboItem(this.habboItem);
+        this.room.sendComposer(new RemoveFloorItemComposer(this.habboItem, true).compose());
+        this.habboItem.setRoomId(0);
+        Emulator.getGameEnvironment().getItemManager().deleteItem(this.habboItem);
         
         boolean rewardRole = UsersManager.GiveRole(this.habbo.getHabboInfo().getId(), this.roleId);
 

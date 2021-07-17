@@ -50,7 +50,8 @@ public class Main extends HabboPlugin implements EventListener {
 
         Main.config = new ConfigurationManager();
         Main.texts = new TextsManager();
-               /// Bot login
+
+        /// Bot login
                api = new DiscordApiBuilder()
                .setToken(Main.getConfig().getValue("token"))
                .login()
@@ -61,8 +62,7 @@ public class Main extends HabboPlugin implements EventListener {
                })
                .join();
 
-       LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
-
+        LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
 
         Main.permission = new PermissionsManager();
         Main.rolemanager = new CatalogRoleManager();
@@ -81,9 +81,6 @@ public class Main extends HabboPlugin implements EventListener {
 
         /// Check debug
         if(Main.getConfig().getBoolean("debug.enabled")) FallbackLoggerConfiguration.setDebug(true);
-
-
-       
 
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
