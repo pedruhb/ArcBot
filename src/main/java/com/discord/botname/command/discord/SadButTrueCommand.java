@@ -24,7 +24,7 @@ import com.discord.botname.core.CommandHandler.Command;
 public class SadButTrueCommand extends Command {
 
     public SadButTrueCommand() {
-        super(Main.getTexts().getValue("cmd.sadbuttrue.keys").split(";"), "Sadbuttrue", "verdadi");
+        super(Main.getTexts().getValue("cmd.sadbuttrue.keys").split(";"), "", Main.getTexts().getValue("cmd.sadbuttrue.desc"));
     }
 
     @Override

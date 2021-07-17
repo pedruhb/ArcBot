@@ -20,7 +20,7 @@ import java.time.Instant;
 public class RoomsCommand extends Command {
 
     public RoomsCommand() {
-        super(Main.getTexts().getValue("cmd.rooms.keys").split(";"), "rooms", "get rooms");
+        super(Main.getTexts().getValue("cmd.rooms.keys").split(";"), "", Main.getTexts().getValue("cmd.rooms.keys"));
     }
 
     @Override

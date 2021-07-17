@@ -23,7 +23,7 @@ import com.discord.botname.core.CommandHandler.Command;
 public class ShipCommand extends Command {
 
     public ShipCommand() {
-        super(Main.getTexts().getValue("cmd.ship.keys").split(";"), ":ship <user> <user>", "ship two users");
+        super(Main.getTexts().getValue("cmd.ship.keys").split(";"), Main.getTexts().getValue("cmd.ship.syntax"), Main.getTexts().getValue("cmd.ship.desc"));
     }
 
     @Override

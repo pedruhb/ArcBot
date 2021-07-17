@@ -25,7 +25,7 @@ import java.util.Date;
 public class DailyCommand extends Command {
 
     public DailyCommand() {
-        super(Main.getTexts().getValue("cmd.daily.keys").split(";"), "daily", "daily prize");
+        super(Main.getTexts().getValue("cmd.daily.keys").split(";"), "", Main.getTexts().getValue("cmd.daily.desc"));
     }
 
 

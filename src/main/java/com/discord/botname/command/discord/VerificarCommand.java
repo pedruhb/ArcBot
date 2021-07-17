@@ -18,7 +18,7 @@ import java.util.Optional;
 public class VerificarCommand extends Command {
 
     public VerificarCommand() {
-        super( Main.getTexts().getValue("cmd.verificar.keys").split(";"), Main.getTexts().getValue("cmd.verificar.key"), Main.getTexts().getValue("cmd.verificar.desc"));
+        super(Main.getTexts().getValue("cmd.verificar.keys").split(";"), "", Main.getTexts().getValue("cmd.verificar.desc"));
     }
 
     @Override

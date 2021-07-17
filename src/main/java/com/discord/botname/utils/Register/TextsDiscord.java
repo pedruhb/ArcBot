@@ -138,25 +138,22 @@ public class TextsDiscord implements EventListener {
 
 
 
-
-
-
         /// Commands Keys
-        Main.getTexts().register("cmd.verificar.keys", "verificar;verify;");
-        Main.getTexts().register("cmd.userson.keys", "userson;usersonlines;usuarios;onlines;users;");
-        Main.getTexts().register("cmd.userprofile.keys", "userprofile;profile;perfil;");
-        Main.getTexts().register("cmd.ping.keys", "ping;pingpong;");
-        Main.getTexts().register("cmd.help.keys", "help;ajuda;commands;");
-        Main.getTexts().register("cmd.hallgotw.keys", "hallgotw;hallg;");
-        Main.getTexts().register("cmd.hallevents.keys", "halleventos;hallev;hallevents;");
-        Main.getTexts().register("cmd.halldiamonds.keys", "halldiamantes;halldiamonds.halldimas;");
-        Main.getTexts().register("cmd.about.keys", "about;sobre;info;uptime;");
+        Main.getTexts().register("cmd.verificar.keys", "verificar;verify");
+        Main.getTexts().register("cmd.userson.keys", "userson;usersonlines;usuarios;onlines;users");
+        Main.getTexts().register("cmd.userprofile.keys", "userprofile;profile;perfil");
+        Main.getTexts().register("cmd.ping.keys", "ping;pingpong");
+        Main.getTexts().register("cmd.help.keys", "help;ajuda;commands");
+        Main.getTexts().register("cmd.hallgotw.keys", "hallgotw;hallg");
+        Main.getTexts().register("cmd.hallevents.keys", "halleventos;hallev;hallevents");
+        Main.getTexts().register("cmd.halldiamonds.keys", "halldiamantes;halldiamonds.halldimas");
+        Main.getTexts().register("cmd.about.keys", "about;sobre;info;uptime");
         Main.getTexts().register("cmd.avatar.keys", "avatar");
-        Main.getTexts().register("cmd.ship.keys", "ship;shipar;casal;");
-        Main.getTexts().register("cmd.shipuser.keys", "shipuser;shiparuser;");
-        Main.getTexts().register("cmd.daily.keys", "daily;diario;prize;");
+        Main.getTexts().register("cmd.ship.keys", "ship;shipar;casal");
+        Main.getTexts().register("cmd.shipuser.keys", "shipuser;shiparuser");
+        Main.getTexts().register("cmd.daily.keys", "daily;diario;prize");
         Main.getTexts().register("cmd.room.keys", "room;quarto;sala");
-        Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos;");
+        Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -169,8 +166,18 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.halldiamonds.desc", "Get ranking of users with more diamonds");
         Main.getTexts().register("cmd.about.desc", "Get some hotel status");
         Main.getTexts().register("cmd.avatar.desc", "Get an user avatar");
+        Main.getTexts().register("cmd.ship.desc", "Ship two users (Discord)");
+        Main.getTexts().register("cmd.shipuser.desc", "Ship two users (Hotel)");
+        Main.getTexts().register("cmd.daily.desc", "Obtenha seu prêmio diário");
+        Main.getTexts().register("cmd.room.desc", "Obtenha informações de um quarto");
+        Main.getTexts().register("cmd.rooms.desc", "Obtenha os quartos mais famosos.");
+        Main.getTexts().register("cmd.sadbuttrue.keys", "meme");
 
         /// Commands Syntax
+        Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");
+        Main.getTexts().register("cmd.shipuser.syntax", "<username> <username>");
+        Main.getTexts().register("cmd.userprofile.syntax", "<username>");
+        Main.getTexts().register("cmd.rooms.keys", "<name>");
 
 
 

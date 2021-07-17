@@ -13,7 +13,7 @@ import com.discord.botname.core.CommandHandler.Command;
 public class AvatarCommand extends Command {
 
     public AvatarCommand() {
-        super(Main.getTexts().getValue("cmd.avatar.keys").split(";"), Main.getTexts().getValue("cmd.avatar.key"), Main.getTexts().getValue("cmd.avatar.desc"));
+        super(Main.getTexts().getValue("cmd.avatar.keys").split(";"), "", Main.getTexts().getValue("cmd.avatar.desc"));
     }
 
     @Override

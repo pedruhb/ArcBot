@@ -20,7 +20,7 @@ import com.discord.botname.Main;
 public class HallCommand extends Command {
 
     public HallCommand() {
-        super(Main.getTexts().getValue("cmd.hall.keys").split(";"), "hall", "halloffame");
+        super(Main.getTexts().getValue("cmd.hall.keys").split(";"), "", "halloffame");
     }
 
     @Override

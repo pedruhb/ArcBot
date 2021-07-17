@@ -22,7 +22,7 @@ import com.discord.botname.core.CommandHandler.Command;
 public class UserProfileCommand extends Command {
 
     public UserProfileCommand() {
-        super(Main.getTexts().getValue("cmd.userprofile.keys").split(";"), Main.getTexts().getValue("cmd.userprofile.key"), Main.getTexts().getValue("cmd.userprofile.desc"));
+        super(Main.getTexts().getValue("cmd.userprofile.keys").split(";"), Main.getTexts().getValue("cmd.userprofile.syntax"), Main.getTexts().getValue("cmd.userprofile.desc"));
     }
 
     @Override

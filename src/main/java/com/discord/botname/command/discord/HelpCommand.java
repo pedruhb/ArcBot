@@ -17,7 +17,7 @@ public class HelpCommand extends Command {
     private final ArrayList<Command> commandHandler;
 
     public HelpCommand(ArrayList<Command> arrayList) {
-        super(Main.getTexts().getValue("cmd.help.keys").split(";"), Main.getTexts().getValue("cmd.help.key"), Main.getTexts().getValue("cmd.help.desc"));
+        super(Main.getTexts().getValue("cmd.help.keys").split(";"), "", Main.getTexts().getValue("cmd.help.desc"));
         this.commandHandler = arrayList;
     }
 
@@ -32,8 +32,7 @@ public class HelpCommand extends Command {
             if (usage.isEmpty()) {
                 usage = "cmd."+simpleCommand.keys[1]+".syntax";
             }
-            String description = simpleCommand.description;
-            embed.addField("**_" + Main.getConfig().getValue("prefix") + usage + "_**", description);
+            embed.addField("**_" + Main.getConfig().getValue("prefix") + usage + " "+simpleCommand.syntax+"_**", simpleCommand.description);
         }
         channel.sendMessage(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run HelpCommand", e);

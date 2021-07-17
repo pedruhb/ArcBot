@@ -29,7 +29,7 @@ import com.discord.botname.core.CommandHandler.Command;
 public class ShipUserCommand extends Command {
 
     public ShipUserCommand() {
-        super(Main.getTexts().getValue("cmd.shipuser.keys").split(";"), ":shipuser <user> <user>", "ship two users");
+        super(Main.getTexts().getValue("cmd.shipuser.keys").split(";"), Main.getTexts().getValue("cmd.shipuser.syntax"), Main.getTexts().getValue("cmd.shipuser.desc"));
     }
 
     @Override
@@ -89,7 +89,7 @@ public class ShipUserCommand extends Command {
 
 			String[] texto = Main.getTexts().getValue("cmd.shipuser.message."+messageId).split(";");
 			String message = texto[(int) (Math.random() * texto.length)];
-           
+
             int stringWidthLength2 = (int)
             g2d.getFontMetrics().getStringBounds(message, g2d).getWidth();
 
