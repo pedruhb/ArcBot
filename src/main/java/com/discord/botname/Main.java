@@ -2,7 +2,6 @@ package com.discord.botname;
 
 import com.discord.botname.core.*;
 import com.discord.botname.core.CommandHandler.CommandHandler;
-import com.discord.botname.interactions.InteractionDiscordRole;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
 
@@ -16,9 +15,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.discord.botname.utils.ChannelCounter;
-import com.discord.botname.utils.Register;
+import com.discord.botname.utils.Register.Register;
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.items.ItemInteraction;
 import com.eu.habbo.habbohotel.users.Habbo;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;

@@ -22,7 +22,7 @@ public class PingPongCommand extends Command {
 
         
 
-        channel.sendMessage("Pong!")
+        channel.sendMessage(Main.getTexts().getValue("cmd.pingpong.text"))
         .exceptionally(e -> {
             Main.LOGGER.error("unable to run PingPongCommand", e);
             return null;

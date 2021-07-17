@@ -27,7 +27,7 @@ public class RoomsCommand extends Command {
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
         EmbedBuilder rooms = new EmbedBuilder()
         .setColor(Color.orange)
-        .setTitle("Top 10 Quartos com mais usuários")
+        .setTitle(Main.getTexts().getValue("cmd.rooms.title"))
         .setTimestamp(Instant.now());
 
         for (Room room : Emulator.getGameEnvironment().getRoomManager().getTopRatedRooms(10)) {

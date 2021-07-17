@@ -30,7 +30,7 @@ public class SadButTrueCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
 		if (args.size() <= 1) {
-			channel.sendMessage("Cade a mensagem do meme?").join();
+			channel.sendMessage(Main.getTexts().getValue("cmd.sadbuttrue.message.error")).join();
 			return;
 		}
 
@@ -54,7 +54,7 @@ public class SadButTrueCommand extends Command {
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			ImageIO.write(bi, "png", baos);
             MessageBuilder mb = new MessageBuilder()
-			.append("Aqui está o seu meme")
+			.append(Main.getTexts().getValue("cmd.sadbuttrue.success"))
             .addFile(baos.toByteArray(), "sbt.jpg");
             mb.send(channel).join();
 		} catch (IOException e) {
@@ -76,7 +76,7 @@ public class SadButTrueCommand extends Command {
 	}
     private static void makeOutline(String s, Graphics2D g2d) {
 		Color c = g2d.getColor();
-		s = s.isEmpty() ? "Não definido" : s;
+		s = s.isEmpty() ? Main.getTexts().getValue("cmd.sadbuttrue.naodefinido") : s;
 		g2d.setColor(g2d.getBackground());
 		FontRenderContext frc = g2d.getFontRenderContext();
 		TextLayout tl = new TextLayout(s, g2d.getFont(), frc);

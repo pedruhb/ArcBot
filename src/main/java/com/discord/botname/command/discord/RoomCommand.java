@@ -29,14 +29,14 @@ public class RoomCommand extends Command {
         if(room != null){
         EmbedBuilder rooms = new EmbedBuilder()
         .setColor(Color.orange)
-        .setTitle("Informações do quarto")
+        .setTitle(Main.getTexts().getValue("cmd.room.title"))
         .setTimestamp(Instant.now())
-        .setUrl("https://spacehotel.me/room/"+room.getId())
-        .setThumbnail("https://spacehotel.me/thumbnails/"+ room.getId() + ".png")
-        .addField("Nome:", room.getName())
-        .addField("Descrição", room.getDescription(), true)
-        .addField("Usuários:", room.getUserCount() + "/" + room.getUsersMax(), true)
-        .addField("Dono: ", room.getOwnerName());
+        .setUrl(Main.getConfig().getValue("hotel_room_url").replace("%ROOMID%", String.valueOf(room.getId())))
+        .setThumbnail(Main.getConfig().getValue("room_thumbnail_url").replace("%ROOMID%", String.valueOf(room.getId())))
+        .addField(Main.getTexts().getValue("cmd.room.nome"), room.getName())
+        .addField(Main.getTexts().getValue("cmd.room.desc"), room.getDescription(), true)
+        .addField(Main.getTexts().getValue("cmd.room.usuarios"), room.getUserCount() + "/" + room.getUsersMax(), true)
+        .addField(Main.getTexts().getValue("cmd.room.dono"), room.getOwnerName());
         
     
     event.getMessage().reply(rooms).exceptionally(e -> {
@@ -44,7 +44,7 @@ public class RoomCommand extends Command {
         return null;
       });
     }else{
-        event.getMessage().reply("Não encontrei nenhum quarto com este nome.").exceptionally(e -> {
+        event.getMessage().reply(Emulator.getTexts().getValue("cmd.room.error")).exceptionally(e -> {
             Main.LOGGER.error("unable to run RoomCommand", e);
             return null;
           });
