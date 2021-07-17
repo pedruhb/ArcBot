@@ -29,7 +29,7 @@ public class ShipCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
         if (event.getMessage().getMentionedUsers().size() < 2) {
-			channel.sendMessage("Você precisa mencionar dois usuários!").join();
+			channel.sendMessage(Main.getTexts().getValue("cmd.ship.error")).join();
 			return;
 		}
 
@@ -58,16 +58,20 @@ public class ShipCommand extends Command {
 			String n1 = event.getMessage().getMentionedUsers().get(0).getName();
 			String n2 = event.getMessage().getMentionedUsers().get(1).getName();
 
-			sb.append(":heartpulse: ***Nível de love entre ").append(event.getMessage().getMentionedUsers().get(0).getName()).append(" e ").append(event.getMessage().getMentionedUsers().get(1).getName()).append(":***");
-			sb.append("\n\nNome de casal: `").append(n1, 0, n1.length() / 2 + (n1.length() % 2)).append(n2.substring(n2.length() / 2 - (n1.length() % 2))).append("`");
+			sb.append(Main.getTexts().getValue("cmd.ship.lovelevel")).append(event.getMessage().getMentionedUsers().get(0).getName()).append(" "+Main.getTexts().getValue("cmd.shipuser.e")+" ").append(event.getMessage().getMentionedUsers().get(1).getName()).append(Main.getTexts().getValue("cmd.shipuser.lovelevel.fim"));
+			sb.append("\n\n"+Main.getTexts().getValue("cmd.ship.nomecasal")+" `").append(n1, 0, n1.length() / 2 + (n1.length() % 2)).append(n2.substring(n2.length() / 2 - (n1.length() % 2))).append("`");
+
+			Integer messageId;
 			if (love <= 30)
-				sb.append("\n\nBem, esse casal jamais daria certo, hora de passar pra frente!\n**").append(Functions.round(love, 1)).append("%** `").append(doneMeter).append("`");
+				messageId = 1;
 			else if (love <= 50)
-				sb.append("\n\nPode ate dar certo esse casal, mas vai precisar insistir!\n**").append(Functions.round(love, 1)).append("%** `").append(doneMeter).append("`");
+				messageId = 2;
 			else if (love <= 70)
-				sb.append("\n\nOpa, ou eles já se conhecem, ou o destino sorriu pra eles!\n**").append(Functions.round(love, 1)).append("%** `").append(doneMeter).append("`");
-			else
-				sb.append("\n\nImpossível casal mais perfeito que esse, tem que casar JÁ!!\n**").append(Functions.round(love, 1)).append("%** `").append(doneMeter).append("`");
+				messageId = 3;
+			else messageId = 4;
+
+			String[] texto = Main.getTexts().getValue("cmd.ship.message."+messageId).split(";");
+			sb.append("\n\n"+texto[(int) (Math.random() * texto.length)]+"\n**").append(Functions.round(love, 1)).append("%** `").append(doneMeter).append("`");
 
 			EmbedBuilder eb = new EmbedBuilder();
 			eb.setImage("attachment://ship.png");
