@@ -28,11 +28,7 @@ public class HelpCommand extends Command {
             .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")));
 
         for (Command simpleCommand : commandHandler) {
-            String usage = simpleCommand.syntax;
-            if (usage.isEmpty()) {
-                usage = "cmd."+simpleCommand.keys[1]+".syntax";
-            }
-            embed.addField("**_" + Main.getConfig().getValue("prefix") + usage + " "+simpleCommand.syntax+"_**", simpleCommand.description);
+            embed.addField("**_" + Main.getConfig().getValue("prefix") + simpleCommand.keys[0] + " "+simpleCommand.syntax+"_**", simpleCommand.description);
         }
         channel.sendMessage(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run HelpCommand", e);

@@ -33,7 +33,7 @@ public class Main extends HabboPlugin implements EventListener {
     private static CatalogRoleManager rolemanager;
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static DiscordApi api;
-    private static CommandHandler commandHandler;
+    public static CommandHandler commandHandler;
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
         return false;
@@ -62,20 +62,16 @@ public class Main extends HabboPlugin implements EventListener {
 
         LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
 
-        Main.permission = new PermissionsManager();
-        Main.rolemanager = new CatalogRoleManager();
-        Main.commandHandler = new CommandHandler(Main.getApi(), Main.getConfig().getValue("prefix"));
-
-
         /// Register events
-        
         INSTANCE = this;
-        /// Register class
-        Emulator.getPluginManager().registerEvents(INSTANCE, new Register());
         Emulator.getPluginManager().registerEvents(INSTANCE, this);
+        Emulator.getPluginManager().registerEvents(INSTANCE, new Register());
         Emulator.getPluginManager().registerEvents(INSTANCE, new EmulatorLogger());
         Emulator.getPluginManager().registerEvents(INSTANCE, new UserLogger());
         Emulator.getPluginManager().registerEvents(INSTANCE, new ChannelCounter());
+
+        Main.permission = new PermissionsManager();
+        Main.rolemanager = new CatalogRoleManager();
 
         /// Check debug
         if(Main.getConfig().getBoolean("debug.enabled")) FallbackLoggerConfiguration.setDebug(true);

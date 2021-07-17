@@ -1,6 +1,7 @@
 package com.discord.botname.utils.Register;
 
 import com.discord.botname.Main;
+import com.discord.botname.core.CommandHandler.CommandHandler;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
@@ -15,6 +16,8 @@ public class Register implements EventListener {
         TextsHotel.register();
         Settings.register();
         Permissions.register();
+
+        Main.commandHandler = new CommandHandler(Main.getApi(), Main.getConfig().getValue("prefix"));
 
         Main.LOGGER.info("[ArcBot] was successfully loaded!");
     }
