@@ -22,25 +22,25 @@ public class TextsDiscord implements EventListener {
         //// Log's
         Main.getTexts().register("log_started_message", "The emulator was turned on at %DATE%.");
         Main.getTexts().register("log_stopped_message", "The emulator was turned off at %DATE%.");
-        Main.getTexts().register("log_take_photo_title", "%USERNAME% comprou uma nova foto!");
+        Main.getTexts().register("log_take_photo_title", "%USERNAME% bought a new photo!");
         Main.getTexts().register("log_take_photo_description", "Que linda foto!;Que fotogênico :o;Essa foto ficou maravilhosa!;UAU!;Deve ter usado photoshop para ficar tão top assim!;Uma bela paisagem...");
-        Main.getTexts().register("log_marketplace.sell.title", "%USERNAME% publicou um item na feira livre!");
-        Main.getTexts().register("log_marketplace.buy.title", "%USERNAME% comprou um item na feira livre!");
+        Main.getTexts().register("log_marketplace.sell.title", "%USERNAME% published an item at the marketplace!");
+        Main.getTexts().register("log_marketplace.buy.title", "%USERNAME% bought an item at the marketplace!");
         Main.getTexts().register("log_marketplace.item", "Item");
-        Main.getTexts().register("log_marketplace.price", "Valor");
+        Main.getTexts().register("log_marketplace.price", "Amount");
         Main.getTexts().register("log_marketplace.ltd", "Lote");
         Main.getTexts().register("log_marketplace.ltd.value", "%SELLS% de %STACK%");
-        Main.getTexts().register("log_marketplace.seller", "Vendedor");
-        Main.getTexts().register("log_marketplace.currency", "diamantes");
-        Main.getTexts().register("log_catalog_buy.title", "%USERNAME% realizou uma compra!");
+        Main.getTexts().register("log_marketplace.seller", "Seller");
+        Main.getTexts().register("log_marketplace.currency", "diamonds");
+        Main.getTexts().register("log_catalog_buy.title", "%USERNAME% bought by the store");
         Main.getTexts().register("log_catalog_buy.item", "Item");
-        Main.getTexts().register("log_catalog_buy.amount", "Quantidade");
+        Main.getTexts().register("log_catalog_buy.amount", "Amount");
         Main.getTexts().register("log_catalog_buy.ltd", "Lote");
         Main.getTexts().register("log_catalog_buy.ltd.value", "%SELLS% de %STACK%");
-        Main.getTexts().register("log_commands.title", "%USERNAME% utilizou um comando!");
-        Main.getTexts().register("log_commands.command", "Comando");
+        Main.getTexts().register("log_commands.title", "%USERNAME% used a command!");
+        Main.getTexts().register("log_commands.command", "Command");
         Main.getTexts().register("log_commands.params", "Params");
-        Main.getTexts().register("log_commands.success", "Sucesso?");
+        Main.getTexts().register("log_commands.success", "Success?");
 
         /// UsersOnlinesCommand
         Main.getTexts().register("cmd.userson.text", "The hotel currently has %ONLINES% users in %ROOMS% rooms.");
@@ -59,7 +59,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.userprofile.rank", "Rank:");
         Main.getTexts().register("cmd.userprofile.lastlogin", "Last Login:");
         Main.getTexts().register("cmd.userprofile.room", "Room:");
-        Main.getTexts().register("cmd.verify.invalid", "Código de verificação inválido! entre no hotel e use o comando :verificar para obter o seu código.");
+        Main.getTexts().register("cmd.verify.invalid", "Invalid verification code! enter the hotel and use the command :verify to get your code.");
         Main.getTexts().register("cmd.verify.success", "Hi %USERNAME%, thanks for verifying your account.");
 
         /// AboutCommand
@@ -67,7 +67,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.about.onlines", "Online Users");
         Main.getTexts().register("cmd.about.rooms", "Active Rooms");
         Main.getTexts().register("cmd.about.shop", "Shop");
-        Main.getTexts().register("cmd.about.shop.text", "%paginas% páginas e %items% items.");
+        Main.getTexts().register("cmd.about.shop.text", "%paginas% pages and %items% items.");
         Main.getTexts().register("cmd.about.ram", "RAM Usage");
         Main.getTexts().register("cmd.about.cpu", "CPU Cores");
         Main.getTexts().register("cmd.about.totalmemory", "Total Memory");
@@ -79,11 +79,11 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.daily.countdown", "You need to wait %HOURS% hours and %MINUTS% minuts to redeem your daily reward again.");
 
         /// Currencys
-        Main.getTexts().register("currency.diamonds.name", "diamantes");
+        Main.getTexts().register("currency.diamonds.name", "diamonds");
         Main.getTexts().register("currency.duckets.name", "duckets");
         Main.getTexts().register("currency.credits.name", "credits");
-        Main.getTexts().register("currency.gotws.name", "estrelas");
-        Main.getTexts().register("events.points.name", "pontos");
+        Main.getTexts().register("currency.gotws.name", "stars");
+        Main.getTexts().register("events.points.name", "points");
 
         /// Hall Commands
         Main.getTexts().register("hall.gotw.title", "GOTW Points Hall");
@@ -92,31 +92,31 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("help.title", "Commands");
 
         /// ShipUserCommand
-        Main.getTexts().register("cmd.shipuser.argserror", "Você precisa mencionar dois usuários!");
-        Main.getTexts().register("cmd.shipuser.1user.error", "Não encontrei o primeiro usuário!");
-        Main.getTexts().register("cmd.shipuser.2user.error", "Não encontrei o segundo usuário!");
-        Main.getTexts().register("cmd.shipuser.percent", "%USERONE% e %USERTWO% são %LOVE% compativeis!");
+        Main.getTexts().register("cmd.shipuser.argserror", "You need to mention two users!");
+        Main.getTexts().register("cmd.shipuser.1user.error", "I didn't find the first user!");
+        Main.getTexts().register("cmd.shipuser.2user.error", "I didn't find the second user!");
+        Main.getTexts().register("cmd.shipuser.percent", "%USERONE% and %USERTWO% are %LOVE% compatible!");
         Main.getTexts().register("cmd.shipuser.message.1", "Esse casal jamais daria certo;Hora de passar pra frente!");
         Main.getTexts().register("cmd.shipuser.message.2", "Pode até dar certo.;Vai precisar insistir um pouco...");
         Main.getTexts().register("cmd.shipuser.message.3", "Opa, ou eles já se conhecem, ou o destino sorriu pra eles!");
         Main.getTexts().register("cmd.shipuser.message.4", "Já são um casal perfeito!;Meu casal <3");
-        Main.getTexts().register("cmd.shipuser.message", "Aqui está: ");
+        Main.getTexts().register("cmd.shipuser.message", "Here it is: ");
 
         /// SadButTrueCommand
-        Main.getTexts().register("cmd.sadbuttrue.message.error", "Cade a mensagem do meme?");
-        Main.getTexts().register("cmd.sadbuttrue.success", "Aqui está o seu meme");
-        Main.getTexts().register("cmd.sadbuttrue.naodefinido", "Não definido");
+        Main.getTexts().register("cmd.sadbuttrue.message.error", "Where's the meme message?");
+        Main.getTexts().register("cmd.sadbuttrue.success", "Here is your meme");
+        Main.getTexts().register("cmd.sadbuttrue.naodefinido", "Undefined");
 
         /// RoomsCommand
-        Main.getTexts().register("cmd.rooms.title", "Top 10 Quartos com mais usuários");
+        Main.getTexts().register("cmd.rooms.title", "Top 10 Rooms with the most users");
 
         /// RoomCommand
-        Main.getTexts().register("cmd.room.title", "Informações do Quarto");
-        Main.getTexts().register("cmd.room.nome", "Nome:");
-        Main.getTexts().register("cmd.room.desc", "Descrição");
-        Main.getTexts().register("cmd.room.usuarios", "Usuários:");
-        Main.getTexts().register("cmd.room.dono", "Dono:");
-        Main.getTexts().register("cmd.room.error", "Não encontrei nenhum quarto com este nome.");
+        Main.getTexts().register("cmd.room.title", "Room Info");
+        Main.getTexts().register("cmd.room.nome", "Name:");
+        Main.getTexts().register("cmd.room.desc", "Description");
+        Main.getTexts().register("cmd.room.usuarios", "Users Now:");
+        Main.getTexts().register("cmd.room.dono", "Owner:");
+        Main.getTexts().register("cmd.room.error", "I didn't find any room with this name.");
 
         /// ShipCommand
         Main.getTexts().register("cmd.ship.error", "Você precisa mencionar dois usuários!");
@@ -168,9 +168,9 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.avatar.desc", "Get an user avatar");
         Main.getTexts().register("cmd.ship.desc", "Ship two users (Discord)");
         Main.getTexts().register("cmd.shipuser.desc", "Ship two users (Hotel)");
-        Main.getTexts().register("cmd.daily.desc", "Obtenha seu prêmio diário");
-        Main.getTexts().register("cmd.room.desc", "Obtenha informações de um quarto");
-        Main.getTexts().register("cmd.rooms.desc", "Obtenha os quartos mais famosos.");
+        Main.getTexts().register("cmd.daily.desc", "Get your daily prize");
+        Main.getTexts().register("cmd.room.desc", "get room information");
+        Main.getTexts().register("cmd.rooms.desc", "Get top rooms");
         Main.getTexts().register("cmd.sadbuttrue.keys", "meme");
 
         /// Commands Syntax
