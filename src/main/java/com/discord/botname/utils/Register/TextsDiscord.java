@@ -177,7 +177,8 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");
         Main.getTexts().register("cmd.shipuser.syntax", "<username> <username>");
         Main.getTexts().register("cmd.userprofile.syntax", "<username>");
-        Main.getTexts().register("cmd.rooms.keys", "<name>");
+        Main.getTexts().register("cmd.rooms.syntax", "<name>");
+        Main.getTexts().register("cmd.verificar.syntax", "<code>");
 
 
 
