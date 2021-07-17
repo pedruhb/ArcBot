@@ -99,6 +99,18 @@ public class Register implements EventListener {
         Main.getTexts().register("hall.events.title", "Events Hall");
         Main.getTexts().register("help.title", "Commands");
 
+        /// ShipUserCommand
+        Main.getTexts().register("cmd.shipuser.argserror", "Você precisa mencionar dois usuários!");
+        Main.getTexts().register("cmd.shipuser.1user.error", "Não encontrei o primeiro usuário!");
+        Main.getTexts().register("cmd.shipuser.2user.error", "Não encontrei o segundo usuário!");
+        Main.getTexts().register("cmd.shipuser.percent", "%USERONE% e %USERTWO% são %LOVE% compativeis!");
+        Main.getTexts().register("cmd.shipuser.message.1", "Esse casal jamais daria certo;Hora de passar pra frente!");
+        Main.getTexts().register("cmd.shipuser.message.2", "Pode até dar certo.;Vai precisar insistir um pouco...");
+        Main.getTexts().register("cmd.shipuser.message.3", "Opa, ou eles já se conhecem, ou o destino sorriu pra eles!");
+        Main.getTexts().register("cmd.shipuser.message.4", "Já são um casal perfeito!;Meu casal <3");
+        Main.getTexts().register("cmd.shipuser.message", "Aqui está: ");
+
+
         /// Commands Keys
         Main.getTexts().register("cmd.verificar.keys", "verificar;verify;");
         Main.getTexts().register("cmd.userson.keys", "userson;usersonlines;usuarios;onlines;users;");

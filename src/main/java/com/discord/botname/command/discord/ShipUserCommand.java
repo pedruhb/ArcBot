@@ -36,18 +36,18 @@ public class ShipUserCommand extends Command {
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
 
         if (args.size() < 3) {
-			channel.sendMessage("Você precisa mencionar dois usuários!").join();
+			channel.sendMessage(Main.getTexts().getValue("cmd.shipuser.argserror")).join();
 			return;
 		}
 
         HabboInfo UserOne = HabboManager.getOfflineHabboInfo(args.get(1));
         if(UserOne == null){
-    		channel.sendMessage("Não encontrei o primeiro usuário!").join();
+    		channel.sendMessage(Main.getTexts().getValue("cmd.shipuser.1user.error")).join();
 			return;
 		}
         HabboInfo UserTwo = HabboManager.getOfflineHabboInfo(args.get(2));
         if(UserTwo == null){
-           channel.sendMessage("Não encontrei o segundo usuário!").join();
+           channel.sendMessage(Main.getTexts().getValue("cmd.shipuser.2user.error")).join();
 			return;
         }
 
@@ -58,35 +58,37 @@ public class ShipUserCommand extends Command {
 			g2d.setBackground(Color.black);
 			g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
-            InputStream stream = new BufferedInputStream(this.getClass().getClassLoader().getResourceAsStream("fonts/Volter-Bold.ttf") );
-       
-            Font volter = Font.createFont(Font.TRUETYPE_FONT, stream);
-            Font volterf = volter.deriveFont(Font.PLAIN, 9);
+			InputStream stream = new BufferedInputStream(this.getClass().getClassLoader().getResourceAsStream("fonts/Volter-Bold.ttf"));
+
+			Font volter = Font.createFont(Font.TRUETYPE_FONT, stream);
+			Font volterf = volter.deriveFont(Font.PLAIN, 9);
 
 			g2d.setFont(volterf);
-            g2d.setColor(Color.decode("#48263F"));
+			g2d.setColor(Color.decode("#48263F"));
 			float love = 100 * new Random(UserOne.getId() + UserTwo.getId() * Instant.now().getEpochSecond()).nextFloat();
 
-            String n1 = UserOne.getUsername();
+			String n1 = UserOne.getUsername();
 			String n2 = UserTwo.getUsername();
-            String message;
-			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(Main.getConfig().getValue("avatarimage_url") + "?figure="+ UserOne.getLook() +"&gesture=sml")), null, Main.getConfig().getInt("cmd.shipuser.userone.x"), Main.getConfig().getInt("cmd.shipuser.userone.y"));
-			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(Main.getConfig().getValue("avatarimage_url") + "?figure="+ UserTwo.getLook() +"&gesture=sml&direction=4&head_direction=4")), null, Main.getConfig().getInt("cmd.shipuser.usertwo.x"), Main.getConfig().getInt("cmd.shipuser.usertwo.y"));
-            String percent = "%USERONE% e %USERTWO% são %LOVE% compativeis!".replace("%USERONE%", n1).replace("%USERTWO%", n2).replace("%LOVE%", Functions.round(love, 1) + "%");
-            int stringWidthLength = (int)
-            g2d.getFontMetrics().getStringBounds(percent, g2d).getWidth();
+			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(Main.getConfig().getValue("avatarimage_url") + "?figure=" + UserOne.getLook() + "&gesture=sml")), null, Main.getConfig().getInt("cmd.shipuser.userone.x"), Main.getConfig().getInt("cmd.shipuser.userone.y"));
+			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(Main.getConfig().getValue("avatarimage_url") + "?figure=" + UserTwo.getLook() + "&gesture=sml&direction=4&head_direction=4")), null, Main.getConfig().getInt("cmd.shipuser.usertwo.x"), Main.getConfig().getInt("cmd.shipuser.usertwo.y"));
+			String percent = Main.getTexts().getValue("cmd.shipuser.percent").replace("%USERONE%", n1).replace("%USERTWO%", n2).replace("%LOVE%", Functions.round(love, 1) + "%");
+			int stringWidthLength = (int)
+					g2d.getFontMetrics().getStringBounds(percent, g2d).getWidth();
 
-    		int horizontalCenter = bi.getWidth() / 2 - stringWidthLength / 2;
-    		g2d.drawString(percent, horizontalCenter, 155);
+			int horizontalCenter = bi.getWidth() / 2 - stringWidthLength / 2;
+			g2d.drawString(percent, horizontalCenter, 155);
 
-    		if (love <= 30)
-				message = "Bem, esse casal jamais daria certo, hora de passar pra frente!";
+			Integer messageId;
+			if (love <= 30)
+				messageId = 1;
 			else if (love <= 50)
-            	message = "Pode ate dar certo esse casal, mas vai precisar insistir!";
-           	else if (love <= 70)
-				message = "Opa, ou eles já se conhecem, ou o destino sorriu pra eles!";
-			else
-            	message = "Já são um casal perfeito!";
+			 	messageId = 2;
+			else if (love <= 70)
+			 	messageId = 3;
+			else messageId = 4;
+
+			String[] texto = Main.getTexts().getValue("cmd.shipuser.message."+messageId).split(";");
+			String message = texto[(int) (Math.random() * texto.length)];
            
             int stringWidthLength2 = (int)
             g2d.getFontMetrics().getStringBounds(message, g2d).getWidth();
@@ -103,7 +105,7 @@ public class ShipUserCommand extends Command {
 			eb.setImage("attachment://ship.png");
 
 			MessageBuilder mb = new MessageBuilder()
-			.append("Aqui está: ")
+			.append(Main.getTexts().getValue("cmd.shipuser.message"))
             .addFile(baos.toByteArray(), "ship.png");
             mb.send(channel).join();
 			
