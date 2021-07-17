@@ -34,18 +34,17 @@ public class ShipUserCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
-        
-        
+
         if (args.size() < 3) {
 			channel.sendMessage("Você precisa mencionar dois usuários!").join();
 			return;
 		}
 
         HabboInfo UserOne = HabboManager.getOfflineHabboInfo(args.get(1));
-if(UserOne == null){
-    channel.sendMessage("Não encontrei o primeiro usuário!").join();
+        if(UserOne == null){
+    		channel.sendMessage("Não encontrei o primeiro usuário!").join();
 			return;
-}
+		}
         HabboInfo UserTwo = HabboManager.getOfflineHabboInfo(args.get(2));
         if(UserTwo == null){
            channel.sendMessage("Não encontrei o segundo usuário!").join();
@@ -58,14 +57,12 @@ if(UserOne == null){
 			Graphics2D g2d = bi.createGraphics();
 			g2d.setBackground(Color.black);
 			g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-			
-            
-            InputStream stream = new BufferedInputStream( this.getClass().getClassLoader().getResourceAsStream("fonts/Volter-Bold.ttf") );
+
+            InputStream stream = new BufferedInputStream(this.getClass().getClassLoader().getResourceAsStream("fonts/Volter-Bold.ttf") );
        
             Font volter = Font.createFont(Font.TRUETYPE_FONT, stream);
-               Font volterf = volter.deriveFont(Font.PLAIN, 9);
+            Font volterf = volter.deriveFont(Font.PLAIN, 9);
 
-   
 			g2d.setFont(volterf);
             g2d.setColor(Color.decode("#48263F"));
 			float love = 100 * new Random(UserOne.getId() + UserTwo.getId() * Instant.now().getEpochSecond()).nextFloat();
@@ -79,29 +76,29 @@ if(UserOne == null){
             int stringWidthLength = (int)
             g2d.getFontMetrics().getStringBounds(percent, g2d).getWidth();
 
-    int horizontalCenter = bi.getWidth() / 2 - stringWidthLength / 2;
-    g2d.drawString(percent, horizontalCenter, 155);
+    		int horizontalCenter = bi.getWidth() / 2 - stringWidthLength / 2;
+    		g2d.drawString(percent, horizontalCenter, 155);
 
-             if (love <= 30)
+    		if (love <= 30)
 				message = "Bem, esse casal jamais daria certo, hora de passar pra frente!";
 			else if (love <= 50)
-            message = "Pode ate dar certo esse casal, mas vai precisar insistir!";
+            	message = "Pode ate dar certo esse casal, mas vai precisar insistir!";
            	else if (love <= 70)
 				message = "Opa, ou eles já se conhecem, ou o destino sorriu pra eles!";
 			else
-            message = "Já são um casal perfeito!";
+            	message = "Já são um casal perfeito!";
            
             int stringWidthLength2 = (int)
             g2d.getFontMetrics().getStringBounds(message, g2d).getWidth();
 
-    int horizontalCenter2 = bi.getWidth() / 2 - stringWidthLength2 / 2;
-    g2d.drawString(message, horizontalCenter2, 130);
-                		g2d.dispose();
+    		int horizontalCenter2 = bi.getWidth() / 2 - stringWidthLength2 / 2;
+    		g2d.drawString(message, horizontalCenter2, 130);
+
+    		g2d.dispose();
 
 			ByteArrayOutputStream baos = new ByteArrayOutputStream();
 			ImageIO.write(clipRoundEdges(bi), "png", baos);
 
-                
 			EmbedBuilder eb = new EmbedBuilder();
 			eb.setImage("attachment://ship.png");
 
@@ -121,23 +118,16 @@ if(UserOne == null){
 		BufferedImage bi = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
 		Graphics2D g2d = bi.createGraphics();
 		g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
 		g2d.setClip(new RoundRectangle2D.Float(0, 0, bi.getWidth(), bi.getHeight(), 20, 20));
 		g2d.drawImage(image, null, 0, 0);
 		g2d.dispose();
-
 		return bi;
 	}
     public void drawCenteredString(Graphics g, String text, Rectangle rect, Font font) {
-        // Get the FontMetrics
         FontMetrics metrics = g.getFontMetrics(font);
-        // Determine the X coordinate for the text
         int x = rect.x + (rect.width - metrics.stringWidth(text)) / 2;
-        // Determine the Y coordinate for the text (note we add the ascent, as in java 2d 0 is top of the screen)
         int y = rect.y + ((rect.height - metrics.getHeight()) / 2) + metrics.getAscent();
-        // Set the font
         g.setFont(font);
-        // Draw the String
         g.drawString(text, x, y);
     }
     

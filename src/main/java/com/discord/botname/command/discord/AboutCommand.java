@@ -31,14 +31,14 @@ public class AboutCommand extends Command {
 
         EmbedBuilder embed = new EmbedBuilder()
                 .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
-                .setTitle("Hotel Statistics")
-                .addInlineField("Online Users", String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()))
-                .addInlineField("Active Rooms", String.valueOf(Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size()))
-                .addInlineField("Shop",  Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + " pages and " + CatalogManager.catalogItemAmount + " items.")
-                .addInlineField("RAM Usage", (Emulator.getRuntime().totalMemory() - Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "/" + (Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "MB")
-                .addInlineField("CPU Cores", String.valueOf(Emulator.getRuntime().availableProcessors()))
-                .addInlineField("Total Memory", Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB")
-                .addField("Uptime", day + (day > 1 ? " days, " : " day, ") + hours + (hours > 1 ? " hours, " : " hour, ") + minute + (minute > 1 ? " minutes, " : " minute, ") + second + (second > 1 ? " seconds!" : " second!"));
+                .setTitle(Main.getTexts().getValue("cmd.about.statistics"))
+                .addInlineField(Main.getTexts().getValue("cmd.about.onlines"), String.valueOf(Emulator.getGameEnvironment().getHabboManager().getOnlineCount()))
+                .addInlineField(Main.getTexts().getValue("cmd.about.rooms"), String.valueOf(Emulator.getGameEnvironment().getRoomManager().getActiveRooms().size()))
+                .addInlineField(Main.getTexts().getValue("cmd.about.shop"),  Main.getTexts().getValue("cmd.about.shop.text").replace("%paginas%", String.valueOf(Emulator.getGameEnvironment().getCatalogManager().catalogPages.size())).replace("%items%", String.valueOf(CatalogManager.catalogItemAmount)))
+                .addInlineField(Main.getTexts().getValue("cmd.about.ram"), (Emulator.getRuntime().totalMemory() - Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "/" + (Emulator.getRuntime().freeMemory()) / (1024 * 1024) + "MB")
+                .addInlineField(Main.getTexts().getValue("cmd.about.cpu"), String.valueOf(Emulator.getRuntime().availableProcessors()))
+                .addInlineField(Main.getTexts().getValue("cmd.about.totalmemory"), Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB")
+                .addField(Main.getTexts().getValue("cmd.about.uptime"), day + (day > 1 ? " days, " : " day, ") + hours + (hours > 1 ? " hours, " : " hour, ") + minute + (minute > 1 ? " minutes, " : " minute, ") + second + (second > 1 ? " seconds!" : " second!"));
 
         channel.sendMessage(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run AboutCommand", e);

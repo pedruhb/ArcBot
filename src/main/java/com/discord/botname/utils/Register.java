@@ -61,7 +61,19 @@ public class Register implements EventListener {
         Main.getTexts().register("cmd.userprofile.room", "Room:");
         Main.getTexts().register("cmd.verify.invalid", "Código de verificação inválido! entre no hotel e use o comando :verificar para obter o seu código.");
         Main.getTexts().register("cmd.verify.success", "Hi %USERNAME%, thanks for verifying your account.");
-        
+
+        Main.getTexts().register("cmd.about.statistics", "Hotel Statistics");
+        Main.getTexts().register("cmd.about.onlines", "Online Users");
+        Main.getTexts().register("cmd.about.rooms", "Active Rooms");
+        Main.getTexts().register("cmd.about.shop", "Shop");
+        Main.getTexts().register("cmd.about.shop.text", "%paginas% páginas e %items% items.");
+        Main.getTexts().register("cmd.about.ram", "RAM Usage");
+        Main.getTexts().register("cmd.about.cpu", "CPU Cores");
+        Main.getTexts().register("cmd.about.totalmemory", "Total Memory");
+        Main.getTexts().register("cmd.about.uptime", "Uptime");
+
+
+
         Main.getTexts().register("cmd.daily_oops", "Oops! try again:");
         Main.getTexts().register("cmd.daily.success", "You have successfully redeemed your daily reward, come back in 24h.");
         Main.getTexts().register("cmd.daily.countdown", "You need to wait %HOURS% hours and %MINUTS% minuts to redeem your daily reward again.");
