@@ -36,18 +36,18 @@ public class ShipUserCommand extends Command {
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
 
         if (args.size() < 3) {
-			channel.sendMessage(Main.getTexts().getValue("cmd.shipuser.argserror")).join();
+			event.getMessage().reply(Main.getTexts().getValue("cmd.shipuser.argserror")).join();
 			return;
 		}
 
         HabboInfo UserOne = HabboManager.getOfflineHabboInfo(args.get(1));
         if(UserOne == null){
-    		channel.sendMessage(Main.getTexts().getValue("cmd.shipuser.1user.error")).join();
+    		event.getMessage().reply(Main.getTexts().getValue("cmd.shipuser.1user.error")).join();
 			return;
 		}
         HabboInfo UserTwo = HabboManager.getOfflineHabboInfo(args.get(2));
         if(UserTwo == null){
-           channel.sendMessage(Main.getTexts().getValue("cmd.shipuser.2user.error")).join();
+			event.getMessage().reply(Main.getTexts().getValue("cmd.shipuser.2user.error")).join();
 			return;
         }
 

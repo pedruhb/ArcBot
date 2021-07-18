@@ -29,7 +29,7 @@ public class ShipCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
         if (event.getMessage().getMentionedUsers().size() < 2) {
-			channel.sendMessage(Main.getTexts().getValue("cmd.ship.error")).join();
+			event.getMessage().reply(Main.getTexts().getValue("cmd.ship.error")).join();
 			return;
 		}
 

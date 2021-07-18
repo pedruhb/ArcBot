@@ -30,7 +30,7 @@ public class SadButTrueCommand extends Command {
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
 		if (args.size() <= 1) {
-			channel.sendMessage(Main.getTexts().getValue("cmd.sadbuttrue.message.error")).join();
+			event.getMessage().reply(Main.getTexts().getValue("cmd.sadbuttrue.message.error")).join();
 			return;
 		}
 

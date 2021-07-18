@@ -27,7 +27,7 @@ public class VerificarCommand extends Command {
         if(!String.valueOf(channel.getId()).equals(Main.getConfig().getValue("verification_channel_id"))) return;
 
         if(args.isEmpty() || args.size() != 2){
-            channel.sendMessage(Main.getTexts().getValue("cmd.verify.invalid"))
+            event.getMessage().reply(Main.getTexts().getValue("cmd.verify.invalid"))
             .exceptionally(e -> {
                 Main.LOGGER.error("unable to run VerificarCommand", e);
                 return null;
@@ -36,7 +36,7 @@ public class VerificarCommand extends Command {
         }
 
         if(args.get(1) == null){
-            channel.sendMessage(Main.getTexts().getValue("cmd.verify.invalid"))
+            event.getMessage().reply(Main.getTexts().getValue("cmd.verify.invalid"))
             .exceptionally(e -> {
                 Main.LOGGER.error("unable to run VerificarCommand", e);
                 return null;
@@ -59,7 +59,7 @@ public class VerificarCommand extends Command {
                     user.updateNickname(channel.getServer(), habbo2.getHabboInfo().getUsername(), "Automatic Bot Verification");
                     user.addRole(role, "Automatic Bot Verification");
 
-                    channel.sendMessage(Main.getTexts().getValue("cmd.verify.success").replace("%USERNAME%", habbo2.getHabboInfo().getUsername()))
+                    event.getMessage().reply(Main.getTexts().getValue("cmd.verify.success").replace("%USERNAME%", habbo2.getHabboInfo().getUsername()))
                             .exceptionally(e -> {
                                 Main.LOGGER.error("Unable to run VerificarCommand", e);
                                 return null;
