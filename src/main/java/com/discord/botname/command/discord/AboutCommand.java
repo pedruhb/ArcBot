@@ -40,7 +40,7 @@ public class AboutCommand extends Command {
                 .addInlineField(Main.getTexts().getValue("cmd.about.totalmemory"), Emulator.getRuntime().maxMemory() / (1024 * 1024) + "MB")
                 .addField(Main.getTexts().getValue("cmd.about.uptime"), day + (day > 1 ? " days, " : " day, ") + hours + (hours > 1 ? " hours, " : " hour, ") + minute + (minute > 1 ? " minutes, " : " minute, ") + second + (second > 1 ? " seconds!" : " second!"));
 
-        channel.sendMessage(embed).exceptionally(e -> {
+        event.getMessage().reply(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run AboutCommand", e);
             return null;
           });

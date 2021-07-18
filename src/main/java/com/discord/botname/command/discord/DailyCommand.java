@@ -41,7 +41,7 @@ public class DailyCommand extends Command {
         }
 
         if(habboinfo == null){
-            channel.sendMessage(Main.getTexts().getValue("user.not_verified"));
+            event.getMessage().reply(Main.getTexts().getValue("user.not_verified"));
             return;
         }
         
@@ -70,27 +70,27 @@ public class DailyCommand extends Command {
                             habboinfo.addPixels(Main.getConfig().getInt("cmd.daily.pixels"));
                             habboinfo.addCurrencyAmount(5 , Main.getConfig().getInt("cmd.daily.diamonds"));
                             habboinfo.addCurrencyAmount(Main.getConfig().getInt("cmd.daily.points_type"), Main.getConfig().getInt("cmd.daily.points"));
-                            
-                            channel.sendMessage(Main.getTexts().getValue("cmd.daily.success"));
-            return;
+
+                              event.getMessage().reply(Main.getTexts().getValue("cmd.daily.success"));
+                              return;
                           }
                           catch (Throwable localThrowable1)
                           {
-                            channel.sendMessage(Main.getTexts().getValue("cmd.daily.ops"));
+                              event.getMessage().reply(Main.getTexts().getValue("cmd.daily.ops"));
                             return; } finally {} } catch (Throwable localThrowable4) {throw localThrowable4;
                   
                         } 
                         
                   }else{
                     Duration time = Duration.ofHours(24).minus(timeElapsed);
-                    channel.sendMessage(Main.getTexts().getValue("cmd.daily.countdown").replace("%HOURS%", String.valueOf(time.toHours()).replace("%MINUTS%", String.valueOf(time.minusHours(time.toHours()).toMinutes()))));
+                    event.getMessage().reply(Main.getTexts().getValue("cmd.daily.countdown").replace("%HOURS%", String.valueOf(time.toHours()).replace("%MINUTS%", String.valueOf(time.minusHours(time.toHours()).toMinutes()))));
                     return;
                   }
                 }
               }
               catch (Throwable localThrowable1)
               {
-                channel.sendMessage(Main.getTexts().getValue("cmd.daily.ops"));
+                  event.getMessage().reply(Main.getTexts().getValue("cmd.daily.ops"));
                 Main.LOGGER.error("se fuder", localThrowable1);
             return;
               }
@@ -98,9 +98,9 @@ public class DailyCommand extends Command {
             }
             catch (Throwable localThrowable4)
             {
-                channel.sendMessage(Main.getTexts().getValue("cmd.daily.ops"));
-            return; } finally {} } catch (Throwable localThrowable7) { 
-                channel.sendMessage(Main.getTexts().getValue("cmd.daily.ops"));
+                event.getMessage().reply(Main.getTexts().getValue("cmd.daily.ops"));
+            return; } finally {} } catch (Throwable localThrowable7) {
+                event.getMessage().reply(Main.getTexts().getValue("cmd.daily.ops"));
             return;
           }
           finally

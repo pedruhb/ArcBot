@@ -41,7 +41,7 @@ public class HallGotwCommand extends Command {
             Main.LOGGER.error("Unable to run HallGotwCommand", e);
         }
 
-        channel.sendMessage(embed)
+        event.getMessage().reply(embed)
         .exceptionally(e -> {
             Main.LOGGER.error("unable to run HallGotwCommand", e);
             return null;

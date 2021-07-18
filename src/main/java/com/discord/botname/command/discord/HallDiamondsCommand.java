@@ -42,7 +42,7 @@ public class HallDiamondsCommand extends Command {
             
         }
 
-        channel.sendMessage(embed).exceptionally(e -> {
+        event.getMessage().reply(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run HallDiamondsCommand", e);
             return null;
           });

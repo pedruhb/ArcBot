@@ -30,9 +30,10 @@ public class HelpCommand extends Command {
         for (Command simpleCommand : commandHandler) {
             if(Main.checkPermission(user, simpleCommand.permission)) embed.addField("**_" + Main.getConfig().getValue("prefix") + simpleCommand.keys[0] + " "+simpleCommand.syntax+"_**", simpleCommand.description);
         }
-        channel.sendMessage(embed).exceptionally(e -> {
+
+        event.getMessage().reply(embed).exceptionally(e -> {
             Main.LOGGER.error("unable to run HelpCommand", e);
             return null;
-          });;
+          });
     }
 }

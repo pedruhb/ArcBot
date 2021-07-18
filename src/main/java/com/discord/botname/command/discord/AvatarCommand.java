@@ -21,17 +21,17 @@ public class AvatarCommand extends Command {
 
         if (args.size() >= 1) {
             if (event.getMessage().getMentionedUsers().size() >= 1) {
-                channel.sendMessage(new EmbedBuilder().setImage(event.getMessage().getMentionedUsers().get(0).getAvatar()));
+                event.getMessage().reply(new EmbedBuilder().setImage(event.getMessage().getMentionedUsers().get(0).getAvatar()));
                 return;
             }
             for (User user : server.getMembers()) {
                 if (user.getName().equalsIgnoreCase(args.get(0))) {
-                    channel.sendMessage(new EmbedBuilder().setImage(user.getAvatar()));
+                    event.getMessage().reply(new EmbedBuilder().setImage(user.getAvatar()));
                     return;
                 }
             }
         } else {
-            channel.sendMessage(Main.getTexts().getValue("cmd.avatar.none"));
+            event.getMessage().reply(Main.getTexts().getValue("cmd.avatar.none"));
             return;
         }
     }

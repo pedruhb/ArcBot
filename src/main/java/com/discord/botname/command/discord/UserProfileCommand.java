@@ -66,7 +66,7 @@ if(habbo == null){
         } else if (habbo.getCurrentRoom() != null) {
              profile.addField(Main.getTexts().getValue("cmd.userprofile.room"), habbo.getCurrentRoom().getName(), false);
         }
-        channel.sendMessage(profile).exceptionally(e -> {
+        event.getMessage().reply(profile).exceptionally(e -> {
             Main.LOGGER.error("unable to run UserProfileCommand", e);
             return null;
         });

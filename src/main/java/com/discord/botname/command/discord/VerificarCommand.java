@@ -74,7 +74,7 @@ public class VerificarCommand extends Command {
 
         }
 
-        channel.sendMessage(Main.getTexts().getValue("cmd.verify.invalid"))
+        event.getMessage().reply(Main.getTexts().getValue("cmd.verify.invalid"))
         .exceptionally(e -> {
             Main.LOGGER.error("Unable to run VerificarCommand", e);
             return null;
