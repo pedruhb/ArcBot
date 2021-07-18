@@ -3,14 +3,12 @@ package com.discord.botname.logger;
 import com.discord.botname.Main;
 import com.discord.botname.core.UsersManager;
 import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.catalog.CatalogPage;
 import com.eu.habbo.habbohotel.users.HabboItem;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemOfferedEvent;
 import com.eu.habbo.plugin.events.marketplace.MarketPlaceItemSoldEvent;
 import com.eu.habbo.plugin.events.users.*;
-import com.eu.habbo.plugin.events.users.catalog.UserCatalogFurnitureBoughtEvent;
 import com.eu.habbo.plugin.events.users.catalog.UserCatalogItemPurchasedEvent;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 

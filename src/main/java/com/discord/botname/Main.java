@@ -1,11 +1,17 @@
 package com.discord.botname;
 
 import com.discord.botname.core.*;
-import com.discord.botname.core.CommandHandler.Command;
 import com.discord.botname.core.CommandHandler.CommandHandler;
+import com.discord.botname.core.Register.Register;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
-
+import com.discord.botname.utils.ChannelCounter;
+import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.plugin.EventHandler;
+import com.eu.habbo.plugin.EventListener;
+import com.eu.habbo.plugin.HabboPlugin;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
 import org.javacord.api.DiscordApi;
 import org.javacord.api.DiscordApiBuilder;
 import org.javacord.api.entity.channel.Channel;
@@ -18,20 +24,10 @@ import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.discord.botname.utils.ChannelCounter;
-import com.discord.botname.utils.Register.Register;
-import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.users.Habbo;
-import com.eu.habbo.plugin.EventHandler;
-import com.eu.habbo.plugin.EventListener;
-import com.eu.habbo.plugin.HabboPlugin;
-import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 

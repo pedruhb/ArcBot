@@ -1,9 +1,8 @@
 package com.discord.botname.core;
 
-import com.discord.botname.interactions.*;
+import com.discord.botname.interactions.InteractionDiscordRole;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.items.ItemInteraction;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

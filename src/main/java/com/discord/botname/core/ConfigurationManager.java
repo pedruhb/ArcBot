@@ -3,6 +3,7 @@ package com.discord.botname.core;
 import com.eu.habbo.Emulator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import java.sql.*;
 import java.util.Properties;
 

@@ -1,9 +1,9 @@
 package com.discord.botname.core;
 
-import com.discord.botname.command.hotel.ReconnectApiCommand;
-import com.discord.botname.command.hotel.ReloadBotCommand;
-import com.discord.botname.command.hotel.VerificarCodigoCommand;
-import com.discord.botname.command.hotel.VerificarCommand;
+import com.discord.botname.commands.hotel.ReconnectApiCommand;
+import com.discord.botname.commands.hotel.ReloadBotCommand;
+import com.discord.botname.commands.hotel.VerificarCodigoCommand;
+import com.discord.botname.commands.hotel.VerificarCommand;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.commands.CommandHandler;
 import org.slf4j.Logger;
