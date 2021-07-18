@@ -16,6 +16,7 @@ public class ReloadBotCommand extends Command {
     public boolean handle(GameClient gameClient, String[] params) {
         Main.getConfig().reload();
         Main.getTexts().reload();
+        Main.getPermissions().reloadPermissions();
         gameClient.getHabbo().whisper(Main.getTexts().getValue("generic.success"), RoomChatMessageBubbles.ALERT);
         return true;
     }

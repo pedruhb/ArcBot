@@ -33,7 +33,7 @@ public class CommandHandler implements MessageCreateListener
     public void registerCommand(final Command command) {
         try {
             this.commands.add(command);
-            LOGGER.debug("Added command: {}", command.keys[1]);
+            LOGGER.debug("Added command: {}", command.keys[0]);
         } catch (Exception e) {
             LOGGER.error("Caught exception", e);
         }
@@ -56,6 +56,7 @@ public class CommandHandler implements MessageCreateListener
         registerCommand(new UsersOnlinesCommand(getValue("cmd.userson.keys").split(";"), "", getValue("cmd.userson.desc"), "cmd_userson"));
         registerCommand(new UserProfileCommand(getValue("cmd.userprofile.keys").split(";"), getValue("cmd.userprofile.syntax"), getValue("cmd.userprofile.desc"), "cmd_userprofile"));
         registerCommand(new VerificarCommand(getValue("cmd.verificar.keys").split(";"), getValue("cmd.verificar.syntax"), getValue("cmd.verificar.desc"), "cmd_verificar"));
+        registerCommand(new ReloadPermissions(getValue("cmd.reloadpermissions.keys").split(";"), "", getValue("cmd.reloadpermissions.desc"), "cmd_reloadpermissions"));
     }
 
     public String getValue(String value){ return Main.getTexts().getValue(value); }
@@ -81,7 +82,7 @@ public class CommandHandler implements MessageCreateListener
                         for (String s : command.keys) {
                             if (s.toLowerCase().equals(args.get(0))) {
 
-                                if(!Main.checkPermission(user, command.permission)){
+                                if(!Main.getPermissions().checkPermission(user, command.permission)){
                                     event.getMessage().reply(Main.getTexts().getValue("cmd.permission.error"));
                                     return;
                                 }

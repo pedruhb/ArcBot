@@ -28,7 +28,7 @@ public class HelpCommand extends Command {
             .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")));
 
         for (Command simpleCommand : commandHandler) {
-            if(Main.checkPermission(user, simpleCommand.permission)) embed.addField("**_" + Main.getConfig().getValue("prefix") + simpleCommand.keys[0] + " "+simpleCommand.syntax+"_**", simpleCommand.description);
+            if(Main.getPermissions().checkPermission(user, simpleCommand.permission)) embed.addField("**_" + Main.getConfig().getValue("prefix") + simpleCommand.keys[0] + " "+simpleCommand.syntax+"_**", simpleCommand.description);
         }
 
         event.getMessage().reply(embed).exceptionally(e -> {

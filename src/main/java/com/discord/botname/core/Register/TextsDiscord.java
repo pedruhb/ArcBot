@@ -129,6 +129,7 @@ public class TextsDiscord implements EventListener {
 
         /// PingPongCommand
         Main.getTexts().register("cmd.pingpong.text", "Pong!");
+        Main.getTexts().register("cmd.reloadpermissions.text", "Success!");
 
 
 
@@ -152,6 +153,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.daily.keys", "daily;diario;prize");
         Main.getTexts().register("cmd.room.keys", "room;quarto;sala");
         Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos");
+        Main.getTexts().register("cmd.reloadpermissions.keys", "reloadpermissions");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -169,7 +171,8 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.daily.desc", "Get your daily prize");
         Main.getTexts().register("cmd.room.desc", "get room information");
         Main.getTexts().register("cmd.rooms.desc", "Get top rooms");
-        Main.getTexts().register("cmd.sadbuttrue.keys", "meme");
+        Main.getTexts().register("cmd.sadbuttrue.desc", "meme");
+        Main.getTexts().register("cmd.reloadpermissions.desc", "Reload bot_permissions.");
 
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");
