@@ -28,9 +28,9 @@ import com.discord.botname.core.CommandHandler.Command;
 
 public class ShipUserCommand extends Command {
 
-    public ShipUserCommand() {
-        super(Main.getTexts().getValue("cmd.shipuser.keys").split(";"), Main.getTexts().getValue("cmd.shipuser.syntax"), Main.getTexts().getValue("cmd.shipuser.desc"));
-    }
+	public ShipUserCommand(String[] keys, String syntax, String desc, String permission) {
+		super(keys, syntax, desc, permission);
+	}
 
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {

@@ -19,12 +19,13 @@ import com.discord.botname.Main;
 
 public class HallCommand extends Command {
 
-    public HallCommand() {
-        super(Main.getTexts().getValue("cmd.hall.keys").split(";"), "", "halloffame");
+    public HallCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+
 
      new MessageBuilder()
         .setEmbed(new EmbedBuilder()

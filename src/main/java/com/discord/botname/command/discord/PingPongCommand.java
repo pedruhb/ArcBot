@@ -2,8 +2,6 @@ package com.discord.botname.command.discord;
 
 import com.discord.botname.Main;
 
-import com.discord.botname.core.PermissionsManager;
-import com.discord.botname.core.Rank;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
@@ -13,14 +11,12 @@ import com.discord.botname.core.CommandHandler.Command;
 
 public class PingPongCommand extends Command {
 
-    public PingPongCommand() {
-        super(Main.getTexts().getValue("cmd.ping.keys").split(";"), "", Main.getTexts().getValue("cmd.ping.desc"));
+    public PingPongCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
-
-        
 
         channel.sendMessage(Main.getTexts().getValue("cmd.pingpong.text"))
         .exceptionally(e -> {

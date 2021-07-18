@@ -2,6 +2,7 @@
 
 package com.discord.botname.core.CommandHandler;
 
+import com.discord.botname.Main;
 import com.discord.botname.command.discord.*;
 
 import org.javacord.api.entity.channel.ServerTextChannel;
@@ -41,23 +42,23 @@ public class CommandHandler implements MessageCreateListener
     }
     
     public void reloadCommands() {
-        registerCommand(new AboutCommand());
-        registerCommand(new DailyCommand());
-        registerCommand(new HallDiamondsCommand());
-        registerCommand(new HallEventosCommand());
-        registerCommand(new HallGotwCommand());
-        registerCommand(new HelpCommand(getCommands()));
-        registerCommand(new PingPongCommand());
-        registerCommand(new RoomCommand());
-        registerCommand(new RoomsCommand());
-        registerCommand(new ShipCommand());
-        registerCommand(new ShipUserCommand());
-        registerCommand(new UsersOnlinesCommand());
-        registerCommand(new UserProfileCommand());
-        registerCommand(new VerificarCommand());
-        
-        
+        registerCommand(new AboutCommand(getValue("cmd.about.keys").split(";"), "", getValue("cmd.about.desc"), "cmd_about"));
+        registerCommand(new DailyCommand(getValue("cmd.daily.keys").split(";"), "", getValue("cmd.daily.desc"), "cmd_daily"));
+        registerCommand(new HallDiamondsCommand(getValue("cmd.halldiamonds.keys").split(";"), "", getValue("cmd.halldiamonds.desc"), "cmd_halldiamonds"));
+        registerCommand(new HallEventosCommand(getValue("cmd.halleventos.keys").split(";"), "", getValue("cmd.halleventos.desc"), "cmd_halleventos"));
+        registerCommand(new HallGotwCommand(getValue("cmd.hallgotw.keys").split(";"), "", getValue("cmd.hallgotw.desc"), "cmd_hallgotw"));
+        registerCommand(new HelpCommand(getValue("cmd.help.keys").split(";"), "", getValue("cmd.help.desc"), "cmd_help", getCommands()));
+        registerCommand(new PingPongCommand(getValue("cmd.ping.keys").split(";"), "", getValue("cmd.ping.desc"), "cmd_ping"));
+        registerCommand(new RoomCommand(getValue("cmd.room.keys").split(";"), getValue("cmd.room.syntax"), getValue("cmd.room.desc"), "cmd_room"));
+        registerCommand(new RoomsCommand(getValue("cmd.rooms.keys").split(";"), "", getValue("cmd.rooms.desc"), "cmd_rooms"));
+        registerCommand(new ShipCommand(getValue("cmd.ship.keys").split(";"), getValue("cmd.ship.syntax"), getValue("cmd.ship.desc"), "cmd_ship"));
+        registerCommand(new ShipUserCommand(getValue("cmd.shipuser.keys").split(";"), getValue("cmd.shipuser.syntax"), getValue("cmd.shipuser.desc"), "cmd_shipuser"));
+        registerCommand(new UsersOnlinesCommand(getValue("cmd.userson.keys").split(";"), "", getValue("cmd.userson.desc"), "cmd_userson"));
+        registerCommand(new UserProfileCommand(getValue("cmd.userprofile.keys").split(";"), getValue("cmd.userprofile.syntax"), getValue("cmd.userprofile.desc"), "cmd_userprofile"));
+        registerCommand(new VerificarCommand(getValue("cmd.verificar.keys").split(";"), getValue("cmd.verificar.syntax"), getValue("cmd.verificar.desc"), "cmd_verificar"));
     }
+
+    public String getValue(String value){ return Main.getTexts().getValue(value); }
 
     public ArrayList<Command> getCommands() {
         return this.commands;
@@ -79,6 +80,12 @@ public class CommandHandler implements MessageCreateListener
                     for (final Command command : this.commands) {
                         for (String s : command.keys) {
                             if (s.toLowerCase().equals(args.get(0))) {
+
+                                if(!Main.checkPermission(user, command.permission)){
+                                    event.getMessage().reply(Main.getTexts().getValue("cmd.permission.error"));
+                                    return;
+                                }
+
                                 command.execute(event, user, server, channel, args);
                             }
                         }

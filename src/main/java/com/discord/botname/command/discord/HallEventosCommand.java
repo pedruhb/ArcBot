@@ -18,8 +18,8 @@ import java.sql.SQLException;
 
 public class HallEventosCommand extends Command {
 
-    public HallEventosCommand() {
-        super(Main.getTexts().getValue("cmd.hallevents.keys").split(";"), "", Main.getTexts().getValue("cmd.halleventos.desc"));
+    public HallEventosCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override

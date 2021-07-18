@@ -2,7 +2,6 @@ E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\HelpCommand
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\ShipCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\UsersManager.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\HallEventosCommand.java
-E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\Permission.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\logger\UserLogger.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\CrackableRoleExplode.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\RoomsCommand.java
@@ -12,14 +11,14 @@ E:\Projetos\ArcBot\src\main\java\com\discord\botname\interactions\InteractionDis
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\InteractionsManager.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\hotel\VerificarCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\PingPongCommand.java
+E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Register\TextsHotel.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\SadButTrueCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\HallCommand.java
-E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Register.java
+E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Register\Register.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\CommandHandler\Arguments.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\logger\EmulatorLogger.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\HallDiamondsCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\ConfigurationManager.java
-E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\PermissionsManager.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\CatalogRoleManager.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\hotel\ReloadBotCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\UsersOnlinesCommand.java
@@ -31,7 +30,7 @@ E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\VerificarCo
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\CommandHandler\CommandHandler.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\DailyCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\UserProfileCommand.java
-E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\Rank.java
+E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Register\Settings.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\console\ReconnectApiCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\core\CommandManagerConsole.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\Main.java
@@ -43,3 +42,5 @@ E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\ChannelCounter.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Role.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\command\discord\ShipUserCommand.java
 E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Functions.java
+E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Register\Permissions.java
+E:\Projetos\ArcBot\src\main\java\com\discord\botname\utils\Register\TextsDiscord.java

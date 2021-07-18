@@ -24,13 +24,11 @@ com\discord\botname\Main.class
 com\discord\botname\command\discord\PingPongCommand.class
 com\discord\botname\core\CommandManagerConsole.class
 com\discord\botname\command\discord\UsersOnlinesCommand.class
-com\discord\botname\core\PermissionsManager.class
 com\discord\botname\command\hotel\ReloadBotCommand.class
 com\discord\botname\core\ConfigurationManager.class
 com\discord\botname\utils\Register\TextsDiscord.class
 com\discord\botname\logger\EmulatorLogger.class
 com\discord\botname\command\discord\RoomsCommand.class
-com\discord\botname\core\Rank.class
 com\discord\botname\command\discord\SadButTrueCommand.class
 com\discord\botname\utils\Register\Permissions.class
 com\discord\botname\utils\Functions.class

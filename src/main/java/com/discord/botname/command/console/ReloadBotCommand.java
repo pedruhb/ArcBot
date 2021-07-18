@@ -13,6 +13,5 @@ public class ReloadBotCommand extends ConsoleCommand {
     public void handle(String[] params) {
         Main.getConfig().reload();
         Main.getTexts().reload();
-        Main.getPermissions().reload();
     }
 }

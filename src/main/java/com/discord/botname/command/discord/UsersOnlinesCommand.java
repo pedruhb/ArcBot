@@ -15,8 +15,8 @@ import com.discord.botname.core.CommandHandler.Command;
 
 public class UsersOnlinesCommand extends Command {
 
-    public UsersOnlinesCommand() {
-        super(Main.getTexts().getValue("cmd.userson.keys").split(";"), "", Main.getTexts().getValue("cmd.userson.desc"));
+    public UsersOnlinesCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override

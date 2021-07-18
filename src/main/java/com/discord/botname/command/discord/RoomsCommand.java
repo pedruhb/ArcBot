@@ -19,8 +19,8 @@ import java.time.Instant;
 
 public class RoomsCommand extends Command {
 
-    public RoomsCommand() {
-        super(Main.getTexts().getValue("cmd.rooms.keys").split(";"), "", Main.getTexts().getValue("cmd.rooms.desc"));
+    public RoomsCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override

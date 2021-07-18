@@ -16,8 +16,8 @@ import java.util.concurrent.TimeUnit;
 
 public class AboutCommand extends Command {
 
-    public AboutCommand() {
-        super(Main.getTexts().getValue("cmd.about.keys").split(";"), "", Main.getTexts().getValue("cmd.about.desc"));
+    public AboutCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override

@@ -24,10 +24,9 @@ import java.util.Date;
 
 public class DailyCommand extends Command {
 
-    public DailyCommand() {
-        super(Main.getTexts().getValue("cmd.daily.keys").split(";"), "", Main.getTexts().getValue("cmd.daily.desc"));
+    public DailyCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
-
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {

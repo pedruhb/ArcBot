@@ -23,9 +23,9 @@ import com.discord.botname.core.CommandHandler.Command;
 
 public class SadButTrueCommand extends Command {
 
-    public SadButTrueCommand() {
-        super(Main.getTexts().getValue("cmd.sadbuttrue.keys").split(";"), "", Main.getTexts().getValue("cmd.sadbuttrue.desc"));
-    }
+	public SadButTrueCommand(String[] keys, String syntax, String desc, String permission) {
+		super(keys, syntax, desc, permission);
+	}
 
     @Override
     public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {

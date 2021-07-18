@@ -14,6 +14,7 @@ public class TextsDiscord implements EventListener {
 
         //// Generic
         Main.getTexts().register("generic.success", "Success!");
+        Main.getTexts().register("cmd.permission.error", "Você não tem a permissão necessária para utilizar esse comando!");
 
         /// Channel Counter
         Main.getTexts().register("usercount_text", "Online users: %COUNT%");

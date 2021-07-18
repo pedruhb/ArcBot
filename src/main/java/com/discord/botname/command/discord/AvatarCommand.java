@@ -12,12 +12,13 @@ import com.discord.botname.core.CommandHandler.Command;
 
 public class AvatarCommand extends Command {
 
-    public AvatarCommand() {
-        super(Main.getTexts().getValue("cmd.avatar.keys").split(";"), "", Main.getTexts().getValue("cmd.avatar.desc"));
+    public AvatarCommand(String[] keys, String syntax, String desc, String permission) {
+        super(keys, syntax, desc, permission);
     }
 
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
+
         if (args.size() >= 1) {
             if (event.getMessage().getMentionedUsers().size() >= 1) {
                 channel.sendMessage(new EmbedBuilder().setImage(event.getMessage().getMentionedUsers().get(0).getAvatar()));
