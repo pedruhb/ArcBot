@@ -19,7 +19,7 @@ public class Permissions implements EventListener {
         registerPermission("cmd_about", "1");
         registerPermission("cmd_daily", "1");
         registerPermission("cmd_halldiamonds", "1");
-        registerPermission("cmd_halleventos", "1");
+        registerPermission("cmd_hallevents", "1");
         registerPermission("cmd_hallgotw", "1");
         registerPermission("cmd_help", "1");
         registerPermission("cmd_room", "1");

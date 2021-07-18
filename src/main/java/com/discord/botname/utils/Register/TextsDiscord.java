@@ -163,7 +163,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.ping.desc", "Ping? Pong!");
         Main.getTexts().register("cmd.help.desc", "See the list of bot commands");
         Main.getTexts().register("cmd.hallgotw.desc", "Get the ranking of users with the most gotw");
-        Main.getTexts().register("cmd.halleventos.desc", "Get the ranking of users with more event points");
+        Main.getTexts().register("cmd.hallevents.desc", "Get the ranking of users with more event points");
         Main.getTexts().register("cmd.halldiamonds.desc", "Get ranking of users with more diamonds");
         Main.getTexts().register("cmd.about.desc", "Get some hotel status");
         Main.getTexts().register("cmd.avatar.desc", "Get an user avatar");
