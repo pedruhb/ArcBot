@@ -3,17 +3,17 @@
 package com.discord.botname.core.CommandHandler;
 
 import com.discord.botname.Main;
-import com.discord.botname.command.discord.*;
-
+import com.discord.botname.commands.discord.*;
+import org.javacord.api.DiscordApi;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
-import org.javacord.api.DiscordApi;
-import java.util.ArrayList;
 import org.javacord.api.listener.message.MessageCreateListener;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
+import java.util.ArrayList;
 
 public class CommandHandler implements MessageCreateListener
 {

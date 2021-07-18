@@ -1,12 +1,13 @@
 package com.discord.botname.core.CommandHandler;
 
-import org.javacord.api.entity.channel.ServerVoiceChannel;
+import org.javacord.api.DiscordApi;
 import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.channel.ServerVoiceChannel;
 import org.javacord.api.entity.permission.Role;
 import org.javacord.api.entity.user.User;
-import java.util.Optional;
-import org.javacord.api.DiscordApi;
+
 import java.util.ArrayList;
+import java.util.Optional;
 
 public class Arguments extends ArrayList<String>
 {
