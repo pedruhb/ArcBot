@@ -17,7 +17,7 @@ public class Register implements EventListener {
         Settings.register();
         Permissions.register();
 
-        Main.commandHandler = new CommandHandler(Main.getApi(), Main.getConfig().getValue("prefix"));
+        Main.commandHandler = new CommandHandler(Main.getApi(), Main.getConfig().getValue("prefix", ";"));
 
         Main.LOGGER.info("[ArcBot] was successfully loaded!");
     }

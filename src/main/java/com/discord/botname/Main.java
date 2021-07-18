@@ -48,7 +48,7 @@ public class Main extends HabboPlugin implements EventListener {
 
         /// Bot login
                api = new DiscordApiBuilder()
-               .setToken(Main.getConfig().getValue("token"))
+               .setToken(Main.getConfig().getValue("token", "0"))
                .login()
                .whenComplete((discordApi, throwable) -> {
                    if (throwable != null) {
@@ -70,7 +70,7 @@ public class Main extends HabboPlugin implements EventListener {
         Main.rolemanager = new CatalogRoleManager();
 
         /// Check debug
-        if(Main.getConfig().getBoolean("debug.enabled")) FallbackLoggerConfiguration.setDebug(true);
+        if(Main.getConfig().getBoolean("debug.enabled", "0")) FallbackLoggerConfiguration.setDebug(true);
 
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
