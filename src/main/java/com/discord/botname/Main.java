@@ -20,6 +20,7 @@ import org.javacord.api.DiscordApiBuilder;
 import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
+import org.javacord.api.entity.server.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -133,6 +134,12 @@ public class Main extends HabboPlugin implements EventListener {
         if(!stxOpt.isPresent()) return;
         ServerTextChannel serverTextChannel = stxOpt.get();
         serverTextChannel.sendMessage(embed);
+    }
+
+    public static Server getServer(){
+        Optional<Server> serverOpt = Main.getApi().getServerById(Main.getConfig().getValue("server_id"));
+        if(!serverOpt.isPresent()) return null;
+        return serverOpt.get();
     }
 
 }
