@@ -83,6 +83,8 @@ public class Main extends HabboPlugin implements EventListener {
 
         getPermissions().loadPermissions();
 
+        api.updateActivity("ArcBOT by PHB & BrenoEpic");
+
     }
 
 
