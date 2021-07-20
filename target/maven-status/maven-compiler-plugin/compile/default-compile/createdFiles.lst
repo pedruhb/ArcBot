@@ -3,11 +3,11 @@ com\discord\botname\utils\Role.class
 com\discord\botname\core\UsersManager.class
 com\discord\botname\commands\console\ReloadPermissionsCommand.class
 com\discord\botname\core\Register\Permissions.class
-com\discord\botname\commands\discord\UsersOnlinesCommand.class
 com\discord\botname\utils\CrackableRoleExplode.class
 com\discord\botname\commands\discord\DailyCommand.class
 com\discord\botname\core\CommandHandler\CommandHandler.class
 com\discord\botname\core\Register\Settings.class
+com\discord\botname\commands\discord\UsersOnlineCommand.class
 com\discord\botname\core\InteractionsManager.class
 com\discord\botname\commands\discord\ShipUserCommand.class
 com\discord\botname\commands\discord\ReloadPermissions.class
@@ -33,6 +33,7 @@ com\discord\botname\logger\EmulatorLogger.class
 com\discord\botname\commands\discord\SadButTrueCommand.class
 com\discord\botname\utils\Functions.class
 com\discord\botname\commands\discord\UserProfileCommand.class
+com\discord\botname\commands\discord\ServerIconCommand.class
 com\discord\botname\commands\discord\HallCommand.class
 com\discord\botname\commands\console\ReconnectApiCommand.class
 com\discord\botname\commands\discord\VerificarCommand.class

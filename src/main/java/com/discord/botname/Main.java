@@ -70,7 +70,7 @@ public class Main extends HabboPlugin implements EventListener {
         Main.rolemanager = new CatalogRoleManager();
 
         /// Check debug
-        if(Main.getConfig().getBoolean("debug.enabled", "0")) FallbackLoggerConfiguration.setDebug(true);
+        if(Main.getConfig().getBoolean("debug.enabled", false)) FallbackLoggerConfiguration.setDebug(true);
 
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();

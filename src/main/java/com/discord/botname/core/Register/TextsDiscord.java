@@ -154,6 +154,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.room.keys", "room;quarto;sala");
         Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos");
         Main.getTexts().register("cmd.reloadpermissions.keys", "reloadpermissions");
+        Main.getTexts().register("cmd.servericon.keys", "servericon");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -173,6 +174,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.rooms.desc", "Get top rooms");
         Main.getTexts().register("cmd.sadbuttrue.desc", "meme");
         Main.getTexts().register("cmd.reloadpermissions.desc", "Reload bot_permissions.");
+        Main.getTexts().register("cmd.servericon.desc", "Recebe o ícone do servidor.");
 
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");

@@ -57,6 +57,7 @@ public class CommandHandler implements MessageCreateListener
         registerCommand(new UserProfileCommand(getValue("cmd.userprofile.keys").split(";"), getValue("cmd.userprofile.syntax"), getValue("cmd.userprofile.desc"), "cmd_userprofile"));
         registerCommand(new VerificarCommand(getValue("cmd.verificar.keys").split(";"), getValue("cmd.verificar.syntax"), getValue("cmd.verificar.desc"), "cmd_verificar"));
         registerCommand(new ReloadPermissions(getValue("cmd.reloadpermissions.keys").split(";"), "", getValue("cmd.reloadpermissions.desc"), "cmd_reloadpermissions"));
+        registerCommand(new ServerIconCommand(getValue("cmd.servericon.keys").split(";"), "", getValue("cmd.servericon.desc"), "cmd_servericon"));
     }
 
     public String getValue(String value){ return Main.getTexts().getValue(value); }

@@ -32,6 +32,8 @@ public class Permissions implements EventListener {
         registerPermission("cmd_verificar", "1");
         registerPermission("cmd_ping", "1");
         registerPermission("cmd_reloadpermissions", "0");
+        registerPermission("cmd_servericon", "1");
+
 
     }
 
