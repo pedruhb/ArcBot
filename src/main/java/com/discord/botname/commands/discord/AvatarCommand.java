@@ -23,15 +23,10 @@ public class AvatarCommand extends Command {
                 event.getMessage().reply(new EmbedBuilder().setImage(event.getMessage().getMentionedUsers().get(0).getAvatar()));
                 return;
             }
-            for (User user : server.getMembers()) {
-                if (user.getName().equalsIgnoreCase(args.get(0))) {
-                    event.getMessage().reply(new EmbedBuilder().setImage(user.getAvatar()));
-                    return;
-                }
-            }
-        } else {
-            event.getMessage().reply(Main.getTexts().getValue("cmd.avatar.none"));
-            return;
         }
+
+        event.getMessage().reply(Main.getTexts().getValue("cmd.avatar.none"));
+        return;
+
     }
 }

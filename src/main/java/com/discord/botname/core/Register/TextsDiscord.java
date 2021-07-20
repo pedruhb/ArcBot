@@ -131,9 +131,23 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.pingpong.text", "Pong!");
         Main.getTexts().register("cmd.reloadpermissions.text", "Success!");
 
+        /// ServerIconCommand
+        Main.getTexts().register("cmd.servericon.error", "Não consegui obter o ícone desse servidor :(\"");
 
+        /// KissCommand
+        Main.getTexts().register("cmd.kiss.success", "**%user1%** deu um beijo em **%user2%**.");
+        Main.getTexts().register("cmd.kiss.apierror", "Erro ao obter imagem de API.");
+        Main.getTexts().register("cmd.kiss.error", "Você deve mencionar uma pessoa.");
 
+        /// HugCommand
+        Main.getTexts().register("cmd.hug.success", "**%user1%** abraçou **%user2%**.");
+        Main.getTexts().register("cmd.hug.apierror", "Erro ao obter imagem de API.");
+        Main.getTexts().register("cmd.hug.error", "Você deve mencionar uma pessoa.");
 
+        /// SlapCommand
+        Main.getTexts().register("cmd.slap.success", "**%user1%** bateu no **%user2%**.");
+        Main.getTexts().register("cmd.slap.apierror", "Erro ao obter imagem de API.");
+        Main.getTexts().register("cmd.slap.error", "Você deve mencionar uma pessoa.");
 
 
 
@@ -155,6 +169,9 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.rooms.keys", "rooms;quartos;hallquartos;toprooms;topquartos");
         Main.getTexts().register("cmd.reloadpermissions.keys", "reloadpermissions");
         Main.getTexts().register("cmd.servericon.keys", "servericon");
+        Main.getTexts().register("cmd.kiss.keys", "kiss;beijar;besar");
+        Main.getTexts().register("cmd.hug.keys", "hug;abraçar;abracar");
+        Main.getTexts().register("cmd.slap.keys", "slap;bater");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -174,7 +191,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.rooms.desc", "Get top rooms");
         Main.getTexts().register("cmd.sadbuttrue.desc", "meme");
         Main.getTexts().register("cmd.reloadpermissions.desc", "Reload bot_permissions.");
-        Main.getTexts().register("cmd.servericon.desc", "Recebe o ícone do servidor.");
+        Main.getTexts().register("cmd.servericon.desc", "Recebe o ícone do servidor");
+        Main.getTexts().register("cmd.kiss.desc", "Beija um usuário");
+        Main.getTexts().register("cmd.hug.desc", "Abraça um usuário");
+        Main.getTexts().register("cmd.slap.desc", "Bate em um usuário");
 
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");
@@ -182,6 +202,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.userprofile.syntax", "<username>");
         Main.getTexts().register("cmd.room.syntax", "<name>");
         Main.getTexts().register("cmd.verificar.syntax", "<code>");
+        Main.getTexts().register("cmd.avatar.syntax", "<@user>");
+        Main.getTexts().register("cmd.kiss.syntax", "<@user>");
+        Main.getTexts().register("cmd.hug.syntax", "<@user>");
+        Main.getTexts().register("cmd.slap.syntax", "<@user>");
 
 
 

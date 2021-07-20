@@ -49,6 +49,7 @@ public class Settings implements EventListener {
         Main.getConfig().register("log_camera_channel_id", "0");
         Main.getConfig().register("room_thumbnail_url", "https://spacehotel.me/thumbnails/%ROOMID%.png");
         Main.getConfig().register("hotel_room_url", "https://spacehotel.me/room/%ROOMID%");
+        Main.getConfig().register("requests_useragent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.75 Safari/537.36");
 
     }
 }

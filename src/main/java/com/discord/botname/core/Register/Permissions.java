@@ -33,6 +33,10 @@ public class Permissions implements EventListener {
         registerPermission("cmd_ping", "1");
         registerPermission("cmd_reloadpermissions", "0");
         registerPermission("cmd_servericon", "1");
+        registerPermission("cmd_avatar", "1");
+        registerPermission("cmd_kiss", "1");
+        registerPermission("cmd_hug", "1");
+        registerPermission("cmd_slap", "1");
 
 
     }

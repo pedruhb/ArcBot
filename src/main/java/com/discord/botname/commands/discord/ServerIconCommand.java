@@ -20,17 +20,12 @@ public class ServerIconCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
-
         Optional<Icon> iconOpt = server.getIcon();
-
         if(iconOpt.isPresent()){
             Icon icon = iconOpt.get();
             event.getMessage().reply(new EmbedBuilder().setImage(icon));
-            return;
         } else {
-            event.getMessage().reply("Não consegui obter o ícone desse servidor :(");
+            event.getMessage().reply(Main.getTexts().getValue("cmd.servericon.error"));
         }
-
-
     }
 }

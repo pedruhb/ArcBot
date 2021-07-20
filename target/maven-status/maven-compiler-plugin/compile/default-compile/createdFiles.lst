@@ -3,6 +3,7 @@ com\discord\botname\utils\Role.class
 com\discord\botname\core\UsersManager.class
 com\discord\botname\commands\console\ReloadPermissionsCommand.class
 com\discord\botname\core\Register\Permissions.class
+com\discord\botname\commands\discord\HugCommand.class
 com\discord\botname\utils\CrackableRoleExplode.class
 com\discord\botname\commands\discord\DailyCommand.class
 com\discord\botname\core\CommandHandler\CommandHandler.class
@@ -12,11 +13,13 @@ com\discord\botname\core\InteractionsManager.class
 com\discord\botname\commands\discord\ShipUserCommand.class
 com\discord\botname\commands\discord\ReloadPermissions.class
 com\discord\botname\commands\discord\RoomCommand.class
+com\discord\botname\commands\discord\SlapCommand.class
 com\discord\botname\commands\discord\HallDiamondsCommand.class
 com\discord\botname\logger\UserLogger.class
 com\discord\botname\commands\discord\HelpCommand.class
 com\discord\botname\commands\discord\AvatarCommand.class
 com\discord\botname\commands\console\ReloadBotCommand.class
+com\discord\botname\commands\discord\KissCommand.class
 com\discord\botname\utils\ChannelCounter.class
 com\discord\botname\core\CommandHandler\Arguments.class
 com\discord\botname\commands\discord\HallGotwCommand.class
