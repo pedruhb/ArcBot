@@ -1,7 +1,7 @@
 package com.discord.botname;
 
 import com.discord.botname.core.*;
-import com.discord.botname.core.CommandHandler.CommandHandler;
+import com.discord.botname.core.CommandSlashHandler.SlashCommandHandler;
 import com.discord.botname.core.Register.Register;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
@@ -16,16 +16,11 @@ import org.javacord.api.DiscordApi;
 import org.javacord.api.DiscordApiBuilder;
 import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
-import org.javacord.api.entity.message.Message;
-import org.javacord.api.entity.message.embed.Embed;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
-import org.javacord.api.entity.user.User;
-import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 
 public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
@@ -34,7 +29,7 @@ public class Main extends HabboPlugin implements EventListener {
     private static CatalogRoleManager rolemanager;
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static DiscordApi api;
-    public static CommandHandler commandHandler;
+    public static com.discord.botname.core.CommandHandler.CommandHandler commandHandler;
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
         return false;
@@ -51,7 +46,7 @@ public class Main extends HabboPlugin implements EventListener {
         Main.texts = new TextsManager();
 
         /// Bot login
-               api = new DiscordApiBuilder()
+        api = new DiscordApiBuilder()
                .setToken(Main.getConfig().getValue("token", "0"))
                .login()
                .whenComplete((discordApi, throwable) -> {
@@ -61,7 +56,7 @@ public class Main extends HabboPlugin implements EventListener {
                })
                .join();
 
-        LOGGER.info("[ArcBOT] You can invite me by using the following url: " + getApi().createBotInvite());
+        LOGGER.info("[ArcBOT] You can invite me by using the following url: https://discord.com/api/oauth2/authorize?client_id="+getApi().getClientId()+"&permissions=8&scope=bot%20applications.commands");
 
         /// Register events
         INSTANCE = this;
@@ -76,10 +71,14 @@ public class Main extends HabboPlugin implements EventListener {
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
 
+        /// Slash Command Handler
+        new SlashCommandHandler().start();
+
         getApi().addServerJoinListener(event -> LOGGER.info("Joined server " + event.getServer().getName()));
         getApi().addServerLeaveListener(event -> LOGGER.info("Left server " + event.getServer().getName()));
 
         getPermissions().loadPermissions();
+
     }
 
 
@@ -101,7 +100,7 @@ public class Main extends HabboPlugin implements EventListener {
         return rolemanager;
     }
 
-    public static CommandHandler getCommandHandler() {
+    public static com.discord.botname.core.CommandHandler.CommandHandler getCommandHandler() {
         return commandHandler;
     }
 

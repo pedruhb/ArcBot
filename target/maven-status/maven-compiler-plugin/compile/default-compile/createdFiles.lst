@@ -34,8 +34,10 @@ com\discord\botname\core\ConfigurationManager.class
 com\discord\botname\commands\hotel\VerificarCodigoCommand.class
 com\discord\botname\logger\EmulatorLogger.class
 com\discord\botname\commands\discord\SadButTrueCommand.class
+com\discord\botname\commands\slash\UsersOnlineSlashCommand.class
 com\discord\botname\utils\Functions.class
 com\discord\botname\commands\discord\UserProfileCommand.class
+com\discord\botname\commands\slash\PingPongSlashCommand.class
 com\discord\botname\commands\discord\ServerIconCommand.class
 com\discord\botname\commands\discord\HallCommand.class
 com\discord\botname\commands\console\ReconnectApiCommand.class
@@ -44,6 +46,7 @@ com\discord\botname\interactions\InteractionDiscordRole.class
 com\discord\botname\core\Register\TextsDiscord.class
 com\discord\botname\core\CommandManagerHotel.class
 com\discord\botname\core\CommandHandler\Command.class
+com\discord\botname\core\CommandSlashHandler\SlashCommandA.class
 com\discord\botname\commands\discord\ShipCommand.class
 com\discord\botname\core\Register\Register.class
 com\discord\botname\core\Register\TextsHotel.class
@@ -51,3 +54,4 @@ com\discord\botname\core\TextsManager.class
 com\discord\botname\commands\discord\PingPongCommand.class
 com\discord\botname\commands\hotel\VerificarCommand.class
 com\discord\botname\commands\discord\RoomsCommand.class
+com\discord\botname\core\CommandSlashHandler\SlashCommandHandler.class
