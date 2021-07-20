@@ -53,7 +53,7 @@ public class CommandHandler implements MessageCreateListener
         registerCommand(new RoomsCommand(getValue("cmd.rooms.keys").split(";"), "", getValue("cmd.rooms.desc"), "cmd_rooms"));
         registerCommand(new ShipCommand(getValue("cmd.ship.keys").split(";"), getValue("cmd.ship.syntax"), getValue("cmd.ship.desc"), "cmd_ship"));
         registerCommand(new ShipUserCommand(getValue("cmd.shipuser.keys").split(";"), getValue("cmd.shipuser.syntax"), getValue("cmd.shipuser.desc"), "cmd_shipuser"));
-        registerCommand(new UsersOnlinesCommand(getValue("cmd.userson.keys").split(";"), "", getValue("cmd.userson.desc"), "cmd_userson"));
+        registerCommand(new UsersOnlineCommand(getValue("cmd.userson.keys").split(";"), "", getValue("cmd.userson.desc"), "cmd_userson"));
         registerCommand(new UserProfileCommand(getValue("cmd.userprofile.keys").split(";"), getValue("cmd.userprofile.syntax"), getValue("cmd.userprofile.desc"), "cmd_userprofile"));
         registerCommand(new VerificarCommand(getValue("cmd.verificar.keys").split(";"), getValue("cmd.verificar.syntax"), getValue("cmd.verificar.desc"), "cmd_verificar"));
         registerCommand(new ReloadPermissions(getValue("cmd.reloadpermissions.keys").split(";"), "", getValue("cmd.reloadpermissions.desc"), "cmd_reloadpermissions"));

@@ -11,9 +11,9 @@ import org.javacord.api.event.message.MessageCreateEvent;
 
 
 
-public class UsersOnlinesCommand extends Command {
+public class UsersOnlineCommand extends Command {
 
-    public UsersOnlinesCommand(String[] keys, String syntax, String desc, String permission) {
+    public UsersOnlineCommand(String[] keys, String syntax, String desc, String permission) {
         super(keys, syntax, desc, permission);
     }
 
