@@ -1,4 +1,4 @@
-package com.discord.botname.core.CommandHandler;
+package com.discord.botname.core.Command.CommandHandler;
 
 import org.javacord.api.DiscordApi;
 import org.javacord.api.entity.channel.ServerTextChannel;

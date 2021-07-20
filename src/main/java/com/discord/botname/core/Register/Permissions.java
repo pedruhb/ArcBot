@@ -37,6 +37,7 @@ public class Permissions implements EventListener {
         registerPermission("cmd_kiss", "1");
         registerPermission("cmd_hug", "1");
         registerPermission("cmd_slap", "1");
+        registerPermission("cmd_reloadtexts", "0");
 
 
     }

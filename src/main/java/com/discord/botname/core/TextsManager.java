@@ -35,6 +35,7 @@ public class TextsManager {
         } catch (SQLException e) {
             LOGGER.error("Caught SQL exception", e);
         }
+        LOGGER.info("[ArcBot] Texts Reloaded!");
     }
 
     public String getValue(String key) {

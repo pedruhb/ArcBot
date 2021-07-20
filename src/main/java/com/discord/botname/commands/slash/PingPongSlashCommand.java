@@ -1,7 +1,7 @@
 package com.discord.botname.commands.slash;
 
 import com.discord.botname.Main;
-import com.discord.botname.core.CommandSlashHandler.SlashCommandA;
+import com.discord.botname.core.Command.CommandSlashHandler.SlashCommandA;
 import org.javacord.api.entity.message.MessageFlag;
 import org.javacord.api.event.interaction.SlashCommandCreateEvent;
 

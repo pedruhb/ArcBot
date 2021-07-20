@@ -1,4 +1,4 @@
-package com.discord.botname.core.CommandSlashHandler;
+package com.discord.botname.core.Command.CommandSlashHandler;
 
 import org.javacord.api.event.interaction.SlashCommandCreateEvent;
 

@@ -1,8 +1,8 @@
 package com.discord.botname.commands.discord;
 
 import com.discord.botname.Main;
-import com.discord.botname.core.CommandHandler.Arguments;
-import com.discord.botname.core.CommandHandler.Command;
+import com.discord.botname.core.Command.CommandHandler.Arguments;
+import com.discord.botname.core.Command.CommandHandler.Command;
 import com.discord.botname.utils.Functions;
 import com.eu.habbo.habbohotel.users.HabboInfo;
 import com.eu.habbo.habbohotel.users.HabboManager;

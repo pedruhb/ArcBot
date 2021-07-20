@@ -1,4 +1,4 @@
-package com.discord.botname.core;
+package com.discord.botname.core.Catalogue;
 
 import com.discord.botname.Main;
 import com.discord.botname.utils.Role;
@@ -23,7 +23,7 @@ public class CatalogRoleManager
     public void reload() {
         this.dispose();
         try (final Connection connection = Emulator.getDatabase().getDataSource().getConnection();
-             final PreparedStatement statement = connection.prepareStatement("SELECT * FROM `catalog_roles`");
+             final PreparedStatement statement = connection.prepareStatement("SELECT * FROM `bot_catalog_roles`");
              final ResultSet set = statement.executeQuery()) {
             while (set.next()) {
                 final Role Role = new Role(set);

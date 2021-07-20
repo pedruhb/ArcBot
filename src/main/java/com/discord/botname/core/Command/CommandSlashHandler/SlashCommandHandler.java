@@ -1,6 +1,6 @@
 
 
-package com.discord.botname.core.CommandSlashHandler;
+package com.discord.botname.core.Command.CommandSlashHandler;
 
 import com.discord.botname.Main;
 import com.discord.botname.commands.slash.PingPongSlashCommand;

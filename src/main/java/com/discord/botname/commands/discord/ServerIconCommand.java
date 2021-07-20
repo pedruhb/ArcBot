@@ -1,8 +1,8 @@
 package com.discord.botname.commands.discord;
 
 import com.discord.botname.Main;
-import com.discord.botname.core.CommandHandler.Arguments;
-import com.discord.botname.core.CommandHandler.Command;
+import com.discord.botname.core.Command.CommandHandler.Arguments;
+import com.discord.botname.core.Command.CommandHandler.Command;
 import org.javacord.api.entity.Icon;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;

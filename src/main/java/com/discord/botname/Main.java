@@ -1,8 +1,11 @@
 package com.discord.botname;
 
 import com.discord.botname.core.*;
-import com.discord.botname.core.CommandSlashHandler.SlashCommandHandler;
+import com.discord.botname.core.Catalogue.CatalogRoleManager;
+import com.discord.botname.core.Command.CommandManagerConsole;
+import com.discord.botname.core.Command.CommandSlashHandler.SlashCommandHandler;
 import com.discord.botname.core.Register.Register;
+import com.discord.botname.interactions.InteractionsManager;
 import com.discord.botname.logger.EmulatorLogger;
 import com.discord.botname.logger.UserLogger;
 import com.discord.botname.utils.ChannelCounter;
@@ -29,7 +32,7 @@ public class Main extends HabboPlugin implements EventListener {
     private static CatalogRoleManager rolemanager;
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static DiscordApi api;
-    public static com.discord.botname.core.CommandHandler.CommandHandler commandHandler;
+    public static com.discord.botname.core.Command.CommandHandler.CommandHandler commandHandler;
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
         return false;
@@ -100,7 +103,7 @@ public class Main extends HabboPlugin implements EventListener {
         return rolemanager;
     }
 
-    public static com.discord.botname.core.CommandHandler.CommandHandler getCommandHandler() {
+    public static com.discord.botname.core.Command.CommandHandler.CommandHandler getCommandHandler() {
         return commandHandler;
     }
 

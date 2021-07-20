@@ -1,7 +1,7 @@
 package com.discord.botname.logger;
 
 import com.discord.botname.Main;
-import com.discord.botname.core.CommandManagerHotel;
+import com.discord.botname.core.Command.CommandManagerHotel;
 import com.discord.botname.utils.ChannelCounter;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;

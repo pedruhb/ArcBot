@@ -1,4 +1,4 @@
-package com.discord.botname.interactions;
+package com.discord.botname.interactions.items;
 
 import com.discord.botname.Main;
 import com.discord.botname.utils.CrackableRoleExplode;

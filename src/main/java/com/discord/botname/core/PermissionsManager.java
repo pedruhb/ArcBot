@@ -24,6 +24,8 @@ public class PermissionsManager {
     public void reloadPermissions() {
         cache.clear();
         loadPermissions();
+        Main.LOGGER.info("[ArcBot] Permissions Reloaded!");
+
     }
 
     public static PermissionsManager cache() {

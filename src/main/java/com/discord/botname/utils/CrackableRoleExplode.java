@@ -1,7 +1,7 @@
 package com.discord.botname.utils;
 
 import com.discord.botname.core.UsersManager;
-import com.discord.botname.interactions.InteractionDiscordRole;
+import com.discord.botname.interactions.items.InteractionDiscordRole;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.rooms.Room;
 import com.eu.habbo.habbohotel.users.Habbo;

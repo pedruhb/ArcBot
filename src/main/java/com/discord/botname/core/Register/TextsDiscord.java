@@ -93,6 +93,11 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("help.sentdm", "Enviei uma mensagem na sua DM ;)");
         Main.getTexts().register("help.errordm", "Não consegui enviar a mensagem em sua DM, verifique as suas permissões!");
 
+        /// ReloadTextsCommand
+        Main.getTexts().register("cmd.reloadtexts.text", "Texts reloaded!");
+
+
+
         /// ShipUserCommand
         Main.getTexts().register("cmd.shipuser.argserror", "You need to mention two users!");
         Main.getTexts().register("cmd.shipuser.1user.error", "I didn't find the first user!");
@@ -176,6 +181,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.kiss.keys", "kiss;beijar;besar");
         Main.getTexts().register("cmd.hug.keys", "hug;abraçar;abracar");
         Main.getTexts().register("cmd.slap.keys", "slap;bater");
+        Main.getTexts().register("cmd.reloadtexts.keys", "reloadtexts");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -199,6 +205,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.kiss.desc", "Beija um usuário");
         Main.getTexts().register("cmd.hug.desc", "Abraça um usuário");
         Main.getTexts().register("cmd.slap.desc", "Bate em um usuário");
+        Main.getTexts().register("cmd.reloadtexts.desc", "Reload Texts");
 
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");

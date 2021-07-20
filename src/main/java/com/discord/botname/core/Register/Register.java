@@ -1,7 +1,7 @@
 package com.discord.botname.core.Register;
 
 import com.discord.botname.Main;
-import com.discord.botname.core.CommandHandler.CommandHandler;
+import com.discord.botname.core.Command.CommandHandler.CommandHandler;
 import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;

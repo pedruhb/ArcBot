@@ -1,6 +1,6 @@
 
 
-package com.discord.botname.core.CommandHandler;
+package com.discord.botname.core.Command.CommandHandler;
 
 import com.discord.botname.Main;
 import com.discord.botname.commands.discord.*;
@@ -26,7 +26,7 @@ public class CommandHandler implements MessageCreateListener
           this.commands = new ArrayList<Command>();
         api.addMessageCreateListener((MessageCreateListener)this);
         this.prefix = prefix;
-        this.reloadCommands();
+        this.loadCommands();
         LOGGER.info("[ArcBot] Command Handler -> Loaded! (" + (System.currentTimeMillis() - millis) + " MS, " + this.commands.size() + "commands)");
     }
     
@@ -41,7 +41,7 @@ public class CommandHandler implements MessageCreateListener
         
     }
     
-    public void reloadCommands() {
+    public void loadCommands() {
         registerCommand(new AboutCommand(getValue("cmd.about.keys").split(";"), "", getValue("cmd.about.desc"), "cmd_about"));
         registerCommand(new DailyCommand(getValue("cmd.daily.keys").split(";"), "", getValue("cmd.daily.desc"), "cmd_daily"));
         registerCommand(new HallDiamondsCommand(getValue("cmd.halldiamonds.keys").split(";"), "", getValue("cmd.halldiamonds.desc"), "cmd_halldiamonds"));
@@ -62,6 +62,7 @@ public class CommandHandler implements MessageCreateListener
         registerCommand(new KissCommand(getValue("cmd.kiss.keys").split(";"), getValue("cmd.kiss.syntax"), getValue("cmd.kiss.desc"), "cmd_kiss"));
         registerCommand(new HugCommand(getValue("cmd.hug.keys").split(";"), getValue("cmd.hug.syntax"), getValue("cmd.hug.desc"), "cmd_hug"));
         registerCommand(new SlapCommand(getValue("cmd.slap.keys").split(";"), getValue("cmd.slap.syntax"), getValue("cmd.slap.desc"), "cmd_slap"));
+        registerCommand(new ReloadTextsCommand(getValue("cmd.reloadtexts.keys").split(";"), "", getValue("cmd.reloadtexts.desc"), "cmd_reloadtexts"));
     }
 
     public String getValue(String value){ return Main.getTexts().getValue(value); }

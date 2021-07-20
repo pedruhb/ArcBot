@@ -1,4 +1,4 @@
-package com.discord.botname.core;
+package com.discord.botname.core.Command;
 
 import com.discord.botname.commands.console.ReconnectApiCommand;
 import com.discord.botname.commands.console.ReloadBotCommand;
