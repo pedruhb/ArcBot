@@ -27,6 +27,8 @@ com\discord\botname\utils\ChannelCounter.class
 com\discord\botname\commands\discord\HallGotwCommand.class
 com\discord\botname\core\Catalogue\CatalogRoleManager.class
 com\discord\botname\interactions\InteractionsManager.class
+com\discord\botname\commands\slash\ServerIconSlashCommand.class
+com\discord\botname\commands\slash\AboutSlashCommand.class
 com\discord\botname\Main.class
 com\discord\botname\commands\discord\ReloadTextsCommand.class
 com\discord\botname\core\PermissionsManager.class

@@ -3,7 +3,9 @@
 package com.discord.botname.core.Command.CommandSlashHandler;
 
 import com.discord.botname.Main;
+import com.discord.botname.commands.slash.AboutSlashCommand;
 import com.discord.botname.commands.slash.PingPongSlashCommand;
+import com.discord.botname.commands.slash.ServerIconSlashCommand;
 import com.discord.botname.commands.slash.UsersOnlineSlashCommand;
 import org.javacord.api.interaction.SlashCommand;
 import org.javacord.api.interaction.SlashCommandInteraction;
@@ -21,7 +23,7 @@ public class SlashCommandHandler
         long millis = System.currentTimeMillis();
         this.commands = new ArrayList<SlashCommandA>();
         this.loadCommands();
-        LOGGER.info("[ArcBot] Slash Command Handler -> Loaded! (" + (System.currentTimeMillis() - millis) + " MS, " + this.commands.size() + "commands)");
+        LOGGER.info("[ArcBot] Slash Command Handler -> Loaded! (" + (System.currentTimeMillis() - millis) + " MS, " + this.commands.size() + " commands)");
     }
     
     public void registerCommand(final SlashCommandA command) {
@@ -37,6 +39,8 @@ public class SlashCommandHandler
     public void loadCommands() {
         registerCommand(new PingPongSlashCommand("ping", "simple ping command"));
         registerCommand(new UsersOnlineSlashCommand("onlines", "show online users amount"));
+        registerCommand(new AboutSlashCommand("about", "show emulator info"));
+        registerCommand(new ServerIconSlashCommand("servericon", "get server icon"));
     }
 
     public ArrayList<SlashCommandA> getCommands() {
@@ -47,9 +51,9 @@ public class SlashCommandHandler
         Main.getApi().addSlashCommandCreateListener(event -> {
             SlashCommandInteraction slashCommandInteraction = event.getSlashCommandInteraction();
             for (final SlashCommandA command : this.commands) {
-                    if (command.name.equals(slashCommandInteraction.getCommandName())) {
-                        command.execute(event);
-                    }
+                if (command.name.equals(slashCommandInteraction.getCommandName())) {
+                    command.execute(event);
+                }
             }
         });
     }

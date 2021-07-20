@@ -10,6 +10,7 @@ import org.javacord.api.entity.server.Server;
 import org.javacord.api.entity.user.User;
 import org.javacord.api.event.message.MessageCreateEvent;
 
+import java.awt.*;
 import java.util.Optional;
 
 public class ServerIconCommand extends Command {
@@ -23,7 +24,7 @@ public class ServerIconCommand extends Command {
         Optional<Icon> iconOpt = server.getIcon();
         if(iconOpt.isPresent()){
             Icon icon = iconOpt.get();
-            event.getMessage().reply(new EmbedBuilder().setImage(icon));
+            event.getMessage().reply(new EmbedBuilder().setColor(Color.decode(Main.getConfig().getValue("embed_color_hex"))).setImage(icon));
         } else {
             event.getMessage().reply(Main.getTexts().getValue("cmd.servericon.error"));
         }

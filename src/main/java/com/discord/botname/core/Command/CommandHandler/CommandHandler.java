@@ -27,7 +27,7 @@ public class CommandHandler implements MessageCreateListener
         api.addMessageCreateListener((MessageCreateListener)this);
         this.prefix = prefix;
         this.loadCommands();
-        LOGGER.info("[ArcBot] Command Handler -> Loaded! (" + (System.currentTimeMillis() - millis) + " MS, " + this.commands.size() + "commands)");
+        LOGGER.info("[ArcBot] Command Handler -> Loaded! (" + (System.currentTimeMillis() - millis) + " MS, " + this.commands.size() + " commands)");
     }
     
     public void registerCommand(final Command command) {
