@@ -25,7 +25,7 @@ public class Functions {
 		HttpURLConnection con = null;
 		try {
 			con = (HttpURLConnection) new URL(url).openConnection();
-			con.addRequestProperty("User-Agent", Main.getTexts().getValue("requests_useragent"));
+			con.addRequestProperty("User-Agent", Main.getConfig().getValue("requests_useragent"));
 			return con.getInputStream();
 		} catch (Exception e){
 			return null;
