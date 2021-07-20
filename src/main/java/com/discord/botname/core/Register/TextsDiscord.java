@@ -87,7 +87,11 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("hall.gotw.title", "GOTW Points Hall");
         Main.getTexts().register("hall.diamonds.title", "Diamonds Hall");
         Main.getTexts().register("hall.events.title", "Events Hall");
+
+        /// HelpCommand
         Main.getTexts().register("help.title", "Commands");
+        Main.getTexts().register("help.sentdm", "Enviei uma mensagem na sua DM ;)");
+        Main.getTexts().register("help.errordm", "Não consegui enviar a mensagem em sua DM, verifique as suas permissões!");
 
         /// ShipUserCommand
         Main.getTexts().register("cmd.shipuser.argserror", "You need to mention two users!");
