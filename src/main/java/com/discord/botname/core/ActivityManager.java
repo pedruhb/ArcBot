@@ -68,7 +68,6 @@ public class ActivityManager {
                             break;
                     }
                     Main.getApi().updateActivity(typeAct, text.get(randomIndex));
-                    System.out.println("MUDA ACT!");
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
