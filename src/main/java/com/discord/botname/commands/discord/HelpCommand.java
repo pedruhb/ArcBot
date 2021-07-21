@@ -31,7 +31,7 @@ public class HelpCommand extends Command {
             .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")));
 
         for (Command simpleCommand : commandHandler) {
-            if(Main.getPermissions().checkPermission(user, simpleCommand.permission)) embed.addField("**_" + Main.getConfig().getValue("prefix") + simpleCommand.keys[0] + " "+simpleCommand.syntax+"_**", simpleCommand.description);
+            if(Main.getPermissions().checkPermission(user, simpleCommand.permission) || event.getMessageAuthor().isServerAdmin()) embed.addField("**_" + Main.getConfig().getValue("prefix") + simpleCommand.keys[0] + " "+simpleCommand.syntax+"_**", simpleCommand.description);
         }
 
         CompletableFuture<Message> mensagem = event.getMessage().reply(Main.getTexts().getValue("help.sentdm"));

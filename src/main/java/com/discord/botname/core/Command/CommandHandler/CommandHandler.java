@@ -90,7 +90,7 @@ public class CommandHandler implements MessageCreateListener
                         for (String s : command.keys) {
                             if (s.toLowerCase().equals(args.get(0))) {
 
-                                if(!Main.getPermissions().checkPermission(user, command.permission)){
+                                if(!Main.getPermissions().checkPermission(user, command.permission) && !event.getMessageAuthor().isServerAdmin()){
                                     event.getMessage().reply(Main.getTexts().getValue("cmd.permission.error"));
                                     return;
                                 }
