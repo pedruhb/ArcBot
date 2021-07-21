@@ -5,8 +5,10 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import org.apache.commons.math3.util.Precision;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
+import java.net.MalformedURLException;
 import java.net.URL;
 import java.util.Scanner;
 
@@ -17,22 +19,19 @@ public class Functions {
 		return Precision.round(value, places);
 	}
 
-    public static InputStream getImageFromUrl(URL url) {
+	public static InputStream getImageFromUrl(URL url) throws MalformedURLException, IOException {
 		return getImageFromUrl(url.toString());
 	}
-
-	public static InputStream getImageFromUrl(String url){
+	public static InputStream getImageFromUrl(String url) throws MalformedURLException, IOException{
 		HttpURLConnection con = null;
-		try {
+	
 			con = (HttpURLConnection) new URL(url).openConnection();
 			con.addRequestProperty("User-Agent", Main.getConfig().getValue("requests_useragent"));
+			if(con.getResponseCode() == 200)
 			return con.getInputStream();
-		} catch (Exception e){
+			else
 			return null;
-		} finally {
-			if (con != null)
-				con.disconnect();
-		}
+		
 	}
 
 	public static JsonObject getJsonFromUrl(String url){
