@@ -60,6 +60,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.verify.invalid", "Invalid verification code! enter the hotel and use the command :verify to get your code.");
         Main.getTexts().register("cmd.verify.success", "Hi %USERNAME%, thanks for verifying your account.");
 
+        // HabboProfileCommand
+        
+        Main.getTexts().register("cmd.userprofile.success", "Here is it:");
+        
         /// AboutCommand
         Main.getTexts().register("cmd.about.statistics", "Hotel Statistics");
         Main.getTexts().register("cmd.about.onlines", "Online Users");

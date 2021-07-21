@@ -44,6 +44,7 @@ public class CommandHandler implements MessageCreateListener
     public void loadCommands() {
         registerCommand(new AboutCommand(getValue("cmd.about.keys").split(";"), "", getValue("cmd.about.desc"), "cmd_about"));
         registerCommand(new DailyCommand(getValue("cmd.daily.keys").split(";"), "", getValue("cmd.daily.desc"), "cmd_daily"));
+        registerCommand(new HallDiamondsCommand(getValue("cmd.habboprofile.keys").split(";"), "", getValue("cmd.habboprofile.desc"), "cmd_habboprofile"));
         registerCommand(new HallDiamondsCommand(getValue("cmd.halldiamonds.keys").split(";"), "", getValue("cmd.halldiamonds.desc"), "cmd_halldiamonds"));
         registerCommand(new HallEventosCommand(getValue("cmd.hallevents.keys").split(";"), "", getValue("cmd.hallevents.desc"), "cmd_hallevents"));
         registerCommand(new HallGotwCommand(getValue("cmd.hallgotw.keys").split(";"), "", getValue("cmd.hallgotw.desc"), "cmd_hallgotw"));
