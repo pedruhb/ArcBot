@@ -22,6 +22,9 @@ com\discord\botname\commands\discord\HelpCommand.class
 com\discord\botname\commands\discord\AvatarCommand.class
 com\discord\botname\commands\console\ReloadBotCommand.class
 com\discord\botname\commands\discord\KissCommand.class
+com\discord\botname\commands\discord\ReloadActivityCommand.class
+com\discord\botname\core\ActivityManager$1.class
+com\discord\botname\core\ActivityManager.class
 com\discord\botname\core\Command\CommandSlashHandler\SlashCommandA.class
 com\discord\botname\utils\ChannelCounter.class
 com\discord\botname\commands\discord\HallGotwCommand.class

@@ -161,6 +161,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.nsfw.error", "Erro de variável :c");
         Main.getTexts().register("cmd.nsfw.error_api", "Erro com a API de imagens :c");
 
+        /// ReloadActivityCommand
+        Main.getTexts().register("cmd.reloadactivity.error", "Sucesso!");
+
+
         /// Commands Keys
         Main.getTexts().register("cmd.verificar.keys", "verificar;verify");
         Main.getTexts().register("cmd.userson.keys", "userson;usersonlines;usuarios;onlines;users");
@@ -184,6 +188,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.slap.keys", "slap;bater");
         Main.getTexts().register("cmd.reloadtexts.keys", "reloadtexts");
         Main.getTexts().register("cmd.nsfw.keys", "nsfw;hentai");
+        Main.getTexts().register("cmd.reloadactivity.keys", "reloadactivity");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -209,6 +214,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.slap.desc", "Bate em um usuário");
         Main.getTexts().register("cmd.reloadtexts.desc", "Reload Texts");
         Main.getTexts().register("cmd.nsfw.desc", "NSFW Hentai");
+        Main.getTexts().register("cmd.reloadactivity.desc", "Reload Activity");
 
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");

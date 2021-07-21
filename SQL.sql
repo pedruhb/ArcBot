@@ -26,3 +26,15 @@ COLLATE='utf8_general_ci'
 ENGINE=InnoDB
 ROW_FORMAT=DYNAMIC
 ;
+
+CREATE TABLE IF NOT EXISTS `bot_activity` (
+  `type` enum('streaming','listening','watching','competing','playing') DEFAULT 'playing',
+  `text` varchar(256) DEFAULT 'ArcBOT by PHB & BrenoEpic'
+) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+INSERT INTO `bot_activity` (`type`, `text`) VALUES
+	('playing', 'playing'),
+	('streaming', 'streaming'),
+	('listening', 'listening'),
+	('watching', 'watching'),
+	('competing', 'competing');
+
