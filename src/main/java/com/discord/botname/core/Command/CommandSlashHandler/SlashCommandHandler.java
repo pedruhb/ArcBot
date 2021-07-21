@@ -1,5 +1,3 @@
-
-
 package com.discord.botname.core.Command.CommandSlashHandler;
 
 import com.discord.botname.Main;

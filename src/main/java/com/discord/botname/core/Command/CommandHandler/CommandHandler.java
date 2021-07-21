@@ -63,6 +63,7 @@ public class CommandHandler implements MessageCreateListener
         registerCommand(new HugCommand(getValue("cmd.hug.keys").split(";"), getValue("cmd.hug.syntax"), getValue("cmd.hug.desc"), "cmd_hug"));
         registerCommand(new SlapCommand(getValue("cmd.slap.keys").split(";"), getValue("cmd.slap.syntax"), getValue("cmd.slap.desc"), "cmd_slap"));
         registerCommand(new ReloadTextsCommand(getValue("cmd.reloadtexts.keys").split(";"), "", getValue("cmd.reloadtexts.desc"), "cmd_reloadtexts"));
+        registerCommand(new NsfwCommand(getValue("cmd.nsfw.keys").split(";"), getValue("cmd.nsfw.syntax"), getValue("cmd.nsfw.desc"), "cmd_nsfw"));
     }
 
     public String getValue(String value){ return Main.getTexts().getValue(value); }

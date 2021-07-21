@@ -96,8 +96,6 @@ public class TextsDiscord implements EventListener {
         /// ReloadTextsCommand
         Main.getTexts().register("cmd.reloadtexts.text", "Texts reloaded!");
 
-
-
         /// ShipUserCommand
         Main.getTexts().register("cmd.shipuser.argserror", "You need to mention two users!");
         Main.getTexts().register("cmd.shipuser.1user.error", "I didn't find the first user!");
@@ -158,7 +156,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.slap.apierror", "Erro ao obter imagem de API.");
         Main.getTexts().register("cmd.slap.error", "Você deve mencionar uma pessoa.");
 
-
+        /// NSFWCommand
+        Main.getTexts().register("cmd.nsfw.error_channel", "Eu não posso enviar contéudo NSFW neste canal!");
+        Main.getTexts().register("cmd.nsfw.error", "Erro de variável :c");
+        Main.getTexts().register("cmd.nsfw.error_api", "Erro com a API de imagens :c");
 
         /// Commands Keys
         Main.getTexts().register("cmd.verificar.keys", "verificar;verify");
@@ -182,6 +183,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.hug.keys", "hug;abraçar;abracar");
         Main.getTexts().register("cmd.slap.keys", "slap;bater");
         Main.getTexts().register("cmd.reloadtexts.keys", "reloadtexts");
+        Main.getTexts().register("cmd.nsfw.keys", "nsfw;hentai");
 
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
@@ -206,6 +208,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.hug.desc", "Abraça um usuário");
         Main.getTexts().register("cmd.slap.desc", "Bate em um usuário");
         Main.getTexts().register("cmd.reloadtexts.desc", "Reload Texts");
+        Main.getTexts().register("cmd.nsfw.desc", "NSFW Hentai");
 
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");
@@ -217,6 +220,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.kiss.syntax", "<@user>");
         Main.getTexts().register("cmd.hug.syntax", "<@user>");
         Main.getTexts().register("cmd.slap.syntax", "<@user>");
+        Main.getTexts().register("cmd.nsfw.syntax", "<type>");
 
 
 

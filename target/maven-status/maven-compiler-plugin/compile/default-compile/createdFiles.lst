@@ -37,6 +37,7 @@ com\discord\botname\commands\discord\HallEventosCommand.class
 com\discord\botname\commands\hotel\ReconnectApiCommand.class
 com\discord\botname\core\ConfigurationManager.class
 com\discord\botname\commands\hotel\VerificarCodigoCommand.class
+com\discord\botname\commands\discord\NsfwCommand.class
 com\discord\botname\logger\EmulatorLogger.class
 com\discord\botname\commands\discord\SadButTrueCommand.class
 com\discord\botname\commands\slash\UsersOnlineSlashCommand.class
