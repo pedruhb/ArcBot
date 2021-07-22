@@ -22,7 +22,9 @@ public class RoomCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
-        Room room = Emulator.getGameEnvironment().getRoomManager().getRoomsWithName(args.get(1)).get(1);
+       
+       String roomname = event.getMessageContent().replaceFirst(args.get(0), "");
+        Room room = Emulator.getGameEnvironment().getRoomManager().getRoomsWithName(roomname).get(1);
         if(room != null){
         EmbedBuilder rooms = new EmbedBuilder()
         .setColor(Color.orange)
