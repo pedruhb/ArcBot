@@ -118,7 +118,8 @@ public class TextsDiscord implements EventListener {
 
         /// RoomsCommand
         Main.getTexts().register("cmd.rooms.title", "Top 10 Rooms with the most users");
-
+        Main.getTexts().register("cmd.rooms.none", "There is none room loaded.");
+        
         /// RoomCommand
         Main.getTexts().register("cmd.room.title", "Room Info");
         Main.getTexts().register("cmd.room.nome", "Name:");
@@ -126,6 +127,7 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.room.usuarios", "Users Now:");
         Main.getTexts().register("cmd.room.dono", "Owner:");
         Main.getTexts().register("cmd.room.error", "I didn't find any room with this name.");
+        
 
         /// ShipCommand
         Main.getTexts().register("cmd.ship.error", "Você precisa mencionar dois usuários!");

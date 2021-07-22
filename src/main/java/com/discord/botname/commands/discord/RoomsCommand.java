@@ -13,6 +13,7 @@ import org.javacord.api.event.message.MessageCreateEvent;
 
 import java.awt.*;
 import java.time.Instant;
+import java.util.List;
 
 public class RoomsCommand extends Command {
 
@@ -22,12 +23,18 @@ public class RoomsCommand extends Command {
 
     @Override
     public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
-        EmbedBuilder rooms = new EmbedBuilder()
+        List<Room> roomlist = Emulator.getGameEnvironment().getRoomManager().getTopRatedRooms(10);
+        if(roomlist.size() == 0){
+            event.getMessage().reply(Main.getTexts().getValue("cmd.rooms.none")).join();
+            return;
+        }
+
+              EmbedBuilder rooms = new EmbedBuilder()
         .setColor(Color.orange)
         .setTitle(Main.getTexts().getValue("cmd.rooms.title"))
         .setTimestamp(Instant.now());
 
-        for (Room room : Emulator.getGameEnvironment().getRoomManager().getTopRatedRooms(10)) {
+        for (Room room : roomlist) {
             if(room.getCurrentHabbos().size() > 0){
 
                 rooms.addInlineField(room.getName(), String.valueOf(room.getCurrentHabbos().size()));
