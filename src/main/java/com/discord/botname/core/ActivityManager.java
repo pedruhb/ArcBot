@@ -2,6 +2,8 @@ package com.discord.botname.core;
 
 import com.discord.botname.Main;
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.catalog.CatalogManager;
+
 import org.javacord.api.entity.activity.ActivityType;
 
 import java.sql.*;
@@ -23,7 +25,11 @@ public class ActivityManager {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
                     type.put(i, set.getString("type"));
-                    text.put(i, set.getString("text"));
+                    text.put(i, set.getString("text").replace("%online%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "")
+                    .replace("%paginas%", Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + "")
+                    .replace("%items%", CatalogManager.catalogItemAmount + "")
+                    .replace("%roomsloaded%", Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount() + "")
+);
                     i++;
                 }
             }
