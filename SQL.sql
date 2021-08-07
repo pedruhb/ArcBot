@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS `bot_activity` (
   `type` enum('streaming','listening','watching','competing','playing') DEFAULT 'playing',
   `text` varchar(256) DEFAULT 'ArcBOT by PHB & BrenoEpic'
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
+
 INSERT INTO `bot_activity` (`type`, `text`) VALUES
 	('playing', 'playing'),
 	('streaming', 'streaming'),
@@ -38,3 +39,9 @@ INSERT INTO `bot_activity` (`type`, `text`) VALUES
 	('watching', 'watching'),
 	('competing', 'competing');
 
+CREATE TABLE `bot_catalog_roles` (
+  `id` int(11) NOT NULL COMMENT 'ID TO CUSTOMPARAMS',
+  `name` varchar(11) NOT NULL COMMENT 'NAME TO REFERENCE',
+  `role_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'DISCORD ROLE HERE',
+  `required_effect` int(11) NOT NULL DEFAULT 0 COMMENT 'IF USER NEEDS A EFFECT TO GET THAT ROLE'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
