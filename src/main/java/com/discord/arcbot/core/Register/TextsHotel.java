@@ -19,7 +19,9 @@ public class TextsHotel implements EventListener {
         Main.getTexts().register("cmd.hotel.verify.ok", "You have been successfully verified!");
         Main.getTexts().register("cmd.hotel.verifycode.ok", "Use the command below in the verification channel");
         Main.getTexts().register("user.not_verified", "You are not verified!");
-
+        Main.getTexts().register("cmd.hotel.verify.javerificado", "Você já está verificado.");
+        Main.getTexts().register("cmd.hotel.verify.verificado", "Olá %username%, obrigado por se verificar!");
+        
         /// Commands
         Emulator.getTexts().register("commands.keys.cmd_bot_reconnect", "bot_reconnect");
         Emulator.getTexts().register("commands.description.cmd_bot_reconnect", ":bot_reconnect");

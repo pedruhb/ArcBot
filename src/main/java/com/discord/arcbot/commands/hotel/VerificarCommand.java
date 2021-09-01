@@ -36,7 +36,6 @@ public class VerificarCommand extends Command {
                 return true;
             }
             User user = UserOpt.get();
-
             Optional<Role> roleOpt = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id"));
             if(!roleOpt.isPresent()){
                 gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.errorrole"));
@@ -45,7 +44,7 @@ public class VerificarCommand extends Command {
             Role role = roleOpt.get();
 
             if(user.getRoles(server).contains(role)){
-                gameClient.getHabbo().whisper("Você já está verificado.");
+                gameClient.getHabbo().whisper(Main.getTexts().getValue("cmd.hotel.verify.javerificado"));
                 return true;
             }
 
@@ -58,7 +57,7 @@ public class VerificarCommand extends Command {
 
             user.updateNickname(channel.getServer(), gameClient.getHabbo().getHabboInfo().getUsername(), "Automatic Bot Verification");
             user.addRole(role, "Automatic Bot Verification");
-            channel.sendMessage("Olá "+gameClient.getHabbo().getHabboInfo().getUsername()+"! Obrigado por se verificar.")
+            channel.sendMessage(Main.getTexts().getValue("cmd.hotel.verify.verificado").replace("%username%", gameClient.getHabbo().getHabboInfo().getUsername()))
             .exceptionally(e -> {
                 Main.LOGGER.error("unable to run VerificarCommand", e);
                 return null;

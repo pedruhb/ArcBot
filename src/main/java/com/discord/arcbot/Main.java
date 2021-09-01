@@ -20,6 +20,7 @@ import org.javacord.api.DiscordApiBuilder;
 import org.javacord.api.entity.activity.ActivityType;
 import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
+import org.javacord.api.entity.intent.Intent;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
 import org.slf4j.Logger;
@@ -55,6 +56,7 @@ public class Main extends HabboPlugin implements EventListener {
         /// Bot login
         api = new DiscordApiBuilder()
                .setToken(Main.getConfig().getValue("token", "0"))
+               .setAllIntents()
                .login()
                .whenComplete((discordApi, throwable) -> {
                    if (throwable != null) {
