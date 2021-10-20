@@ -1,3 +1,10 @@
+CREATE TABLE `bot_catalog_roles` (
+  `id` int(11) NOT NULL COMMENT 'ID TO CUSTOMPARAMS',
+  `name` varchar(11) NOT NULL COMMENT 'NAME TO REFERENCE',
+  `role_id` bigint(20) UNSIGNED NOT NULL DEFAULT 0 COMMENT 'DISCORD ROLE HERE',
+  `required_effect` int(11) NOT NULL DEFAULT 0 COMMENT 'IF USER NEEDS A EFFECT TO GET THAT ROLE'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE `bot_settings` (
 	`key` VARCHAR(100) NOT NULL COLLATE 'latin1_swedish_ci',
 	`value` VARCHAR(512) NOT NULL COLLATE 'utf8mb4_unicode_ci',
