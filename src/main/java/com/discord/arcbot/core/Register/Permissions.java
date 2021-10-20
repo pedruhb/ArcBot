@@ -41,6 +41,7 @@ public class Permissions implements EventListener {
         registerPermission("cmd_nsfw", "1");
         registerPermission("cmd_reloadactivity", "0");
         registerPermission("cmd_habboprofile", "1");
+        registerPermission("cmd_limitedrares", "1");
 
     }
 
