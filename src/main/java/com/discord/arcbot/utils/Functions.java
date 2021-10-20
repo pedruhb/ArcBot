@@ -39,7 +39,10 @@ public class Functions {
 		try {
 			con = (HttpURLConnection) new URL(url).openConnection();
 			con.addRequestProperty("User-Agent", Main.getConfig().getValue("requests_useragent"));
-			JsonObject jsonObject = new Gson().fromJson(new Scanner(con.getInputStream(), "UTF-8").useDelimiter("\\Z").next(), JsonObject.class);
+			Scanner scanner = new Scanner(con.getInputStream(), "UTF-8");
+			scanner.useDelimiter("\\Z");
+			JsonObject jsonObject = new Gson().fromJson(scanner.next(), JsonObject.class);
+				scanner.close();
 			return jsonObject;
 		} catch (Exception e) {
 			e.printStackTrace();
