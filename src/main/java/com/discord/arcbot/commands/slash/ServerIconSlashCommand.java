@@ -2,8 +2,6 @@ package com.discord.arcbot.commands.slash;
 
 import com.discord.arcbot.Main;
 import com.discord.arcbot.core.Command.CommandSlashHandler.SlashCommandA;
-import com.eu.habbo.Emulator;
-import com.eu.habbo.habbohotel.catalog.CatalogManager;
 import org.javacord.api.entity.Icon;
 import org.javacord.api.entity.message.MessageFlag;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
@@ -11,7 +9,6 @@ import org.javacord.api.event.interaction.SlashCommandCreateEvent;
 
 import java.awt.*;
 import java.util.Optional;
-import java.util.concurrent.TimeUnit;
 
 public class ServerIconSlashCommand extends SlashCommandA {
 
