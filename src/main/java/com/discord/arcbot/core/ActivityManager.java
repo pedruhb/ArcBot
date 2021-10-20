@@ -25,11 +25,7 @@ public class ActivityManager {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
                     type.put(i, set.getString("type"));
-                    text.put(i, set.getString("text").replace("%online%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "")
-                    .replace("%paginas%", Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + "")
-                    .replace("%items%", CatalogManager.catalogItemAmount + "")
-                    .replace("%roomsloaded%", Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount() + "")
-);
+                    text.put(i, set.getString("text"));
                     i++;
                 }
             }
@@ -73,7 +69,11 @@ public class ActivityManager {
                             typeAct = ActivityType.COMPETING;
                             break;
                     }
-                    Main.getApi().updateActivity(typeAct, text.get(randomIndex));
+                    Main.getApi().updateActivity(typeAct, text.get(randomIndex).toString().replace("%online%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "")
+                    .replace("%paginas%", Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + "")
+                    .replace("%items%", CatalogManager.catalogItemAmount + "")
+                    .replace("%roomsloaded%", Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount() + ""));
+                    
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
