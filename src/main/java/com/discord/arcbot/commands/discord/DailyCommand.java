@@ -57,8 +57,7 @@ public class DailyCommand extends Command {
                 Instant end = Instant.now();
                 Duration timeElapsed = Duration.between(start, end);
                 
-                Main.LOGGER.info("days"+ timeElapsed.toString() + "START: "+start + "END: "+ end);
-                if(timeElapsed.toDays() >= 1){
+               if(timeElapsed.toDays() >= 1){
 
                        try { PreparedStatement givestatement = connection.prepareStatement("UPDATE users_settings SET daily_last = ? WHERE user_id = ? LIMIT 1");
                           try { givestatement.setLong(1, Instant.now().getEpochSecond() * 1000L);
