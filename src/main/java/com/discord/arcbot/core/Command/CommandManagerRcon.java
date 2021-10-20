@@ -7,7 +7,7 @@ import com.eu.habbo.Emulator;
 public class CommandManagerRcon {
 
     public void Handle(){
-        
+        Emulator.getRconServer().addRCONMessage("give_role_bydiscord", GiveRoleCommand.class);
     }
 
 
