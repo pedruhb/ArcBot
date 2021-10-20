@@ -100,6 +100,8 @@ public class TextsDiscord implements EventListener {
         /// ReloadTextsCommand
         Main.getTexts().register("cmd.reloadtexts.text", "Texts reloaded!");
 
+        /// WhereIsCommand
+
         /// ShipUserCommand
         Main.getTexts().register("cmd.shipuser.argserror", "You need to mention two users!");
         Main.getTexts().register("cmd.shipuser.1user.error", "I didn't find the first user!");
@@ -195,7 +197,8 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.reloadtexts.keys", "reloadtexts");
         Main.getTexts().register("cmd.nsfw.keys", "nsfw;hentai");
         Main.getTexts().register("cmd.reloadactivity.keys", "reloadactivity");
-
+        Main.getTexts().register("cmd.whereis.keys", "ondeta;whereis");
+        Main.getTexts().register("cmd.limitedrares.keys", "limitedrares;rares;ltd;ltds");
         /// Commands Description
         Main.getTexts().register("cmd.verificar.desc", "Check your account.");
         Main.getTexts().register("cmd.userson.desc", "Get the amount of users online");
@@ -221,7 +224,8 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.reloadtexts.desc", "Reload Texts");
         Main.getTexts().register("cmd.nsfw.desc", "NSFW Hentai");
         Main.getTexts().register("cmd.reloadactivity.desc", "Reload Activity");
-
+        Main.getTexts().register("cmd.whereis.desc", "Where is the furni?");
+        Main.getTexts().register("cmd.limitedrares.desc", "Get limited rares");
         /// Commands Syntax
         Main.getTexts().register("cmd.ship.syntax", "<@user>  <@user>");
         Main.getTexts().register("cmd.shipuser.syntax", "<username> <username>");
@@ -233,8 +237,8 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.hug.syntax", "<@user>");
         Main.getTexts().register("cmd.slap.syntax", "<@user>");
         Main.getTexts().register("cmd.nsfw.syntax", "<type>");
-
-
+        Main.getTexts().register("cmd.whereis.syntax", "<furni-name>");
+        
 
     }
 }
