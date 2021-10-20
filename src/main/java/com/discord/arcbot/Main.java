@@ -3,6 +3,7 @@ package com.discord.arcbot;
 import com.discord.arcbot.core.*;
 import com.discord.arcbot.core.Catalogue.CatalogRoleManager;
 import com.discord.arcbot.core.Command.CommandManagerConsole;
+import com.discord.arcbot.core.Command.CommandManagerRcon;
 import com.discord.arcbot.core.Command.CommandSlashHandler.SlashCommandHandler;
 import com.discord.arcbot.core.Register.Register;
 import com.discord.arcbot.interactions.InteractionsManager;
@@ -73,7 +74,8 @@ public class Main extends HabboPlugin implements EventListener {
 
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
-
+        /// RCON Handler
+        new CommandManagerRcon().Handle();
         /// Slash Command Handler
         new SlashCommandHandler().start();
 
