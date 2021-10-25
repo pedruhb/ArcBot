@@ -33,14 +33,13 @@ import java.util.Date;
 
 public class HabboProfileCommand extends Command {
 
-    public HabboProfileCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
+    public HabboProfileCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
     }
 
-
     @Override
-    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
-     
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
+
         if (args.size() <= 1){
             channel.sendMessage(Main.getTexts().getValue("cmd.userprofile.none"));
              return;

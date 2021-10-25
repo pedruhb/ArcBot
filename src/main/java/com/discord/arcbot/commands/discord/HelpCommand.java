@@ -3,6 +3,9 @@ package com.discord.arcbot.commands.discord;
 import com.discord.arcbot.Main;
 import com.discord.arcbot.core.Command.CommandHandler.Arguments;
 import com.discord.arcbot.core.Command.CommandHandler.Command;
+
+import com.eu.habbo.habbohotel.users.HabboInfo;
+
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.Message;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
@@ -19,13 +22,13 @@ public class HelpCommand extends Command {
 
     private final ArrayList<Command> commandHandler;
 
-    public HelpCommand(String[] keys, String syntax, String desc, String permission, ArrayList<Command> arrayList) {
-        super(keys, syntax, desc, permission);
+    public HelpCommand(String[] keys, String syntax, String desc, String permission, ArrayList<Command> arrayList, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
         this.commandHandler = arrayList;
     }
 
     @Override
-    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
     EmbedBuilder embed = new EmbedBuilder()
             .setTitle(Main.getTexts().getValue("help.title"))
             .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")));

@@ -4,6 +4,8 @@ import com.discord.arcbot.Main;
 import com.discord.arcbot.core.Command.CommandHandler.Arguments;
 import com.discord.arcbot.core.Command.CommandHandler.Command;
 import com.eu.habbo.Emulator;
+import com.eu.habbo.habbohotel.users.HabboInfo;
+
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
@@ -19,12 +21,12 @@ import java.sql.SQLException;
 
 public class HallGotwCommand extends Command {
 
-    public HallGotwCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
+    public HallGotwCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
     }
 
     @Override
-    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
         EmbedBuilder embed = new EmbedBuilder()
                 .setColor(Color.decode(Main.getConfig().getValue("embed_color_hex")))
