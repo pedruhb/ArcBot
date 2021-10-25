@@ -27,10 +27,12 @@ public class SlashCommandHandler
     public void registerCommand(final SlashCommandA command) {
         try {
             this.commands.add(command);
+        
             SlashCommand.with(command.name, command.description).createForServer(Main.getServer()).join();
             LOGGER.debug("Added slash command: {}", command.name);
         } catch (Exception e) {
-            LOGGER.error("Caught exception", e);
+            LOGGER.debug("Caught exception", e);
+            LOGGER.error("[ARCBOT] Slash Commands error!");
         }
     }
     
