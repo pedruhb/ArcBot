@@ -1,5 +1,6 @@
 package com.discord.arcbot.core.Command;
 
+import com.discord.arcbot.commands.hotel.DiscordCommand;
 import com.discord.arcbot.commands.hotel.ReconnectApiCommand;
 import com.discord.arcbot.commands.hotel.ReloadBotCommand;
 import com.discord.arcbot.commands.hotel.VerificarCodigoCommand;
@@ -23,6 +24,7 @@ public class CommandManagerHotel {
         CommandHandler.addCommand(new ReloadBotCommand("cmd_bot_reload", Emulator.getTexts().getValue("commands.keys.cmd_bot_reload").split(";")));
         CommandHandler.addCommand(new VerificarCodigoCommand("cmd_bot_verificar_codigo", Emulator.getTexts().getValue("commands.keys.cmd_bot_verificar_codigo").split(";")));
         CommandHandler.addCommand(new VerificarCommand("cmd_bot_verificar", Emulator.getTexts().getValue("commands.keys.cmd_bot_verificar").split(";")));
+        CommandHandler.addCommand(new DiscordCommand("cmd_discord", Emulator.getTexts().getValue("commands.keys.cmd_discord").split(";")));
     }
 
     public static void checkDatabase() {
