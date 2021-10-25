@@ -12,10 +12,13 @@ public class Settings implements EventListener {
         /// Register Configs
 
         Main.getConfig().register("debug.enabled", "0");
+        Main.getConfig().register("commands.timeout", "5");
         Main.getConfig().register("token", "YOURDISCORDTOKENHERE");
         Main.getConfig().register("prefix", ";");
         Main.getConfig().register("verification_channel_id", "0");
         Main.getConfig().register("verification_role_id", "0");
+        Main.getConfig().register("log_wordfilter_channel_id", "0");
+        Main.getConfig().register("wordfilter.message.enabled", "1");
         Main.getConfig().register("server_id", "0");
         Main.getConfig().register("count_user_channel_id", "0");
         Main.getConfig().register("count_marketplace_channel_id", "0");
@@ -53,6 +56,7 @@ public class Settings implements EventListener {
         Main.getConfig().register("badges_url", "https://images.habbo.com/c_images/album1584/%BADGE%.png");
         
         Main.getConfig().register("activity_minutes", "5");
+        Main.getConfig().register("server_invite", "https://discord.com/");
 
     }
 }
