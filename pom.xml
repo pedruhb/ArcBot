@@ -59,9 +59,10 @@
                       </repositories>
     <distributionManagement>
         <repository>
-            <id>jitpack.io</id>
-            <url>https://jitpack.io</url>
-        </repository>
+      <id>github</id>
+      <name>ArcBot Packages</name>
+      <url>https://maven.pkg.github.com/pedruhb/ArcBot</url>
+    </repository>
     </distributionManagement>
     <dependencies>
         <dependency>
