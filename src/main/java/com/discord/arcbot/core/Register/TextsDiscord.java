@@ -18,14 +18,14 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("wordfilter.message", "%user% You can't say it here!");
         /// Channel Counter
         Main.getTexts().register("usercount_text", "Online users: %COUNT%");
-        Main.getTexts().register("marketplacecount_text", "Avaiable Items: %COUNT%");
+        Main.getTexts().register("marketplacecount_text", "Avaliable Items: %COUNT%");
 
         //// Log's
         Main.getTexts().register("log_wordfilter_message", "The user: %user% told a banned word: `%word%`, the message was: `%message%`");
         Main.getTexts().register("log_started_message", "The emulator was turned on at %DATE%.");
         Main.getTexts().register("log_stopped_message", "The emulator was turned off at %DATE%.");
         Main.getTexts().register("log_take_photo_title", "%USERNAME% bought a new photo!");
-        Main.getTexts().register("log_take_photo_description", "Que linda foto!;Que fotogênico :o;Essa foto ficou maravilhosa!;UAU!;Deve ter usado photoshop para ficar tão top assim!;Uma bela paisagem...");
+        Main.getTexts().register("log_take_photo_description", "What a beautiful picture!;This photo was wonderful!;WOW!;Must have used photoshop to look so beautiful!;A beautiful landscape...");
         Main.getTexts().register("log_marketplace.sell.title", "%USERNAME% published an item at the marketplace!");
         Main.getTexts().register("log_marketplace.buy.title", "%USERNAME% bought an item at the marketplace!");
         Main.getTexts().register("log_marketplace.item", "Item");
@@ -37,8 +37,8 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("log_catalog_buy.title", "%USERNAME% bought by the store");
         Main.getTexts().register("log_catalog_buy.item", "Item");
         Main.getTexts().register("log_catalog_buy.amount", "Amount");
-        Main.getTexts().register("log_catalog_buy.ltd", "Lote");
-        Main.getTexts().register("log_catalog_buy.ltd.value", "%SELLS% de %STACK%");
+        Main.getTexts().register("log_catalog_buy.ltd", "LTD");
+        Main.getTexts().register("log_catalog_buy.ltd.value", "%SELLS% of %STACK%");
         Main.getTexts().register("log_commands.title", "%USERNAME% used a command!");
         Main.getTexts().register("log_commands.command", "Command");
         Main.getTexts().register("log_commands.params", "Params");
@@ -98,8 +98,8 @@ public class TextsDiscord implements EventListener {
 
         /// HelpCommand
         Main.getTexts().register("help.title", "Commands");
-        Main.getTexts().register("help.sentdm", "Enviei uma mensagem na sua DM ;)");
-        Main.getTexts().register("help.errordm", "Não consegui enviar a mensagem em sua DM, verifique as suas permissões!");
+        Main.getTexts().register("help.sentdm", "I sent a message in your DM ;)");
+        Main.getTexts().register("help.errordm", "I couldn't send the message in your DM, check your permissions!");
 
         /// ReloadTextsCommand
         Main.getTexts().register("cmd.reloadtexts.text", "Texts reloaded!");
@@ -111,10 +111,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.shipuser.1user.error", "I didn't find the first user!");
         Main.getTexts().register("cmd.shipuser.2user.error", "I didn't find the second user!");
         Main.getTexts().register("cmd.shipuser.percent", "%USERONE% and %USERTWO% are %LOVE% compatible!");
-        Main.getTexts().register("cmd.shipuser.message.1", "Esse casal jamais daria certo;Hora de passar pra frente!");
-        Main.getTexts().register("cmd.shipuser.message.2", "Pode até dar certo.;Vai precisar insistir um pouco...");
-        Main.getTexts().register("cmd.shipuser.message.3", "Opa, ou eles já se conhecem, ou o destino sorriu pra eles!");
-        Main.getTexts().register("cmd.shipuser.message.4", "Já são um casal perfeito!;Meu casal <3");
+        Main.getTexts().register("cmd.shipuser.message.1", "This couple would never work;Time to move on!");
+        Main.getTexts().register("cmd.shipuser.message.2", "It might even work.;You will need to insist a little...");
+        Main.getTexts().register("cmd.shipuser.message.3", "Oops, either they already know each other, or fate has smiled on them!");
+        Main.getTexts().register("cmd.shipuser.message.4", "Are already a perfect couple!;My couple <3");
         Main.getTexts().register("cmd.shipuser.message", "Here it is: ");
 
         /// SadButTrueCommand
@@ -136,45 +136,45 @@ public class TextsDiscord implements EventListener {
         
 
         /// ShipCommand
-        Main.getTexts().register("cmd.ship.error", "Você precisa mencionar dois usuários!");
-        Main.getTexts().register("cmd.ship.lovelevel", ":heartpulse: ***Nível de love entre ");
+        Main.getTexts().register("cmd.ship.error", "You need to mention two users!");
+        Main.getTexts().register("cmd.ship.lovelevel", ":heartpulse: ***Level of love between ");
         Main.getTexts().register("cmd.ship.e", "e");
         Main.getTexts().register("cmd.ship.lovelevel.fim", ":***");
-        Main.getTexts().register("cmd.ship.nomecasal", "Nome de casal:");
-        Main.getTexts().register("cmd.ship.message.1", "Esse casal jamais daria certo;Hora de passar pra frente!");
-        Main.getTexts().register("cmd.ship.message.2", "Pode até dar certo.;Vai precisar insistir um pouco...");
-        Main.getTexts().register("cmd.ship.message.3", "Opa, ou eles já se conhecem, ou o destino sorriu pra eles!");
-        Main.getTexts().register("cmd.ship.message.4", "Já são um casal perfeito!;Meu casal <3");
+        Main.getTexts().register("cmd.ship.nomecasal", "Couple's name:");
+        Main.getTexts().register("cmd.ship.message.1", "This couple would never work;Time to move on!");
+        Main.getTexts().register("cmd.ship.message.2", "It might even work.;You will need to insist a little...");
+        Main.getTexts().register("cmd.ship.message.3", "Oops, either they already know each other, or fate smiled on them!");
+        Main.getTexts().register("cmd.ship.message.4", "They are already a perfect couple!;My couple <3");
 
         /// PingPongCommand
         Main.getTexts().register("cmd.pingpong.text", "Pong!");
         Main.getTexts().register("cmd.reloadpermissions.text", "Success!");
 
         /// ServerIconCommand
-        Main.getTexts().register("cmd.servericon.error", "Não consegui obter o ícone desse servidor :(\"");
+        Main.getTexts().register("cmd.servericon.error", "I couldn't get this server's icon :(\"");
 
         /// KissCommand
-        Main.getTexts().register("cmd.kiss.success", "**%user1%** deu um beijo em **%user2%**.");
-        Main.getTexts().register("cmd.kiss.apierror", "Erro ao obter imagem de API.");
-        Main.getTexts().register("cmd.kiss.error", "Você deve mencionar uma pessoa.");
+        Main.getTexts().register("cmd.kiss.success", "**%user1%** gave a kiss to **%user2%**.");
+        Main.getTexts().register("cmd.kiss.apierror", "Error getting image from API.");
+        Main.getTexts().register("cmd.kiss.error", "You must mention one person.");
 
         /// HugCommand
-        Main.getTexts().register("cmd.hug.success", "**%user1%** abraçou **%user2%**.");
-        Main.getTexts().register("cmd.hug.apierror", "Erro ao obter imagem de API.");
-        Main.getTexts().register("cmd.hug.error", "Você deve mencionar uma pessoa.");
+        Main.getTexts().register("cmd.hug.success", "**%user1%** hugged **%user2%**.");
+        Main.getTexts().register("cmd.hug.apierror", "Error getting image from API.");
+        Main.getTexts().register("cmd.hug.error", "You must mention one person.");
 
         /// SlapCommand
-        Main.getTexts().register("cmd.slap.success", "**%user1%** bateu no **%user2%**.");
+        Main.getTexts().register("cmd.slap.success", "**%user1%** hit the **%user2%**.");
         Main.getTexts().register("cmd.slap.apierror", "Erro ao obter imagem de API.");
         Main.getTexts().register("cmd.slap.error", "Você deve mencionar uma pessoa.");
 
         /// NSFWCommand
-        Main.getTexts().register("cmd.nsfw.error_channel", "Eu não posso enviar contéudo NSFW neste canal!");
-        Main.getTexts().register("cmd.nsfw.error", "Erro de variável :c");
-        Main.getTexts().register("cmd.nsfw.error_api", "Erro com a API de imagens :c");
+        Main.getTexts().register("cmd.nsfw.error_channel", "I cannot upload NSFW content on this channel!");
+        Main.getTexts().register("cmd.nsfw.error", "variable error :c");
+        Main.getTexts().register("cmd.nsfw.error_api", "Image API error :c");
 
         /// ReloadActivityCommand
-        Main.getTexts().register("cmd.reloadactivity.error", "Sucesso!");
+        Main.getTexts().register("cmd.reloadactivity.error", "Success!");
 
 
         /// Commands Keys
@@ -221,10 +221,10 @@ public class TextsDiscord implements EventListener {
         Main.getTexts().register("cmd.rooms.desc", "Get top rooms");
         Main.getTexts().register("cmd.sadbuttrue.desc", "meme");
         Main.getTexts().register("cmd.reloadpermissions.desc", "Reload bot_permissions.");
-        Main.getTexts().register("cmd.servericon.desc", "Recebe o ícone do servidor");
-        Main.getTexts().register("cmd.kiss.desc", "Beija um usuário");
-        Main.getTexts().register("cmd.hug.desc", "Abraça um usuário");
-        Main.getTexts().register("cmd.slap.desc", "Bate em um usuário");
+        Main.getTexts().register("cmd.servericon.desc", "Receive server icon");
+        Main.getTexts().register("cmd.kiss.desc", "Kiss a user");
+        Main.getTexts().register("cmd.hug.desc", "Hug a user");
+        Main.getTexts().register("cmd.slap.desc", "Hits a user");
         Main.getTexts().register("cmd.reloadtexts.desc", "Reload Texts");
         Main.getTexts().register("cmd.nsfw.desc", "NSFW Hentai");
         Main.getTexts().register("cmd.reloadactivity.desc", "Reload Activity");
