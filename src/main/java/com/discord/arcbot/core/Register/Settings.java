@@ -26,7 +26,7 @@ public class Settings implements EventListener {
         Main.getConfig().register("hall_limit", "6");
         Main.getConfig().register("hall_gotw_id", "103");
         Main.getConfig().register("embed_color_hex", "#6cfd00");
-        Main.getConfig().register("furni_icon_url", "https://hubbiz.biz/swf/dcr/hof_furni/%ITEMNAME%_icon.png");
+        Main.getConfig().register("furni_icon_url", "https://hotelurl.com/swf/dcr/hof_furni/%ITEMNAME%_icon.png");
         Main.getConfig().register("cmd.daily.enabled", "1");
         Main.getConfig().register("cmd.daily.credits", "5");
         Main.getConfig().register("cmd.daily.diamonds", "0");
@@ -50,8 +50,8 @@ public class Settings implements EventListener {
         Main.getConfig().register("log_purchase_channel_id", "0");
         Main.getConfig().register("log_camera_channel_id", "0");
         Main.getConfig().register("log_camera_channel_id", "0");
-        Main.getConfig().register("room_thumbnail_url", "https://spacehotel.me/thumbnails/%ROOMID%.png");
-        Main.getConfig().register("hotel_room_url", "https://spacehotel.me/room/%ROOMID%");
+        Main.getConfig().register("room_thumbnail_url", "https://hotelurl.com/thumbnails/%ROOMID%.png");
+        Main.getConfig().register("hotel_room_url", "https://hotelurl.com/room/%ROOMID%");
         Main.getConfig().register("requests_useragent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.75 Safari/537.36");
         Main.getConfig().register("badges_url", "https://images.habbo.com/c_images/album1584/%BADGE%.png");
         
