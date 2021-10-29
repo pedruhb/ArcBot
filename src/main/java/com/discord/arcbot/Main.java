@@ -39,7 +39,7 @@ public class Main extends HabboPlugin implements EventListener {
     public static DiscordApi api;
     public static WordFilter words;
     public static CommandTimeout timeout;
-    public static String version = "1.1";
+    public static String version = "1.2";
     public static com.discord.arcbot.core.Command.CommandHandler.CommandHandler commandHandler;
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
