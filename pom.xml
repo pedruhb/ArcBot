@@ -53,8 +53,8 @@
             <url>https://jitpack.io</url>
         </repository>
         <repository>
-            <id>git.krews</id>
-            <url>https://git.krews.org/morningstar/Arcturus-Community/-/releases</url>
+            <id>local</id>
+            <url>file://${project.basedir}/libs</url>
         </repository>
     </repositories>
     <dependencies>
