@@ -48,6 +48,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
     <distributionManagement>
+             <repositories>
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
@@ -56,6 +57,7 @@
             <id>locallibs</id>
             <url>file://${project.basedir}/libs</url>
         </repository>
+                      </repositories>
     </distributionManagement>
     <dependencies>
         <dependency>
