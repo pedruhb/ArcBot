@@ -1,5 +1,10 @@
+
+  [![Maven Package](https://github.com/pedruhb/ArcBot/actions/workflows/maven-publish.yml/badge.svg?branch=main&event=push)](https://github.com/pedruhb/ArcBot/actions/workflows/maven-publish.yml)
+
+
 # ArcBot
 The ArcBot Plugin Makes your hotel fully integrated with your discord server!
+
 ArcBot has features such as:
 - Channel Counter
 - Emulator Logger (Start/Stop)
