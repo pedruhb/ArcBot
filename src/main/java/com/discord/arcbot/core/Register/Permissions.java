@@ -49,7 +49,7 @@ public class Permissions implements EventListener {
         try (Connection connection = Emulator.getDatabase().getDataSource().getConnection()) {
             try (PreparedStatement statement = connection.prepareStatement("ALTER TABLE  `bot_permissions` ADD  `" + name + "` ENUM('0','1') NOT NULL DEFAULT  '" + defaultValue + "'")) {
                 statement.execute();
-                LOGGER.info("[ARCBot] - Adicionando a permissao \"" + name + "\"!");
+                LOGGER.info("[ARCBot] - Adding permission \"" + name + "\"!");
                 return;
 
             } catch (SQLException e) {
