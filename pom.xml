@@ -53,7 +53,7 @@
             <url>https://jitpack.io</url>
         </repository>
         <repository>
-            <id>local</id>
+            <id>locallibs</id>
             <url>file://${project.basedir}/libs</url>
         </repository>
     </repositories>
