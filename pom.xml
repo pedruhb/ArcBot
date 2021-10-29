@@ -61,7 +61,7 @@
         <repository>
       <id>github</id>
       <name>ArcBot Packages</name>
-      <url>https://maven.pkg.github.com/pedruhb/ArcBot</url>
+      <url>https://token:${token}@maven.pkg.github.com/pedruhb/ArcBot</url>
     </repository>
     </distributionManagement>
     <dependencies>
