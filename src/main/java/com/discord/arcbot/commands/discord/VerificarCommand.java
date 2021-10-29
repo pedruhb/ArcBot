@@ -5,6 +5,8 @@ import com.discord.arcbot.core.Command.CommandHandler.Arguments;
 import com.discord.arcbot.core.Command.CommandHandler.Command;
 import com.eu.habbo.Emulator;
 import com.eu.habbo.habbohotel.users.Habbo;
+import com.eu.habbo.habbohotel.users.HabboInfo;
+
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.permission.Role;
 import org.javacord.api.entity.server.Server;
@@ -17,12 +19,12 @@ import java.util.Optional;
 
 public class VerificarCommand extends Command {
 
-    public VerificarCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
+    public VerificarCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
     }
 
     @Override
-    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
         if(!String.valueOf(channel.getId()).equals(Main.getConfig().getValue("verification_channel_id"))) return;
 
@@ -56,8 +58,8 @@ public class VerificarCommand extends Command {
                 Optional<Role> roleOpt = Main.getApi().getRoleById(Main.getConfig().getValue("verification_role_id"));
                 if(roleOpt.isPresent()) {
                     Role role = roleOpt.get();
-                    user.updateNickname(channel.getServer(), habbo2.getHabboInfo().getUsername(), "Automatic Bot Verification");
-                    user.addRole(role, "Automatic Bot Verification");
+                    viewer.updateNickname(channel.getServer(), habbo2.getHabboInfo().getUsername(), "Automatic Bot Verification");
+                    viewer.addRole(role, "Automatic Bot Verification");
 
                     event.getMessage().reply(Main.getTexts().getValue("cmd.verify.success").replace("%USERNAME%", habbo2.getHabboInfo().getUsername()))
                             .exceptionally(e -> {

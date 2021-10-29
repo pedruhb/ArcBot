@@ -20,36 +20,37 @@ import java.sql.SQLException;
 
 public class BadgeCommand extends Command {
 
-    public BadgeCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
+    public BadgeCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
     }
 
     @Override
-    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments params) {
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
-        if (params.size() == 1) {
+        if (args.size() == 1) {
            event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.forgot_username")).join();
             return;
         }
-        if (params.size() == 2) {
-            event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.forgot_badge").replace("%user%", params.get(1))).join();
+        if (args.size() == 2) {
+            event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.forgot_badge").replace("%user%", args.get(1))).join();
             return;
         }
 
-        if (params.size() == 3) {
-            Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(params.get(1));
+        if (args.size() == 3) {
+            Habbo habbo = Emulator.getGameEnvironment().getHabboManager().getHabbo(args.get(1));
 
             if (habbo != null) {
-                if (habbo.addBadge(params.get(2))) {
-                    event.getMessage().reply(Emulator.getTexts().getValue("commands.succes.cmd_badge.given").replace("%user%", params.get(1)).replace("%badge%", params.get(2))).join();
+                if (habbo.addBadge(args.get(2))) {
+                    event.getMessage().reply(Emulator.getTexts().getValue("commands.succes.cmd_badge.given").replace("%user%", args.get(1)).replace("%badge%", args.get(2))).join();
                     } 
                     else {
-                        event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.already_owned").replace("%user%", params.get(1)).replace("%badge%", params.get(2))).join();
+                        event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.already_owned").replace("%user%", args.get(1)).replace("%badge%", args.get(2))).join();
+
                           }
 
                 return;
             } else {
-                HabboInfo habboInfo = HabboManager.getOfflineHabboInfo(params.get(1));
+                HabboInfo habboInfo = HabboManager.getOfflineHabboInfo(args.get(1));
 
                 if (habboInfo == null) {
                     event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.unknown_user")).join();
@@ -61,22 +62,21 @@ public class BadgeCommand extends Command {
 
                     try (PreparedStatement statement = connection.prepareStatement("SELECT `badge_code` FROM `users_badges` WHERE `user_id` = ? AND `badge_code` = ? LIMIT 1")) {
                         statement.setInt(1, habboInfo.getId());
-                        statement.setString(2, params.get(1));
-                        try (ResultSet set = statement.executeQuery()) {
+                        statement.setString(2, args.get(1));                        try (ResultSet set = statement.executeQuery()) {
                             found = set.next();
                         }
                     }
 
                     if (found) {
-                        event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.already_owns").replace("%user%", params.get(1)).replace("%badge%", params.get(2))).join();
+                        event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.already_owns").replace("%user%", args.get(1)).replace("%badge%", args.get(2))).join();
                         return;
                     } else {
                         try (PreparedStatement statement = connection.prepareStatement("INSERT INTO users_badges (`id`, `user_id`, `slot_id`, `badge_code`) VALUES (null, ?, 0, ?)")) {
                             statement.setInt(1, habboInfo.getId());
-                            statement.setString(2, params.get(2));
+                            statement.setString(2, args.get(2));
                             statement.execute();
                         }
-                        event.getMessage().reply(Emulator.getTexts().getValue("commands.succes.cmd_badge.given").replace("%user%", params.get(1)).replace("%badge%", params.get(2))).join();
+                        event.getMessage().reply(Emulator.getTexts().getValue("commands.succes.cmd_badge.given").replace("%user%", args.get(1)).replace("%badge%", args.get(2))).join();
                         
                        return;
                     }

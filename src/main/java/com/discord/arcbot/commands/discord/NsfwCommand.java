@@ -3,6 +3,9 @@ package com.discord.arcbot.commands.discord;
 import com.discord.arcbot.Main;
 import com.discord.arcbot.core.Command.CommandHandler.Arguments;
 import com.discord.arcbot.core.Command.CommandHandler.Command;
+
+import com.eu.habbo.habbohotel.users.HabboInfo;
+
 import com.discord.arcbot.utils.Functions;
 import com.google.gson.JsonObject;
 import org.javacord.api.entity.channel.ServerTextChannel;
@@ -16,12 +19,12 @@ import java.util.Arrays;
 
 public class NsfwCommand extends Command {
 
-    public NsfwCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
+    public NsfwCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
     }
 
     @Override
-    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
         if(!channel.isNsfw()){
             event.getMessage().reply(Main.getTexts().getValue("cmd.nsfw.error_channel"));

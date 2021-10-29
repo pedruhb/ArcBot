@@ -53,7 +53,11 @@ public class ActivityManager {
             @Override
             public void run() {
                 try {
+                    if(text.size() <= 1)
+                    return;
+
                     int randomIndex = (int)(Math.random()*text.size());
+
                     ActivityType typeAct = ActivityType.PLAYING;
                     switch(type.get(randomIndex)){
                         case "streaming":

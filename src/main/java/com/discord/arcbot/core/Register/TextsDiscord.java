@@ -11,13 +11,17 @@ public class TextsDiscord implements EventListener {
 
         //// Generic
         Main.getTexts().register("generic.success", "Success!");
-        Main.getTexts().register("cmd.permission.error", "Você não tem a permissão necessária para utilizar esse comando!");
-
+        Main.getTexts().register("cmd.permission.error", "You don't have permission to use this command!");
+        Main.getTexts().register("cmd.verification.error", "You must verify your account to use this command!");
+        Main.getTexts().register("cmd.timeout_message", "You can only send commands every %time% seconds!");
+        /// WordFilter
+        Main.getTexts().register("wordfilter.message", "%user% You can't say it here!");
         /// Channel Counter
         Main.getTexts().register("usercount_text", "Online users: %COUNT%");
         Main.getTexts().register("marketplacecount_text", "Avaiable Items: %COUNT%");
 
         //// Log's
+        Main.getTexts().register("log_wordfilter_message", "The user: %user% told a banned word: `%word%`, the message was: `%message%`");
         Main.getTexts().register("log_started_message", "The emulator was turned on at %DATE%.");
         Main.getTexts().register("log_stopped_message", "The emulator was turned off at %DATE%.");
         Main.getTexts().register("log_take_photo_title", "%USERNAME% bought a new photo!");

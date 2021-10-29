@@ -23,12 +23,12 @@ import java.util.Date;
 
 public class DailyCommand extends Command {
 
-    public DailyCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
-    }
+    public DailyCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+      super(keys, syntax, desc, permission, verify);
+  }
 
-    @Override
-    public void execute(MessageCreateEvent event, User user, Server server, ServerTextChannel channel, Arguments args) {
+  @Override
+  public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
         Habbo habbo = UsersManager.getHabboByDiscord(event.getMessageAuthor().getId());
         HabboInfo habboinfo;

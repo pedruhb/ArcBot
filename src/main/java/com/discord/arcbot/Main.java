@@ -3,8 +3,11 @@ package com.discord.arcbot;
 import com.discord.arcbot.core.*;
 import com.discord.arcbot.core.Catalogue.CatalogRoleManager;
 import com.discord.arcbot.core.Command.CommandManagerConsole;
+import com.discord.arcbot.core.Command.CommandManagerRcon;
+import com.discord.arcbot.core.Command.CommandHandler.CommandTimeout;
 import com.discord.arcbot.core.Command.CommandSlashHandler.SlashCommandHandler;
 import com.discord.arcbot.core.Register.Register;
+import com.discord.arcbot.core.WordFilter.WordFilter;
 import com.discord.arcbot.interactions.InteractionsManager;
 import com.discord.arcbot.logger.EmulatorLogger;
 import com.discord.arcbot.logger.UserLogger;
@@ -15,9 +18,10 @@ import com.eu.habbo.plugin.EventHandler;
 import com.eu.habbo.plugin.EventListener;
 import com.eu.habbo.plugin.HabboPlugin;
 import com.eu.habbo.plugin.events.emulator.EmulatorLoadItemsManagerEvent;
+import com.eu.habbo.plugin.events.emulator.EmulatorLoadedEvent;
+
 import org.javacord.api.DiscordApi;
 import org.javacord.api.DiscordApiBuilder;
-import org.javacord.api.entity.activity.ActivityType;
 import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
@@ -26,9 +30,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Optional;
-import java.util.Timer;
-import java.util.TimerTask;
-
 public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
     private static ConfigurationManager config;
@@ -36,6 +37,9 @@ public class Main extends HabboPlugin implements EventListener {
     private static CatalogRoleManager rolemanager;
     public static final Logger LOGGER = LoggerFactory.getLogger(Main.class);
     public static DiscordApi api;
+    public static WordFilter words;
+    public static CommandTimeout timeout;
+    public static String version = "1.1";
     public static com.discord.arcbot.core.Command.CommandHandler.CommandHandler commandHandler;
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
@@ -74,10 +78,10 @@ public class Main extends HabboPlugin implements EventListener {
         Emulator.getPluginManager().registerEvents(INSTANCE, new ChannelCounter());
 
         Main.rolemanager = new CatalogRoleManager();
-
+        Main.words = new WordFilter();
+        Main.timeout = new CommandTimeout();
         /// ConsoleCommand Handler
         new CommandManagerConsole().Handle();
-
         /// Slash Command Handler
         new SlashCommandHandler().start();
 
@@ -91,7 +95,11 @@ public class Main extends HabboPlugin implements EventListener {
         ActivityManager.instance().startTask();
     }
 
-
+    @EventHandler
+    public void onRconServerLoad(EmulatorLoadedEvent event){
+        /// RCON Handler
+        new CommandManagerRcon().Handle();
+    }
     @EventHandler
     public void onLoadItemsManager(EmulatorLoadItemsManagerEvent event)
     {
@@ -114,8 +122,15 @@ public class Main extends HabboPlugin implements EventListener {
         return commandHandler;
     }
 
+    public static CommandTimeout getTimeout(){
+        return timeout;
+    }
     public static DiscordApi getApi() {
         return api;
+    }
+
+    public static WordFilter getWordFilter() {
+        return words;
     }
 
     public static PermissionsManager getPermissions(){

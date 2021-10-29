@@ -5,6 +5,7 @@ import com.discord.arcbot.core.Command.CommandHandler.Arguments;
 import com.discord.arcbot.core.Command.CommandHandler.Command;
 import com.discord.arcbot.utils.Functions;
 import com.google.gson.JsonObject;
+import com.eu.habbo.habbohotel.users.HabboInfo;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
@@ -15,12 +16,12 @@ import java.awt.*;
 
 public class SlapCommand extends Command {
 
-    public SlapCommand(String[] keys, String syntax, String desc, String permission) {
-        super(keys, syntax, desc, permission);
+    public SlapCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
     }
 
     @Override
-    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
         if (args.size() >= 1 && event.getMessage().getMentionedUsers().size() >= 1) {
 

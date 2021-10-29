@@ -27,12 +27,12 @@ import java.util.Random;
 
 public class ShipUserCommand extends Command {
 
-	public ShipUserCommand(String[] keys, String syntax, String desc, String permission) {
-		super(keys, syntax, desc, permission);
-	}
+	public ShipUserCommand(String[] keys, String syntax, String desc, String permission, boolean verify) {
+        super(keys, syntax, desc, permission, verify);
+    }
 
     @Override
-    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args) {
+    public void execute(MessageCreateEvent event, User viewer, Server server, ServerTextChannel channel, Arguments args, HabboInfo Habbo) {
 
         if (args.size() < 3) {
 			event.getMessage().reply(Main.getTexts().getValue("cmd.shipuser.argserror")).join();
