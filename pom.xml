@@ -57,6 +57,7 @@
         <dependency>
             <groupId>com.eu.habbo</groupId>
             <artifactId>Habbo</artifactId>
+                 <url>https://git.krews.org/morningstar/Arcturus-Community/-/releases</url>
             <version>3.0.0</version>
             <scope>provided</scope>
         </dependency>
