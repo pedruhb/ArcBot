@@ -52,12 +52,15 @@
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
+        <repository>
+            <id>git.krews</id>
+            <url>https://git.krews.org/morningstar/Arcturus-Community/-/releases</url>
+        </repository>
     </repositories>
     <dependencies>
         <dependency>
             <groupId>com.eu.habbo</groupId>
             <artifactId>Habbo</artifactId>
-                 <url>https://git.krews.org/morningstar/Arcturus-Community/-/releases</url>
             <version>3.0.0</version>
             <scope>provided</scope>
         </dependency>
