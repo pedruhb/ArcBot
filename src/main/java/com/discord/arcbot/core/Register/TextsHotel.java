@@ -15,7 +15,7 @@ public class TextsHotel implements EventListener {
         Main.getTexts().register("cmd.hotel.verify.erroruser", "No user found!");
         Main.getTexts().register("cmd.hotel.verify.errorrole", "Invalid Verify Channel ID! Check bot settings.");
         Main.getTexts().register("cmd.hotel.verify.errorchannel", "Invalid Verify Channel ID! Check bot settings.");
-        Main.getTexts().register("cmd.hotel.verify.errorparams", "Use the command with your discord, example: :verify PedroHB#9569");
+        Main.getTexts().register("cmd.hotel.verify.errorparams", "Use the command with your discord, example: :verify ArcBot#0000");
         Main.getTexts().register("cmd.hotel.verify.ok", "You have been successfully verified!");
         Main.getTexts().register("cmd.hotel.verifycode.ok", "Use the command below in the verification channel");
         Main.getTexts().register("user.not_verified", "You are not verified!");
