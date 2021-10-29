@@ -1,0 +1,21 @@
+<settings xmlns="http://maven.apache.org/SETTINGS/1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.0.0 https://maven.apache.org/xsd/settings-1.0.0.xsd">
+    <servers>
+        <server>
+            <id>github</id>
+            <username>${github_user}</username>
+            <password>${github_personal_token}</password>
+        </server>
+    </servers>
+    <profiles>
+        <profile>
+            <id>me</id>
+            <repositories>
+                <repository>
+                    <id>github</id>
+                    <name>GitHub Packages</name>
+                    <url>https://maven.pkg.github.com/pedruhb/ArcBot</url>
+                </repository>
+            </repositories>
+        </profile>
+    </profiles>
+</settings>
