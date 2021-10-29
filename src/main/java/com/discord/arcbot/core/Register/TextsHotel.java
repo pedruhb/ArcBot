@@ -25,10 +25,10 @@ public class TextsHotel implements EventListener {
         Emulator.getTexts().register("commands.description.cmd_bot_reconnect", ":bot_reconnect");
         Emulator.getTexts().register("commands.keys.cmd_bot_reload", "bot_reload");
         Emulator.getTexts().register("commands.description.cmd_bot_reload", ":bot_reload");
-        Emulator.getTexts().register("commands.keys.cmd_bot_verificar_codigo", "verificarcodigo");
-        Emulator.getTexts().register("commands.description.cmd_bot_verificar_codigo", ":verificarcodigo");
-        Emulator.getTexts().register("commands.keys.cmd_bot_verificar", "verificar");
-        Emulator.getTexts().register("commands.description.cmd_bot_verificar", ":verificar");
+        Emulator.getTexts().register("commands.keys.cmd_bot_verificar_codigo", "verifycode");
+        Emulator.getTexts().register("commands.description.cmd_bot_verificar_codigo", ":verifycode");
+        Emulator.getTexts().register("commands.keys.cmd_bot_verificar", "verify");
+        Emulator.getTexts().register("commands.description.cmd_bot_verificar", ":verify");
         Emulator.getTexts().register("commands.keys.cmd_discord", "discord;arcbot");
         Emulator.getTexts().register("commands.description.cmd_discord", ":discord");
 
