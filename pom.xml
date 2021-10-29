@@ -54,7 +54,7 @@
         </repository>
         <repository>
             <id>locallibs</id>
-            <url>file://${project.basedir}/tree/main/libs</url>
+            <url>file://${project.basedir}/blob/main/libs</url>
         </repository>
                       </repositories>
     <distributionManagement>
