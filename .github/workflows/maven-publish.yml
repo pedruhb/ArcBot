@@ -3,10 +3,7 @@
 
 name: Maven Package
 
-on:
-  release:
-    types: [created]
-  workflow_dispatch:
+on: [push, pull_request, release, workflow_dispatch]
 jobs:
   build:
 
