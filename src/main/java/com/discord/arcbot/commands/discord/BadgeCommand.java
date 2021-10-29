@@ -45,6 +45,7 @@ public class BadgeCommand extends Command {
                     } 
                     else {
                         event.getMessage().reply(Emulator.getTexts().getValue("commands.error.cmd_badge.already_owned").replace("%user%", args.get(1)).replace("%badge%", args.get(2))).join();
+
                           }
 
                 return;
@@ -61,8 +62,7 @@ public class BadgeCommand extends Command {
 
                     try (PreparedStatement statement = connection.prepareStatement("SELECT `badge_code` FROM `users_badges` WHERE `user_id` = ? AND `badge_code` = ? LIMIT 1")) {
                         statement.setInt(1, habboInfo.getId());
-                        statement.setString(2, args.get(1));
-                        try (ResultSet set = statement.executeQuery()) {
+                        statement.setString(2, args.get(1));                        try (ResultSet set = statement.executeQuery()) {
                             found = set.next();
                         }
                     }
