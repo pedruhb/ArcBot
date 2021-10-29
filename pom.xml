@@ -47,16 +47,22 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-    <repositories>
+         <repositories>
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
         </repository>
         <repository>
-            <id>git.krews</id>
-            <url>https://git.krews.org/morningstar/Arcturus-Community/-/releases</url>
+            <id>locallibs</id>
+            <url>file://${project.basedir}/libs</url>
         </repository>
-    </repositories>
+                      </repositories>
+    <distributionManagement>
+        <repository>
+            <id>jitpack.io</id>
+            <url>https://jitpack.io</url>
+        </repository>
+    </distributionManagement>
     <dependencies>
         <dependency>
             <groupId>com.eu.habbo</groupId>
