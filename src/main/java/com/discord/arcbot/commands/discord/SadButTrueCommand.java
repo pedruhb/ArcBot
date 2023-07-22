@@ -56,7 +56,7 @@ public class SadButTrueCommand extends Command {
 			ImageIO.write(bi, "png", baos);
             MessageBuilder mb = new MessageBuilder()
 			.append(Main.getTexts().getValue("cmd.sadbuttrue.success"))
-            .addFile(baos.toByteArray(), "sbt.jpg");
+            .addAttachment(baos.toByteArray(), "sbt.jpg");
             mb.send(channel).join();
 		} catch (IOException e) {
 			Main.LOGGER.error("error at SadButTrueCommand:", e);
