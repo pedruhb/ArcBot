@@ -82,7 +82,7 @@ public class ShipCommand extends Command {
 			MessageBuilder mb = new MessageBuilder()
 			.append(sb.toString())
 			.setEmbeds(eb)
-            .addFile(baos.toByteArray(), "ship.png");
+            .addAttachment(baos.toByteArray(), "ship.png");
             mb.send(channel).join();
 			
 		} catch (IOException e) {
