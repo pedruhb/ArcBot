@@ -30,6 +30,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.util.Optional;
+
 public class Main extends HabboPlugin implements EventListener {
     public static Main INSTANCE = null;
     private static ConfigurationManager config;
@@ -41,11 +42,12 @@ public class Main extends HabboPlugin implements EventListener {
     public static CommandTimeout timeout;
     public static String version = "1.2";
     public static com.discord.arcbot.core.Command.CommandHandler.CommandHandler commandHandler;
+
     @Override
     public boolean hasPermission(Habbo arg0, String arg1) {
         return false;
     }
-    
+
     @Override
     public void onDisable() throws Exception {
     }
@@ -58,16 +60,19 @@ public class Main extends HabboPlugin implements EventListener {
 
         /// Bot login
         api = new DiscordApiBuilder()
-               .setToken(Main.getConfig().getValue("token", "0"))
-               .login()
-               .whenComplete((discordApi, throwable) -> {
-                   if (throwable != null) {
-                       LOGGER.error("[ArcBot] Exception while logging in to Discord", throwable);
-                   }
-               })
-               .join();
+                .setToken(Main.getConfig().getValue("token", "0"))
+                .setAllIntents()
+                .login()
+                .whenComplete((discordApi, throwable) -> {
+                    if (throwable != null) {
+                        LOGGER.error("[ArcBot] Exception while logging in to Discord", throwable);
+                    }
+                })
+                .join();
 
-        LOGGER.info("[ArcBOT] You can invite me by using the following url: https://discord.com/api/oauth2/authorize?client_id="+getApi().getClientId()+"&permissions=8&scope=bot%20applications.commands");
+        LOGGER.info(
+                "[ArcBOT] You can invite me by using the following url: https://discord.com/api/oauth2/authorize?client_id="
+                        + getApi().getClientId() + "&permissions=8&scope=bot%20applications.commands");
 
         /// Register events
         INSTANCE = this;
@@ -96,13 +101,13 @@ public class Main extends HabboPlugin implements EventListener {
     }
 
     @EventHandler
-    public void onRconServerLoad(EmulatorLoadedEvent event){
+    public void onRconServerLoad(EmulatorLoadedEvent event) {
         /// RCON Handler
         new CommandManagerRcon().Handle();
     }
+
     @EventHandler
-    public void onLoadItemsManager(EmulatorLoadItemsManagerEvent event)
-    {
+    public void onLoadItemsManager(EmulatorLoadItemsManagerEvent event) {
         new InteractionsManager().Handle();
     }
 
@@ -122,9 +127,10 @@ public class Main extends HabboPlugin implements EventListener {
         return commandHandler;
     }
 
-    public static CommandTimeout getTimeout(){
+    public static CommandTimeout getTimeout() {
         return timeout;
     }
+
     public static DiscordApi getApi() {
         return api;
     }
@@ -133,33 +139,38 @@ public class Main extends HabboPlugin implements EventListener {
         return words;
     }
 
-    public static PermissionsManager getPermissions(){
+    public static PermissionsManager getPermissions() {
         return PermissionsManager.cache();
     }
 
-    public static void sendChannelMessage(String channelId, String message){
+    public static void sendChannelMessage(String channelId, String message) {
         Optional<Channel> channelOpt = Main.getApi().getChannelById(channelId);
-        if(!channelOpt.isPresent()) return;
+        if (!channelOpt.isPresent())
+            return;
         Channel channel = channelOpt.get();
         Optional<ServerTextChannel> stxOpt = channel.asServerTextChannel();
-        if(!stxOpt.isPresent()) return;
+        if (!stxOpt.isPresent())
+            return;
         ServerTextChannel serverTextChannel = stxOpt.get();
         serverTextChannel.sendMessage(message);
     }
 
-    public static void sendChannelMessage(String channelId, EmbedBuilder embed){
+    public static void sendChannelMessage(String channelId, EmbedBuilder embed) {
         Optional<Channel> channelOpt = Main.getApi().getChannelById(channelId);
-        if(!channelOpt.isPresent()) return;
+        if (!channelOpt.isPresent())
+            return;
         Channel channel = channelOpt.get();
         Optional<ServerTextChannel> stxOpt = channel.asServerTextChannel();
-        if(!stxOpt.isPresent()) return;
+        if (!stxOpt.isPresent())
+            return;
         ServerTextChannel serverTextChannel = stxOpt.get();
         serverTextChannel.sendMessage(embed);
     }
 
-    public static Server getServer(){
+    public static Server getServer() {
         Optional<Server> serverOpt = Main.getApi().getServerById(Main.getConfig().getValue("server_id"));
-        if(!serverOpt.isPresent()) return null;
+        if (!serverOpt.isPresent())
+            return null;
         return serverOpt.get();
     }
 
