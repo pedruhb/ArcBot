@@ -21,7 +21,8 @@ public class ActivityManager {
         text.clear();
 
         Integer i = 0;
-        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection(); PreparedStatement statement = connection.prepareStatement("SELECT * FROM bot_activity")) {
+        try (Connection connection = Emulator.getDatabase().getDataSource().getConnection();
+                PreparedStatement statement = connection.prepareStatement("SELECT * FROM bot_activity")) {
             try (ResultSet set = statement.executeQuery()) {
                 while (set.next()) {
                     type.put(i, set.getString("type"));
@@ -47,19 +48,19 @@ public class ActivityManager {
         return instance;
     }
 
-    public void startTask(){
+    public void startTask() {
 
         TimerTask task = new TimerTask() {
             @Override
             public void run() {
                 try {
-                    if(text.size() <= 1)
-                    return;
+                    if (text.size() <= 1)
+                        return;
 
-                    int randomIndex = (int)(Math.random()*text.size());
+                    int randomIndex = (int) (Math.random() * text.size());
 
                     ActivityType typeAct = ActivityType.PLAYING;
-                    switch(type.get(randomIndex)){
+                    switch (type.get(randomIndex)) {
                         case "streaming":
                             typeAct = ActivityType.STREAMING;
                             break;
@@ -73,18 +74,25 @@ public class ActivityManager {
                             typeAct = ActivityType.COMPETING;
                             break;
                     }
-                    Main.getApi().updateActivity(typeAct, text.get(randomIndex).toString().replace("%online%", Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "")
-                    .replace("%paginas%", Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + "")
-                    .replace("%items%", CatalogManager.catalogItemAmount + "")
-                    .replace("%roomsloaded%", Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount() + ""));
-                    
+
+                    if (Emulator.getGameEnvironment() != null) {
+                        Main.getApi().updateActivity(typeAct, text.get(randomIndex).toString()
+                                .replace("%online%",
+                                        Emulator.getGameEnvironment().getHabboManager().getOnlineCount() + "")
+                                .replace("%paginas%",
+                                        Emulator.getGameEnvironment().getCatalogManager().catalogPages.size() + "")
+                                .replace("%items%", CatalogManager.catalogItemAmount + "")
+                                .replace("%roomsloaded%",
+                                        Emulator.getGameEnvironment().getRoomManager().loadedRoomsCount() + ""));
+                    }
+
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
             }
         };
         Timer t = new Timer();
-        t.schedule(task, 1, (60*(1000*(Main.getConfig().getInt("activity_minutes")))));
+        t.schedule(task, 1, (60 * (1000 * (Main.getConfig().getInt("activity_minutes")))));
     }
 
 }

@@ -1,12 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xmlns="http://maven.apache.org/POM/4.0.0"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>com.discord.arcbot</groupId>
     <artifactId>ArcBot</artifactId>
-    <version>1.0</version>
+    <version>1.1</version>
     <build>
         <plugins>
             <plugin>
@@ -47,7 +46,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
-         <repositories>
+    <repositories>
         <repository>
             <id>jitpack.io</id>
             <url>https://jitpack.io</url>
@@ -56,19 +55,19 @@
             <id>locallibs</id>
             <url>file://${project.basedir}/libs</url>
         </repository>
-                      </repositories>
+    </repositories>
     <distributionManagement>
         <repository>
-      <id>github</id>
-      <name>ArcBot Packages</name>
-      <url>https://maven.pkg.github.com/pedruhb/ArcBot</url>
-    </repository>
+            <id>github</id>
+            <name>ArcBot Packages</name>
+            <url>https://maven.pkg.github.com/pedruhb/ArcBot</url>
+        </repository>
     </distributionManagement>
     <dependencies>
         <dependency>
             <groupId>com.eu.habbo</groupId>
             <artifactId>Habbo</artifactId>
-            <version>3.0.0</version>
+            <version>3.5.2</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -76,11 +75,11 @@
             <artifactId>log4j-to-slf4j</artifactId>
             <version>2.14.1</version>
             <scope>compile</scope>
-          </dependency>
-          <dependency>
+        </dependency>
+        <dependency>
             <groupId>org.javacord</groupId>
             <artifactId>javacord</artifactId>
-            <version>3.3.2</version>
+            <version>3.8.0</version>
             <type>pom</type>
             <scope>compile</scope>
         </dependency>
@@ -89,6 +88,6 @@
             <artifactId>Velen</artifactId>
             <version>2.1.0</version>
             <scope>compile</scope>
-          </dependency>          
+        </dependency>
     </dependencies>
 </project>
