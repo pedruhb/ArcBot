@@ -105,7 +105,7 @@ public class ShipUserCommand extends Command {
 
 			MessageBuilder mb = new MessageBuilder()
 			.append(Main.getTexts().getValue("cmd.shipuser.message"))
-            .addAttachment(baos.toByteArray(), "ship.png");
+            .addFile(baos.toByteArray(), "ship.png");
             mb.send(channel).join();
 			
 		} catch (IOException e) {

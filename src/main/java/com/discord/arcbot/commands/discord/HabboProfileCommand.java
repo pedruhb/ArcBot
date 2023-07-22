@@ -124,7 +124,7 @@ badges = habbo1.getInventory().getBadgesComponent().getWearingBadges();
 
     MessageBuilder mb = new MessageBuilder()
     .append(Main.getTexts().getValue("cmd.userprofile.success"))
-    .addAttachment(baos.toByteArray(), habbo.getUsername() + "'s profile.png");
+    .addFile(baos.toByteArray(), habbo.getUsername() + "'s profile.png");
     mb.send(channel).join();
     
 } catch (IOException e) {
