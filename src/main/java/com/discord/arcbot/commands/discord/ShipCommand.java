@@ -40,7 +40,7 @@ public class ShipCommand extends Command {
 			StringBuilder sb = new StringBuilder();
 			String[] meter = {"-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-", "-"};
 			String doneMeter;
-			BufferedImage bi = new BufferedImage(257, 128, BufferedImage.TYPE_INT_RGB);
+			BufferedImage bi = new BufferedImage(512, 256, BufferedImage.TYPE_INT_RGB);
 			Graphics2D g2d = bi.createGraphics();
 			float love = 100 * new Random(event.getMessage().getMentionedUsers().get(0).getId() + event.getMessage().getMentionedUsers().get(1).getId()).nextFloat();
 
@@ -50,8 +50,8 @@ public class ShipCommand extends Command {
 
 			doneMeter = Arrays.toString(meter).replace(",", "").replace(" ", "");
 
-			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(event.getMessage().getMentionedUsers().get(0).getAvatar().getUrl())), null, 0, 0);
-			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(event.getMessage().getMentionedUsers().get(1).getAvatar().getUrl())), null, 129, 0);
+			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(event.getMessage().getMentionedUsers().get(0).getAvatar().getUrl())), 0, 0, 256, 256, null);
+			g2d.drawImage(ImageIO.read(Functions.getImageFromUrl(event.getMessage().getMentionedUsers().get(1).getAvatar().getUrl())), 257, 0, 256, 256, null);
 
 			g2d.dispose();
 
