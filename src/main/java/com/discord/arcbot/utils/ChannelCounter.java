@@ -73,7 +73,7 @@ public class ChannelCounter implements EventListener {
             Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
             if(!serverOpt.isPresent()) return;
             Server server = serverOpt.get();
-            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
             lastMarketplaceTry = Emulator.getIntUnixTimestamp();
@@ -89,7 +89,7 @@ public class ChannelCounter implements EventListener {
             Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
             if(!serverOpt.isPresent()) return;
             Server server = serverOpt.get();
-            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
             lastMarketplaceTry = Emulator.getIntUnixTimestamp();
@@ -117,7 +117,7 @@ public class ChannelCounter implements EventListener {
             Optional<Server> serverOpt = Main.getApi().getServerById(Long.valueOf(Main.getConfig().getValue("server_id")));
             if(!serverOpt.isPresent()) return;
             Server server = serverOpt.get();
-            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()+1));
+            String MarketplaceCount = Main.getTexts().getValue("marketplacecount_text").replace("%COUNT%", ""+Integer.valueOf(MarketplaceitemsOnSale()));
             if(server != null || MarketplaceCount != null)
                 updateChannel(server, Long.valueOf(Main.getConfig().getValue("count_marketplace_channel_id")), MarketplaceCount);
             lastMarketplaceTry = Emulator.getIntUnixTimestamp();
