@@ -54,7 +54,7 @@ public class Settings implements EventListener {
         Main.getConfig().register("hotel_room_url", "https://hotelurl.com/room/%ROOMID%");
         Main.getConfig().register("requests_useragent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/55.0.2883.75 Safari/537.36");
         Main.getConfig().register("badges_url", "https://images.habbo.com/c_images/album1584/%BADGE%.png");
-        
+        Main.getConfig().register("trace_log.enabled", "0");
         Main.getConfig().register("activity_minutes", "5");
         Main.getConfig().register("server_invite", "https://discord.com/");
 

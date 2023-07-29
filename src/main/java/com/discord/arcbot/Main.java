@@ -26,6 +26,7 @@ import org.javacord.api.entity.channel.Channel;
 import org.javacord.api.entity.channel.ServerTextChannel;
 import org.javacord.api.entity.message.embed.EmbedBuilder;
 import org.javacord.api.entity.server.Server;
+import org.javacord.api.util.logging.FallbackLoggerConfiguration;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -58,6 +59,9 @@ public class Main extends HabboPlugin implements EventListener {
         Main.config = new ConfigurationManager();
         Main.texts = new TextsManager();
 
+        FallbackLoggerConfiguration.setDebug((Main.getConfig().getValue("debug.enabled") == "1" ? true : false));
+        FallbackLoggerConfiguration.setTrace((Main.getConfig().getValue("trace_log.enabled") == "1" ? true : false));
+        
         /// Bot login
         api = new DiscordApiBuilder()
                 .setToken(Main.getConfig().getValue("token", "0"))
