@@ -40,7 +40,6 @@ public class VerificarCommand extends Command {
             User user = null;
 
             for (User discord_user : UsersWithName) {
-                System.out.println(discord_user.getName());
                 user = discord_user;
             }
 
